@@ -28,6 +28,25 @@
   color: #1f2937;
 }
 
+/* 隔离 VitePress 正文表格样式，避免其给组件演示里的玻璃表格加上不透明白底与多余边框 */
+.docs-preview .gu-table__table {
+  margin: 0;
+}
+
+.docs-preview .gu-table__table tr,
+.docs-preview .gu-table__table tr:nth-child(2n) {
+  background-color: transparent;
+  border-top: 0;
+}
+
+.docs-preview .gu-table__table th,
+.docs-preview .gu-table__table td {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  font-size: inherit;
+}
+
 .docs-preview__stack {
   display: flex;
   flex-direction: column;
