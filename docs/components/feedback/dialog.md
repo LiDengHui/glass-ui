@@ -36,7 +36,7 @@
 | `closeOnClickModal` | `boolean` | `true` | 点击遮罩是否关闭弹窗，参考 Element Plus close-on-click-modal |
 | `closeOnPressEscape` | `boolean` | `true` | 按 ESC 是否关闭弹窗，参考 Element Plus close-on-press-escape |
 | `showClose` | `boolean` | `true` | 是否显示右上角关闭按钮 |
-| `fullscreen` | `boolean` | `false` | 是否全屏显示 |
+| `fullscreen` | `boolean` | `false` | 是否全屏显示（铺满视口、无圆角与边距，footer 固定在底部） |
 | `lockScroll` | `boolean` | `true` | 打开时是否锁定页面滚动 |
 | `teleportTo` | `string` | `undefined` | Teleport 目标选择器，默认 body（预览场景可指向自定义容器） |
 

@@ -32,6 +32,7 @@
 | `closeOnClickModal` | `boolean` | `true` | 点击遮罩是否关闭 |
 | `closeOnPressEscape` | `boolean` | `true` | 按 ESC 是否关闭 |
 | `showClose` | `boolean` | `true` | 是否显示关闭按钮 |
+| `fullscreen` | `boolean` | `false` | 是否全屏显示（铺满视口、无圆角与边距） |
 | `lockScroll` | `boolean` | `true` | 打开时是否锁定页面滚动 |
 | `teleportTo` | `string` | `undefined` | Teleport 目标选择器，默认 body |
 | `size` | `ComponentSize` | `undefined` | 尺寸：large / default / small |

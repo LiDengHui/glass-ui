@@ -32,6 +32,7 @@ const drawerLeft = ref(false)
 const drawerTop = ref(false)
 const drawerBottom = ref(false)
 const drawerNoModal = ref(false)
+const drawerFullscreen = ref(false)
 
 const loadingBasic = ref(true)
 const loadingText = ref(true)
@@ -189,6 +190,10 @@ function openNotification(type: 'success' | 'warning' | 'error' | 'info') {
         <h4 class="docs-demo__title">点击遮罩不关闭</h4>
         <GlassButton @click="drawerNoModal = true">打开防误触抽屉</GlassButton>
       </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">全屏抽屉</h4>
+        <GlassButton @click="drawerFullscreen = true">打开全屏抽屉</GlassButton>
+      </section>
 
       <GlassDrawer v-model="drawerRight" title="设备详情" side="right" :drawer-size="360">
         <p class="docs-preview__text">右侧滑出，适合详情与配置面板。</p>
@@ -208,6 +213,13 @@ function openNotification(type: 'success' | 'warning' | 'error' | 'info') {
       </GlassDrawer>
       <GlassDrawer v-model="drawerNoModal" title="防误触抽屉" side="right" :drawer-size="320" :close-on-click-modal="false">
         <p class="docs-preview__text">点击遮罩不会关闭抽屉。</p>
+      </GlassDrawer>
+      <GlassDrawer v-model="drawerFullscreen" title="全屏抽屉" side="right" fullscreen>
+        <p class="docs-preview__text">全屏铺满视口，无外边距，底部操作固定在面板底部。</p>
+        <template #footer="{ close }">
+          <GlassButton type="info" @click="close">取消</GlassButton>
+          <GlassButton @click="close">退出全屏</GlassButton>
+        </template>
       </GlassDrawer>
     </template>
 
