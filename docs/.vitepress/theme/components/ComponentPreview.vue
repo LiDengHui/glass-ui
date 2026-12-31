@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useData } from 'vitepress'
+import { GlassConfigProvider } from '@dhlx/glass-ui'
 import BasicPreview from './previews/BasicPreview.vue'
 import ConfigPreview from './previews/ConfigPreview.vue'
 import DataPreview from './previews/DataPreview.vue'
@@ -59,15 +61,18 @@ const groups: Record<string, string[]> = {
 const group = computed(
   () => Object.entries(groups).find(([, names]) => names.includes(props.name))?.[0] ?? '',
 )
+const { isDark } = useData()
 </script>
 
 <template>
   <div class="docs-preview">
-    <BasicPreview v-if="group === 'basic'" :name="name" />
-    <FormPreview v-else-if="group === 'form'" :name="name" />
-    <DataPreview v-else-if="group === 'data'" :name="name" />
-    <NavigationPreview v-else-if="group === 'navigation'" :name="name" />
-    <FeedbackPreview v-else-if="group === 'feedback'" :name="name" />
-    <ConfigPreview v-else-if="group === 'config'" :name="name" />
+    <GlassConfigProvider :theme="isDark ? 'dark' : 'light'">
+      <BasicPreview v-if="group === 'basic'" :name="name" />
+      <FormPreview v-else-if="group === 'form'" :name="name" />
+      <DataPreview v-else-if="group === 'data'" :name="name" />
+      <NavigationPreview v-else-if="group === 'navigation'" :name="name" />
+      <FeedbackPreview v-else-if="group === 'feedback'" :name="name" />
+      <ConfigPreview v-else-if="group === 'config'" :name="name" />
+    </GlassConfigProvider>
   </div>
 </template>
