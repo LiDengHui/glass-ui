@@ -12,7 +12,7 @@ glass-ui/
 │     ├─ tsconfig.build.json     # 声明文件生成配置
 │     ├─ dist/                   # pnpm build:lib 产物（不再手改）
 │     └─ src/
-│        ├─ components/          # 48 个组件目录（四件套 + 组合组件）
+│        ├─ components/          # 49 个组件目录（四件套 + 组合组件）
 │        ├─ icons/               # 由 Iconify ep 图标集生成的本地图标遮罩数据
 │        ├─ composables/         # useGlassConfig / useGlassModel / useFormItem / useOverlayStack
 │        ├─ i18n/                # 中英词典与动态语言加载
@@ -55,7 +55,7 @@ glass-ui/
 | `pnpm test:coverage` | 单元测试 + v8 覆盖率门禁 + SSR |
 | `pnpm test:e2e` | Playwright 真实浏览器 E2E + axe 无障碍审计 |
 | `pnpm test:all` | 单元 + SSR + E2E 全量 |
-| `pnpm check:arch` | 检查 48 个组件目录（含全部次级 SFC）是否符合架构规则 |
+| `pnpm check:arch` | 检查 49 个组件目录（含全部次级 SFC）是否符合架构规则 |
 | `pnpm check:duplicates` | 相似代码检查：组件库重复率 0%；apps 层重复时抽取到 `apps/share` |
 | `pnpm icons:gen` | 从 `@iconify-json/ep` 重新生成图标数据 |
 | `pnpm docs:gen` | 扫描组件类型与 Storybook meta 生成组件文档 |

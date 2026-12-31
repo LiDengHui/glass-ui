@@ -286,6 +286,11 @@ html.dark .docs-demo__dark {
   width: 100%;
 }
 
+.docs-demo .gu-menu--vertical {
+  width: 100%;
+  max-width: 260px;
+}
+
 .docs-demo .gu-dropdown__panel,
 .docs-demo .gu-popover__panel {
   max-width: min(320px, 80vw);

@@ -53,6 +53,7 @@ const groups = [
       { name: 'backtop', title: 'GlassBacktop 回到顶部' },
       { name: 'breadcrumb', title: 'GlassBreadcrumb 面包屑' },
       { name: 'dropdown', title: 'GlassDropdown 下拉菜单' },
+      { name: 'menu', title: 'GlassMenu 导航菜单' },
       { name: 'pagination', title: 'GlassPagination 分页' },
       { name: 'segmented', title: 'GlassSegmented 分段控制器' },
       { name: 'steps', title: 'GlassSteps 步骤条' },

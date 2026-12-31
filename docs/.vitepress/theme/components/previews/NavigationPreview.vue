@@ -5,11 +5,14 @@ import {
   GlassBreadcrumb,
   GlassButton,
   GlassDropdown,
+  GlassMenu,
   GlassPagination,
   GlassSegmented,
   GlassSteps,
   GlassTabs,
   type GlassDropdownItem,
+  type GlassMenuKey,
+  type GlassMenuItem,
   type GlassTabItem,
 } from '@dhlx/glass-ui'
 
@@ -103,6 +106,53 @@ const tabDisabledItems: GlassTabItem[] = [
   { label: '不可用标签', name: 'locked', disabled: true },
   { label: '配网参数', name: 'wifi' },
 ]
+
+const menuVertical = ref<GlassMenuKey>('device-list')
+const menuHover = ref<GlassMenuKey>('device-list')
+const menuHorizontal = ref<GlassMenuKey>('device-list')
+const menuAccordion = ref<GlassMenuKey>('device-list')
+const menuDisabled = ref<GlassMenuKey>('device-list')
+
+const menuItems: GlassMenuItem[] = [
+  { key: 'dashboard', label: '工作台', icon: 'ep:grid' },
+  {
+    key: 'devices',
+    label: '设备管理',
+    icon: 'ep:box',
+    children: [
+      { key: 'device-list', label: '设备列表', icon: 'ep:document' },
+      {
+        key: 'device-group',
+        label: '分组配置',
+        icon: 'ep:folder',
+        children: [
+          { key: 'group-east', label: '华东分组' },
+          { key: 'group-north', label: '华北分组' },
+          { key: 'group-archived', label: '已归档分组', disabled: true },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'reports',
+    label: '报表中心',
+    icon: 'ep:files',
+    children: [
+      { key: 'report-usage', label: '用量统计' },
+      { key: 'report-alarm', label: '告警记录' },
+    ],
+  },
+  { key: 'firmware', label: '固件升级', icon: 'ep:upload', divided: true },
+  {
+    key: 'account',
+    label: '账号与权限',
+    icon: 'ep:user',
+    children: [
+      { key: 'users', label: '用户管理' },
+      { key: 'roles', label: '角色权限' },
+    ],
+  },
+]
 </script>
 
 <template>
@@ -191,6 +241,69 @@ const tabDisabledItems: GlassTabItem[] = [
         <GlassDropdown :items="dropdownItems" disabled>
           <GlassButton type="info" disabled>禁用下拉 ▾</GlassButton>
         </GlassDropdown>
+      </section>
+    </template>
+
+    <template v-else-if="name === 'menu'">
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">垂直多级菜单（点击展开）</h4>
+        <GlassMenu
+          v-model="menuVertical"
+          :items="menuItems"
+          :default-open-keys="['devices', 'device-group']"
+        />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">悬停展开（trigger="hover"）</h4>
+        <GlassMenu
+          v-model="menuHover"
+          :items="menuItems"
+          trigger="hover"
+          :default-open-keys="['devices']"
+        />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">手风琴模式（accordion）</h4>
+        <GlassMenu
+          v-model="menuAccordion"
+          :items="menuItems"
+          accordion
+          :default-open-keys="['devices']"
+        />
+      </section>
+      <section class="docs-demo docs-demo--wide">
+        <h4 class="docs-demo__title">水平多级菜单（mode="horizontal"）</h4>
+        <GlassMenu
+          v-model="menuHorizontal"
+          :items="menuItems"
+          mode="horizontal"
+          trigger="hover"
+        />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用项与整体禁用</h4>
+        <GlassMenu
+          v-model="menuDisabled"
+          :items="menuItems"
+          :default-open-keys="['devices', 'device-group']"
+          disabled
+        />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸与自定义颜色</h4>
+        <GlassMenu v-model="menuVertical" :items="menuItems" size="small" />
+        <GlassMenu v-model="menuVertical" :items="menuItems" size="large" color="#a855f7" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">深色玻璃</h4>
+        <div class="docs-demo__dark">
+          <GlassMenu
+            v-model="menuVertical"
+            :items="menuItems"
+            glassTheme="dark"
+            :default-open-keys="['devices']"
+          />
+        </div>
       </section>
     </template>
 

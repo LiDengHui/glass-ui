@@ -42,7 +42,7 @@ const groups: Record<string, string[]> = {
     'timeline',
     'tree',
   ],
-  navigation: ['backtop', 'breadcrumb', 'dropdown', 'pagination', 'segmented', 'steps', 'tabs'],
+  navigation: ['backtop', 'breadcrumb', 'dropdown', 'menu', 'pagination', 'segmented', 'steps', 'tabs'],
   feedback: [
     'alert',
     'dialog',
