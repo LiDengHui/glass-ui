@@ -50,14 +50,18 @@ pnpm build            # 构建演示站（SPA）
 pnpm build-storybook  # 构建 Storybook 静态站点
 pnpm build:lib        # 构建组件库：ESM 模块 + .d.ts + style.css
 pnpm docs:gen         # 重新生成 docs/components 下各组件 API 文档
+pnpm docs:dev         # VitePress 组件说明书本地开发（/glass-ui/）
+pnpm docs:build       # 构建 VitePress 文档站点
+pnpm docs:deploy      # 构建并推送组件说明书到 gh-pages
 ```
 
 ## 文档
 
-完整文档入口见 [`docs/README.md`](./docs/README.md)：
+完整文档入口见 [`docs/index.md`](./docs/index.md)：
 
 - 指南：[安装与构建](./docs/guide/installation.md)、[快速开始](./docs/guide/quickstart.md)、[Monorepo 结构](./docs/guide/monorepo.md)、[按需使用](./docs/guide/on-demand.md)、[主题定制](./docs/guide/theming.md)、[图标](./docs/guide/icons.md)、[测试体系](./docs/guide/testing.md)、[国际化](./docs/guide/i18n.md)、[架构与规则](./docs/guide/architecture.md)、[提交规范](./docs/guide/commit-convention.md)、[代码书写规范](./docs/guide/code-style.md)、[版本发布规范](./docs/guide/release.md)
-- 组件：[组件总览](./docs/components/README.md) 与 `docs/components/<分组>/<组件>.md`（每个组件独立成篇，避免大文件）
+- 组件：[组件总览](./docs/components/index.md) 与 `docs/components/<分组>/<组件>.md`（每个组件独立成篇，避免大文件）
+- 在线说明书：GitHub Pages `https://lidengthui.github.io/glass-ui/`（VitePress，`gh-pages` 分支）
 - 组件 API 变更后执行 `pnpm docs:gen` 同步生成文档。
 
 ## 性能优化

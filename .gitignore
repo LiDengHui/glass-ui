@@ -9,3 +9,5 @@ release/
 *.tgz
 .env.local
 .openidea/
+docs/.vitepress/cache
+docs/.vitepress/dist

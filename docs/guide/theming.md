@@ -1,6 +1,6 @@
 # 主题定制
 
-Glass UI 的所有视觉参数都来自两层 SCSS Token，组件样式只消费第二层输出的 `--glass-*` CSS 变量。完整参数清单见仓库根目录 [TOKENS.md](../../TOKENS.md)。
+Glass UI 的所有视觉参数都来自两层 SCSS Token，组件样式只消费第二层输出的 `--glass-*` CSS 变量。完整参数清单见仓库根目录 [TOKENS.md](https://github.com/LiDengHui/glass-ui/blob/main/TOKENS.md)。
 
 ## 可视化主题定制器（独立项目）
 

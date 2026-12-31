@@ -21,6 +21,7 @@ export default defineMain({
     if (merged.optimizeDeps?.include) {
       merged.optimizeDeps.include = [...new Set(merged.optimizeDeps.include)]
     }
+    if (process.env.STORYBOOK_BASE) merged.base = process.env.STORYBOOK_BASE
     return merged
   },
 })

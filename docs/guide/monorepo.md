@@ -31,7 +31,7 @@ glass-ui/
 │     ├─ package.json            # name: glass-theme-customizer
 │     ├─ vite.config.ts          # 复用 apps/share 配置 + @dhlx/glass-ui 源码别名
 │     └─ src/                    # App.vue / ThemeCustomizer.vue / components / theme / main.ts / style.css
-├─ docs/                         # Markdown 文档（按指南/组件拆分，见 docs/README.md）
+├─ docs/                         # Markdown 文档（按指南/组件拆分，见 docs/index.md）
 ├─ src/                          # 演示站（App.vue / main.ts）
 ├─ tests/                        # Vitest 单元测试 + 纯 Node SSR 测试
 ├─ e2e/                          # Playwright 真实浏览器行为测试 + axe 无障碍审计

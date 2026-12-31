@@ -25,6 +25,9 @@ pnpm test:client     # 仅客户端测试
 pnpm test:ssr        # 仅 SSR 测试
 pnpm test:coverage   # 单元测试 + 覆盖率门禁 + SSR
 pnpm test:e2e        # Playwright 真实浏览器 E2E（复用/启动 6006 Storybook）
+pnpm docs:dev        # VitePress 组件说明书本地开发（/glass-ui/）
+pnpm docs:build      # 构建组件说明书站点
+pnpm docs:deploy     # 构建并发布组件说明书到 gh-pages
 pnpm test:all        # 单元 + SSR + E2E 全量
 pnpm check:arch      # 架构红线检查
 pnpm test:tokens     # 两层 SCSS Token 断言

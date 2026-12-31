@@ -527,6 +527,6 @@ for (const category of categoryOrder) {
   overviewLines.push(`| ${categoryTitles[category]} | ${items.map((item) => `[${item.label}](${item.link})`).join(' · ')} |`)
 }
 overviewLines.push('', '使用方式与安装说明见 [快速开始](../guide/installation.md)，按需引入见 [按需使用](../guide/on-demand.md)。\n')
-fs.writeFileSync(path.join(docsComponentsRoot, 'README.md'), overviewLines.join('\n'))
+fs.writeFileSync(path.join(docsComponentsRoot, 'index.md'), overviewLines.join('\n'))
 
 console.log(`generate-docs: 已生成 ${generated.length} 篇组件文档与组件总览`)

@@ -128,4 +128,4 @@
 - **组件文档**：`docs/components/<分组>/<组件目录>.md` 由 `scripts/generate-docs.mjs` 扫描 `types.ts`（Props/Emits/JSDoc）、`.vue`（withDefaults 默认值、模板插槽、exports）与 Storybook meta title 生成；禁止手改生成文件，修改组件 API 后执行 `pnpm docs:gen`。指南文档 `docs/guide/*.md` 按主题手写维护。
 - **大文件拆分**：文档按指南主题与单个组件拆分文件；组件代码保持四件套，纯逻辑提取到 `composables/`、`utils/` 或目录内 `context.ts` / `state.ts` / `service.ts`，不在单个 `.vue` 中堆叠多组件实现。
 - **相似代码红线**：`packages/glass-ui/src` 经 `pnpm check:duplicates` 检测重复率必须为 0%（默认 jscpd 阈值 `min-lines 5 / min-tokens 50`，排除 stories 与图标数据）；`apps` 层（含根演示站 `src`）出现相似代码时必须抽取到 `apps/share/`，不得在应用间复制实现。
-- **文档链接**：根 README 与 `docs/README.md` 是文档入口；更新指南结构时同步维护 `docs/README.md` 导航与 `docs/components/README.md`（总览由脚本自动重生成）。
+- **文档链接**：根 README 与 `docs/index.md` 是文档入口；更新指南结构时同步维护 `docs/.vitepress/config.mts` 导航与 `docs/components/index.md`（总览由脚本自动重生成）。

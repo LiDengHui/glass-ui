@@ -27,7 +27,7 @@ Glass UI 是一个基于 **Vue `3.6.0-rc.21` + Vite 7 + VueUse + SCSS + Storyboo
 
 ## 组件
 
-完整组件列表与 API 文档见 [组件总览](./components/README.md)。
+完整组件列表与 API 文档见 [组件总览](./components/index.md)。
 
 - 基础组件：Button（`icon`）、Divider、Icon（Iconify `ep` 图标集）、Link、Space
 - 表单组件：Checkbox、Form、Input（`prepend`/`append`/`prefix`/`suffix` 插槽、`prefixIcon`/`suffixIcon`）、InputNumber、Radio、Rate、Select（支持 `multiple` 多选）、Slider、Switch、TreeSelect（树形选择）
@@ -38,10 +38,11 @@ Glass UI 是一个基于 **Vue `3.6.0-rc.21` + Vite 7 + VueUse + SCSS + Storyboo
 
 ## 资源
 
-- [项目 README](../README.md)：仓库总览与快速命令
-- [ARCHITECTURE.md](../ARCHITECTURE.md)：架构规则唯一真源
-- [TOKENS.md](../TOKENS.md)：两层 SCSS Token 参数手册
-- [ROADMAP.md](../ROADMAP.md)：后续能力规划
+- 在线说明书：`https://lidengthui.github.io/glass-ui/`（VitePress，`gh-pages` 分支）
+- [项目 README](https://github.com/LiDengHui/glass-ui/blob/main/README.md)：仓库总览与快速命令
+- [ARCHITECTURE.md](https://github.com/LiDengHui/glass-ui/blob/main/ARCHITECTURE.md)：架构规则唯一真源
+- [TOKENS.md](https://github.com/LiDengHui/glass-ui/blob/main/TOKENS.md)：两层 SCSS Token 参数手册
+- [ROADMAP.md](https://github.com/LiDengHui/glass-ui/blob/main/ROADMAP.md)：后续能力规划
 - 主题定制器：独立项目 `apps/theme-customizer`，执行 `pnpm dev:theme` 后访问 `http://localhost:6007/`；左侧常驻参数控件与抽屉内 JSON 属性配置双向同步，实时预览全部组件并下载 `glass-theme.css`（见 [主题定制](./guide/theming.md)）
 - 测试体系：单元测试（Vitest，118 个）+ SSR（55 个）+ E2E（Playwright，36 个）+ 无障碍审计（axe-core），见 [测试体系](./guide/testing.md)
 - Storybook：仓库根目录执行 `pnpm storybook`，地址 `http://localhost:6006/`

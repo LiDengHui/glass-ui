@@ -1,6 +1,6 @@
 # 版本发布规范
 
-组件库发布包为 **`@dhlx/glass-ui`**，发布到 npm 公共 registry。版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)，变更记录维护在根目录 [`CHANGELOG.md`](../../CHANGELOG.md)。
+组件库发布包为 **`@dhlx/glass-ui`**，发布到 npm 公共 registry。版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)，变更记录维护在根目录 [`CHANGELOG.md`](https://github.com/LiDengHui/glass-ui/blob/main/CHANGELOG.md)。
 
 ## 1. 版本号规则
 
@@ -99,6 +99,22 @@ git push origin main --tags
 - `files` 包含 `dist`、`src`、`README.md`、`LICENSE`；
 - `pnpm release:check` 与 `pnpm release:pack` 均通过。
 
-## 7. 当前状态
+## 7. 组件说明书与 GitHub Pages
+
+组件说明书使用 **VitePress** 从 `docs/` 构建，静态产物发布到 `gh-pages` 分支：
+
+```bash
+pnpm docs:dev       # 本地开发，http://localhost:5173/glass-ui/
+pnpm docs:build     # 构建到 docs/.vitepress/dist
+pnpm docs:preview   # 本地预览构建产物
+pnpm docs:deploy    # 构建并推送到 gh-pages 分支
+```
+
+- 站点地址：`https://lidengthui.github.io/glass-ui/`
+- `VITEPRESS_BASE` 默认 `/glass-ui/`，与 GitHub Pages 项目路径一致。
+- 推送 `main` 后，`.github/workflows/pages.yml` 会自动构建并更新 `gh-pages` 分支。
+- GitHub 仓库首次启用 Pages 时，在 **Settings → Pages** 选择 **Deploy from a branch**，分支选 `gh-pages`、目录选 `/ (root)`。
+
+## 8. 当前状态
 
 仓库已完成 npm 发布配置与本地 tarball 校验；实际发布前需要在本机执行 `npm login` 并确认 `@dhlx` scope 权限。

@@ -1,6 +1,6 @@
 # 代码书写规范
 
-本规范是日常编码约定；更完整的架构红线以 [`ARCHITECTURE.md`](../../ARCHITECTURE.md) 与 [`AGENTS.md`](../../AGENTS.md) 为准。
+本规范是日常编码约定；更完整的架构红线以 [`ARCHITECTURE.md`](https://github.com/LiDengHui/glass-ui/blob/main/ARCHITECTURE.md) 与 [`AGENTS.md`](https://github.com/LiDengHui/glass-ui/blob/main/AGENTS.md) 为准。
 
 ## 1. Vue 组件
 

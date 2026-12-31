@@ -1,6 +1,6 @@
 # 架构与规则
 
-完整架构规则以仓库根目录 [ARCHITECTURE.md](../../ARCHITECTURE.md) 为唯一真源，本页是面向使用者的摘要。
+完整架构规则以仓库根目录 [ARCHITECTURE.md](https://github.com/LiDengHui/glass-ui/blob/main/ARCHITECTURE.md) 为唯一真源，本页是面向使用者的摘要。
 
 ## 源码分层
 
