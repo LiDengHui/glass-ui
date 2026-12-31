@@ -1,3 +1,10 @@
 @forward 'base';
 @forward 'derived';
 @forward 'mixins';
+
+@use 'mixins' as mix;
+
+// 可选工具类：任意滚动容器加 .glass-scrollbar 即获得液态玻璃滚动条
+.glass-scrollbar {
+  @include mix.glass-scrollbar;
+}

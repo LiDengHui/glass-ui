@@ -85,6 +85,7 @@
 | 磨砂材质 | `--glass-blur`（默认 28px）、`--glass-blur-dropdown`（35px）、`--glass-saturation`、`--glass-noise-opacity`、`--glass-sheen-gradient` | `--glass-blur` = `space-base × $blur-factor`；下拉模糊 = `--glass-blur × $panel-blur-ratio`；流光/噪点强度在 `$themes` 的 `sheen-*-alpha` / `noise-alpha` 配置 |
 | 组件独立参数 | `--glass-input-width`、`--glass-card-width`、`--glass-tag-height-ratio`、`--glass-card-pad-x` 等 | `_derived.scss` 中对应同名 SCSS 变量 |
 | 圆角层级 | 外层容器与标准控件 `--glass-radius`；内部条目 `--glass-item-radius-ratio`（默认 0.7）；微型元素 `--glass-radius-sm`；胶囊/圆形 `--glass-radius-pill` / `50%` | 外层与控件统一基础圆角并按尺寸档位联动；内部条目 = `--glass-radius × $item-radius-ratio` |
+| 滚动条 | `--glass-scrollbar-size`（默认 10.5px）；`--glass-scrollbar-thumb` / `-hover` / `-active` | 尺寸 = `$space-md`（跟随空间基数）；滑块颜色 = 当前主题文字色 × `$scrollbar-thumb-*` 不透明度（默认 0.3 / 0.46 / 0.6） |
 
 ## 4. 验证
 

@@ -209,6 +209,7 @@ function buildBaseVars(config: ThemeConfig, derived: DerivedMetrics): Record<str
     '--glass-icon-btn-size': px(derived.spaceLg * m.radiusRatio),
     '--glass-switch-pad': px(derived.spaceXs),
     '--glass-noise-tile': px(spaceSm * 24),
+    '--glass-scrollbar-size': px(derived.spaceMd),
   }
 }
 
@@ -294,6 +295,9 @@ function buildThemeVars(
     '--glass-slider-thumb-bg': rgba(white, 0.94),
     '--glass-switch-thumb-bg': rgba(white, 0.92),
     '--glass-thumb-shadow': `0 ${px(derived.spaceXs)} ${px(m.fontBase)} ${rgba(overlay, 0.22)}`,
+    '--glass-scrollbar-thumb': rgba(text, 0.3),
+    '--glass-scrollbar-thumb-hover': rgba(text, 0.46),
+    '--glass-scrollbar-thumb-active': rgba(text, 0.6),
   }
 }
 

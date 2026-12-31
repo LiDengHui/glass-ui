@@ -38,6 +38,26 @@ import './glass-theme.css'
 - `:root`：基础层/精确层变量、默认尺寸档位与浅色主题变量
 - `.glass-theme-light` 与 `.glass-theme-dark`：两套毛玻璃主题变量（`GlassConfigProvider` / `glassTheme` 切换时自动生效）
 - `.glass-size-small` 与 `.glass-size-large`：三档尺寸联动变量
+
+## 滚动条
+
+组件库内置纯 CSS 液态玻璃滚动条：透明轨道、内缩胶囊滑块、随浅/深主题自动取色，不接管原生滚动，无 JavaScript 监听。组件自身的滚动容器（Select / TreeSelect 下拉、InfiniteScroll、Table 横向滚动、Dialog / Drawer 内容区）已自动应用；业务方任意容器可加 `.glass-scrollbar` 工具类：
+
+```html
+<div class="my-panel glass-scrollbar">...</div>
+```
+
+```css
+/* 或按需覆盖滚动条令牌 */
+:root {
+  --glass-scrollbar-size: 10.5px;
+  --glass-scrollbar-thumb: rgba(24, 33, 61, 0.3);
+  --glass-scrollbar-thumb-hover: rgba(24, 33, 61, 0.46);
+  --glass-scrollbar-thumb-active: rgba(24, 33, 61, 0.6);
+}
+```
+
+Chromium / Safari 使用 `::-webkit-scrollbar-*` 绘制胶囊滑块与透明轨道；Firefox 等不支持该伪元素的浏览器回退到标准 `scrollbar-width: thin` + `scrollbar-color`（仅能控制粗细与颜色）。
 - 自定义变量覆盖块（`:root, .glass-theme-light, .glass-theme-dark`），写在页面文本框中的变量会追加到这里
 
 生成逻辑位于 `packages/glass-ui/src/theme/themeTokens.ts`（由 `glass-ui` 入口导出 `buildThemeCss`、`DEFAULT_THEME_CONFIG`、`parseCssVariables` 及 `ThemeConfig` 等类型），与 `_base.scss` / `_derived.scss` 的两层派生公式保持一致（`tests/theme.spec.ts` 断言生成结果）；需要编译期强制替换源码 Token 时仍可使用下文的 SCSS `@use ... with` 方案。

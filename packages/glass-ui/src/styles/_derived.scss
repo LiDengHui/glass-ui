@@ -133,6 +133,10 @@ $focus-ring-mix: 55% !default; // 焦点环描边颜色混合比例
 $switch-fill-start: 68% !default; // 开关开启态渐变起点混合比例
 $switch-fill-end: 52% !default; // 开关开启态渐变终点混合比例
 $bar-opacity: 0.55 !default; // 进度条/滑块填充条不透明度
+$scrollbar-size: $space-md !default; // 滚动条宽度/高度（跟随空间基数，默认 10.5px）
+$scrollbar-thumb-alpha: 0.3 !default; // 滚动条滑块基础不透明度
+$scrollbar-thumb-hover-alpha: 0.46 !default; // 滚动条滑块悬停不透明度
+$scrollbar-thumb-active-alpha: 0.6 !default; // 滚动条滑块拖动不透明度
 $motion-fast: math.div(b.$duration-base, b.$duration-ratio) !default; // 快档过渡时长（约 0.133s）
 $motion-normal: b.$duration-base !default; // 标准过渡时长（0.2s）
 $motion-slow: b.$duration-base * b.$duration-ratio !default; // 慢档过渡时长（0.3s）
@@ -171,6 +175,7 @@ $z-base: 1 !default; // 局部层叠基准（如步骤条节点浮于连接线�
   --glass-switch-fill-start: #{$switch-fill-start};
   --glass-switch-fill-end: #{$switch-fill-end};
   --glass-bar-opacity: #{$bar-opacity};
+  --glass-scrollbar-size: #{$scrollbar-size};
   --glass-title-font-ratio: #{$title-font-ratio};
   --glass-focus-ring-mix: #{$focus-ring-mix};
   --glass-motion-fast: #{$motion-fast};
@@ -325,6 +330,9 @@ $z-base: 1 !default; // 局部层叠基准（如步骤条节点浮于连接线�
   --glass-slider-thumb-bg: #{color.change($white, $alpha: 0.94)};
   --glass-switch-thumb-bg: #{color.change($white, $alpha: 0.92)};
   --glass-thumb-shadow: 0 #{$space-xs} #{b.$font-base} #{color.change($overlay, $alpha: 0.22)};
+  --glass-scrollbar-thumb: #{color.change($text, $alpha: $scrollbar-thumb-alpha)};
+  --glass-scrollbar-thumb-hover: #{color.change($text, $alpha: $scrollbar-thumb-hover-alpha)};
+  --glass-scrollbar-thumb-active: #{color.change($text, $alpha: $scrollbar-thumb-active-alpha)};
 }
 
 @each $theme-name, $theme in b.$themes {

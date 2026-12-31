@@ -109,7 +109,19 @@ const l2Drawer = compile(' with ($drawer-width: 520px)')
 assert.equal(getVar(l2Drawer, '--glass-drawer-width'), '520px', '精确改 drawer-width 生效')
 assert.equal(px(getVar(l2Drawer, '--glass-control-height')), 35, '精确改 drawer-width 不影响控件高度')
 
-// 8. 圆角层级：外层统一基础圆角，内部条目按 --glass-item-radius-ratio 派生
+// 8. 滚动条令牌：尺寸跟随空间基数，滑块颜色由各主题文字色派生
+assert.equal(px(getVar(base, '--glass-scrollbar-size')), 10.5)
+assert.equal(getVar(base, '--glass-scrollbar-size'), getVar(base, '--glass-space-md'))
+const l1Scrollbar = compile(' with ($font-base: 20px)')
+near(px(getVar(l1Scrollbar, '--glass-scrollbar-size')), (20 * 0.5) * 1.5, '滚动条尺寸随第一层字号基数联动')
+const l2Scrollbar = compile(' with ($scrollbar-size: 16px)')
+assert.equal(getVar(l2Scrollbar, '--glass-scrollbar-size'), '16px', '精确改 scrollbar-size 生效')
+assert.equal(getVar(base, '--glass-scrollbar-thumb', '.glass-theme-light'), 'rgba(24, 33, 61, 0.3)')
+assert.equal(getVar(base, '--glass-scrollbar-thumb-hover', '.glass-theme-light'), 'rgba(24, 33, 61, 0.46)')
+assert.equal(getVar(base, '--glass-scrollbar-thumb', '.glass-theme-dark'), 'rgba(243, 246, 255, 0.3)')
+assert.equal(getVar(base, '--glass-scrollbar-thumb-active', '.glass-theme-dark'), 'rgba(243, 246, 255, 0.6)')
+
+// 9. 圆角层级：外层统一基础圆角，内部条目按 --glass-item-radius-ratio 派生
 assert.equal(getVar(base, '--glass-item-radius-ratio'), '0.7')
 const l2Item = compile(' with ($item-radius-ratio: 0.6)')
 assert.equal(getVar(l2Item, '--glass-item-radius-ratio'), '0.6')
