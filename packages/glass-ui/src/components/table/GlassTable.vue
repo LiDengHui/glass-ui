@@ -306,6 +306,7 @@ function cellValue(row: TableRow, column: GlassTableColumn) {
 
 .gu-table {
   @include mix.glass-surface;
+  @include mix.glass-scrollbar;
 
   width: 100%;
   overflow-x: auto;

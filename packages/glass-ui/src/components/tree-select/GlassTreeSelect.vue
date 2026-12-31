@@ -246,6 +246,7 @@ onBeforeUnmount(() => {
 
 .gu-tree-select__panel {
   @include mix.glass-dropdown-surface;
+  @include mix.glass-scrollbar;
 
   position: fixed;
   z-index: var(--glass-z-popper);

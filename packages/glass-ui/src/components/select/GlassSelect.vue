@@ -291,6 +291,7 @@ onClickOutside(rootRef, () => {
 
 .gu-select__dropdown {
   @include mix.glass-dropdown-surface;
+  @include mix.glass-scrollbar;
 
   position: absolute;
   top: calc(100% + var(--glass-space-xs));

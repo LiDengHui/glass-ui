@@ -95,6 +95,7 @@ onMounted(() => {
 
 .gu-infinite-scroll {
   @include mix.glass-surface;
+  @include mix.glass-scrollbar;
 
   width: 100%;
   max-width: 100%;
