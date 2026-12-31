@@ -46,7 +46,7 @@ const widthValue = computed(() => (typeof props.width === 'number' ? `${props.wi
       <div
         v-if="dialogVisible"
         class="gu-dialog__overlay"
-        :class="[themeClass, sizeClass]"
+        :class="[themeClass, sizeClass, { 'is-fullscreen': fullscreen }]"
         :style="accentStyle"
         @click.self="onOverlayClick"
       >
@@ -94,6 +94,10 @@ const widthValue = computed(() => (typeof props.width === 'number' ? `${props.wi
   align-items: center;
   justify-content: center;
   padding: var(--glass-space-xl);
+
+  &.is-fullscreen {
+    padding: 0;
+  }
 }
 
 .gu-dialog {
@@ -105,6 +109,11 @@ const widthValue = computed(() => (typeof props.width === 'number' ? `${props.wi
     max-width: none;
     max-height: none;
     border-radius: 0;
+
+    .gu-dialog__body {
+      flex: 1;
+      min-height: 0;
+    }
   }
 }
 

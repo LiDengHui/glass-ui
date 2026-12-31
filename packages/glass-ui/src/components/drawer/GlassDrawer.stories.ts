@@ -82,3 +82,8 @@ export const CustomColor = meta.story({
   args: { color: '#a855f7', glassTheme: 'dark', title: '自定义颜色抽屉' },
   render: (args) => renderDrawerDemo(args),
 })
+
+export const Fullscreen = meta.story({
+  args: { fullscreen: true, title: '全屏抽屉' },
+  render: (args) => renderDrawerDemo({ ...args, label: '打开全屏抽屉' }),
+})

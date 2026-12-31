@@ -17,6 +17,8 @@ export interface GlassDrawerProps {
   closeOnPressEscape?: boolean
   /** 是否显示关闭按钮 */
   showClose?: boolean
+  /** 是否全屏显示 */
+  fullscreen?: boolean
   /** 打开时是否锁定页面滚动 */
   lockScroll?: boolean
   /** Teleport 目标选择器，默认 body */

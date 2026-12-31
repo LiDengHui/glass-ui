@@ -69,6 +69,31 @@ describe('浮层与反馈组件增强行为', () => {
     expect(document.querySelector('.gu-dialog')).toBeNull()
   })
 
+  it('Dialog / Drawer 全屏模式为面板与遮罩添加 is-fullscreen 类', async () => {
+    const dialog = mountGlass(GlassDialog, { modelValue: true, title: '全屏弹窗', fullscreen: true })
+    await dialog.tick()
+    await wait(40)
+    await nextTick()
+    expect(document.querySelector('.gu-dialog__overlay')?.classList.contains('is-fullscreen')).toBe(true)
+    expect(document.querySelector('.gu-dialog')?.classList.contains('is-fullscreen')).toBe(true)
+    dialog.unmount()
+
+    const drawer = mountGlass(GlassDrawer, { modelValue: true, title: '全屏抽屉', side: 'left', fullscreen: true })
+    await drawer.tick()
+    await wait(350)
+    await nextTick()
+    expect(document.querySelector('.gu-drawer__overlay')?.classList.contains('is-fullscreen')).toBe(true)
+    expect(document.querySelector('.gu-drawer')?.classList.contains('is-fullscreen')).toBe(true)
+    drawer.unmount()
+
+    const sized = mountGlass(GlassDrawer, { modelValue: true, title: '100% 抽屉', side: 'bottom', drawerSize: '100%' })
+    await sized.tick()
+    await wait(350)
+    await nextTick()
+    expect(document.querySelector('.gu-drawer')?.classList.contains('is-fullscreen')).toBe(true)
+    sized.unmount()
+  })
+
   it('Drawer 支持方向类、footer close 插槽与点击遮罩关闭', async () => {
     const withFooter = track(mountGlass(GlassDrawer, {
       modelValue: true,

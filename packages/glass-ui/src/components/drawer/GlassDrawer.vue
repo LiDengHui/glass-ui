@@ -14,6 +14,7 @@ const props = withDefaults(defineProps<GlassDrawerProps>(), {
   closeOnClickModal: true,
   closeOnPressEscape: true,
   showClose: true,
+  fullscreen: false,
   lockScroll: true,
   teleportTo: undefined,
   size: undefined,
@@ -37,10 +38,19 @@ const drawerVisible = overlay.visible
 const closeDrawer = overlay.close
 const onOverlayClick = overlay.onOverlayClick
 
+const isHorizontal = computed(() => props.side === 'left' || props.side === 'right')
 const drawerStyle = computed(() => {
   if (props.drawerSize === undefined) return {}
   const value = typeof props.drawerSize === 'number' ? `${props.drawerSize}px` : props.drawerSize
-  return props.side === 'left' || props.side === 'right' ? { width: value } : { height: value }
+  return isHorizontal.value ? { width: value } : { height: value }
+})
+
+const isFullscreen = computed(() => {
+  if (props.fullscreen) return true
+  if (props.drawerSize === undefined) return false
+  const size = String(props.drawerSize).trim()
+  if (size === '100%') return true
+  return size === (isHorizontal.value ? '100vw' : '100vh')
 })
 </script>
 
@@ -50,13 +60,13 @@ const drawerStyle = computed(() => {
       <div
         v-if="drawerVisible"
         class="gu-drawer__overlay"
-        :class="[themeClass, sizeClass, `is-${side}`]"
+        :class="[themeClass, sizeClass, `is-${side}`, { 'is-fullscreen': isFullscreen }]"
         :style="accentStyle"
         @click.self="onOverlayClick"
       >
         <div
           class="gu-drawer"
-          :class="`is-${side}`"
+          :class="[`is-${side}`, { 'is-fullscreen': isFullscreen }]"
           :style="[drawerStyle, accentStyle]"
           role="dialog"
           aria-modal="true"
@@ -112,6 +122,10 @@ const drawerStyle = computed(() => {
   &.is-bottom {
     align-items: flex-end;
   }
+
+  &.is-fullscreen {
+    padding: 0;
+  }
 }
 
 .gu-drawer {
@@ -127,6 +141,14 @@ const drawerStyle = computed(() => {
   &.is-bottom {
     width: 100%;
     height: var(--glass-drawer-height);
+  }
+
+  &.is-fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
   }
 }
 

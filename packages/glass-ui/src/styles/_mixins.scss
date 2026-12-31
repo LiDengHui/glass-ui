@@ -301,6 +301,7 @@
 
 @mixin glass-modal-header {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   padding: calc(var(--glass-padding-x) * var(--glass-dialog-header-pad-y)) calc(var(--glass-padding-x) * var(--glass-dialog-pad));
@@ -337,12 +338,14 @@
   padding: calc(var(--glass-padding-x) * var(--glass-dialog-pad));
   font-size: var(--glass-font-size);
   line-height: var(--glass-leading-relaxed);
+  min-height: 0;
   overflow-y: auto;
   @include glass-scrollbar;
 }
 
 @mixin glass-modal-footer {
   display: flex;
+  flex-shrink: 0;
   justify-content: flex-end;
   gap: var(--glass-gap);
   padding: calc(var(--glass-padding-x) * var(--glass-dialog-footer-pad-y)) calc(var(--glass-padding-x) * var(--glass-dialog-pad));
