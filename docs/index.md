@@ -38,7 +38,7 @@ Glass UI 是一个基于 **Vue `3.6.0-rc.21` + Vite 7 + VueUse + SCSS + Storyboo
 
 ## 资源
 
-- 在线说明书：`https://lidengthui.github.io/glass-ui/`（VitePress，`gh-pages` 分支）
+- 在线说明书：`https://LiDengHui.github.io/glass-ui/`（VitePress，`gh-pages` 分支）
 - [项目 README](https://github.com/LiDengHui/glass-ui/blob/main/README.md)：仓库总览与快速命令
 - [ARCHITECTURE.md](https://github.com/LiDengHui/glass-ui/blob/main/ARCHITECTURE.md)：架构规则唯一真源
 - [TOKENS.md](https://github.com/LiDengHui/glass-ui/blob/main/TOKENS.md)：两层 SCSS Token 参数手册

@@ -110,7 +110,7 @@ pnpm docs:preview   # 本地预览构建产物
 pnpm docs:deploy    # 构建并推送到 gh-pages 分支
 ```
 
-- 站点地址：`https://lidengthui.github.io/glass-ui/`
+- 站点地址：`https://LiDengHui.github.io/glass-ui/`
 - `VITEPRESS_BASE` 默认 `/glass-ui/`，与 GitHub Pages 项目路径一致。
 - 推送 `main` 后，`.github/workflows/pages.yml` 会自动构建并更新 `gh-pages` 分支。
 - GitHub 仓库首次启用 Pages 时，在 **Settings → Pages** 选择 **Deploy from a branch**，分支选 `gh-pages`、目录选 `/ (root)`。

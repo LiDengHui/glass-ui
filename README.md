@@ -61,7 +61,7 @@ pnpm docs:deploy      # 构建并推送组件说明书到 gh-pages
 
 - 指南：[安装与构建](./docs/guide/installation.md)、[快速开始](./docs/guide/quickstart.md)、[Monorepo 结构](./docs/guide/monorepo.md)、[按需使用](./docs/guide/on-demand.md)、[主题定制](./docs/guide/theming.md)、[图标](./docs/guide/icons.md)、[测试体系](./docs/guide/testing.md)、[国际化](./docs/guide/i18n.md)、[架构与规则](./docs/guide/architecture.md)、[提交规范](./docs/guide/commit-convention.md)、[代码书写规范](./docs/guide/code-style.md)、[版本发布规范](./docs/guide/release.md)
 - 组件：[组件总览](./docs/components/index.md) 与 `docs/components/<分组>/<组件>.md`（每个组件独立成篇，避免大文件）
-- 在线说明书：GitHub Pages `https://lidengthui.github.io/glass-ui/`（VitePress，`gh-pages` 分支）
+- 在线说明书：GitHub Pages `https://LiDengHui.github.io/glass-ui/`（VitePress，`gh-pages` 分支）
 - 组件 API 变更后执行 `pnpm docs:gen` 同步生成文档。
 
 ## 性能优化

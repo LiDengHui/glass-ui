@@ -32,4 +32,4 @@ git(['update-ref', 'refs/heads/gh-pages', commit])
 fs.rmSync(tmpIndex, { force: true })
 git(['push', 'origin', 'gh-pages', '--force'], { stdio: 'inherit' })
 
-console.log('docs:deploy: https://lidengthui.github.io/glass-ui/')
+console.log('docs:deploy: https://LiDengHui.github.io/glass-ui/')
