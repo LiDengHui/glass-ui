@@ -80,6 +80,8 @@ const preview = reactive<{
   radio: GlassRadioValue
   rate: number
   tab: string
+  tabLine: string
+  tabCard: string
   collapse: Array<string | number>
   segmented: string | number
   treeValue: string | number | ''
@@ -106,6 +108,8 @@ const preview = reactive<{
   radio: 'a',
   rate: 3.5,
   tab: 'info',
+  tabLine: 'info',
+  tabCard: 'info',
   collapse: ['1'],
   segmented: 'week',
   treeValue: 'sh',
@@ -235,314 +239,318 @@ function onInfiniteLoad() {
 </script>
 
 <template>
-  <GlassCard class="tc-card tc-preview-card" header="实时预览（全部组件）">
-    <div :id="PREVIEW_SCOPE.slice(1)" class="tc-preview" :class="`is-${previewTheme}`">
-      <GlassConfigProvider :theme="previewTheme" :size="previewSize">
-        <div class="tc-preview-content">
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">基础组件 · Button / Icon / Link / Tag / Badge / Avatar / Space / Divider / Progress</h4>
-            <div class="tc-preview-row">
-              <GlassButton>主要按钮</GlassButton>
-              <GlassButton type="success" icon="ep:check">成功</GlassButton>
-              <GlassButton type="warning" icon="ep:warning">警告</GlassButton>
-              <GlassButton type="danger" icon="ep:delete">删除</GlassButton>
-              <GlassButton type="info" round>次要操作</GlassButton>
-              <GlassButton loading>加载中</GlassButton>
-            </div>
-            <div class="tc-preview-row">
-              <GlassIcon icon="ep:search" />
-              <GlassIcon icon="ep:setting" />
-              <GlassIcon icon="ep:view" />
-              <GlassIcon icon="ep:star-filled" />
-              <GlassLink href="#preview">GlassLink 链接</GlassLink>
-              <GlassTag>默认</GlassTag>
-              <GlassTag type="success" round>成功</GlassTag>
-              <GlassTag type="warning">警告</GlassTag>
-              <GlassTag type="danger">危险</GlassTag>
-              <GlassTag closable>可关闭</GlassTag>
-              <GlassBadge :value="12">
-                <GlassAvatar>GU</GlassAvatar>
-              </GlassBadge>
-              <GlassAvatar shape="square">方</GlassAvatar>
-              <GlassSpace>
-                <GlassTag size="small">Space A</GlassTag>
-                <GlassTag size="small">Space B</GlassTag>
-              </GlassSpace>
-            </div>
-            <GlassDivider>Divider 分割线</GlassDivider>
-            <div class="tc-preview-row">
-              <GlassProgress :percentage="preview.level" status="success" />
-              <GlassProgress :percentage="preview.level" type="circle" />
-            </div>
-          </section>
-
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">表单组件 · Input / InputNumber / Select / Switch / Slider / Checkbox / Radio / Rate / Form / TreeSelect</h4>
-            <div class="tc-preview-grid">
-              <GlassInput
-                v-model="preview.name"
-                prefix-icon="ep:search"
-                clearable
-                placeholder="Input 输入框"
-              />
-              <GlassInputNumber v-model="preview.inputNumber" :min="0" :max="99" />
-              <GlassSelect
-                :model-value="preview.channel"
-                :options="channelOptions"
-                clearable
-                placeholder="Select 选择器"
-                @update:model-value="onChannelChange"
-              />
-              <GlassTreeSelect
-                :model-value="preview.treeSelect"
-                :data="treeData"
-                default-expand-all
-                clearable
-                placeholder="TreeSelect 树形选择"
-                :teleport-to="PREVIEW_SCOPE"
-                @update:model-value="onTreeSelectChange"
-              />
-            </div>
-            <div class="tc-preview-grid tc-preview-controls">
-              <div class="tc-preview-inline">
-                <GlassSwitch v-model="preview.enabled" />
-                <span>Switch 开关</span>
-              </div>
-              <GlassSlider v-model="preview.level" />
-              <div class="tc-preview-inline">
-                <GlassCheckbox v-model="preview.checkbox" label="Checkbox 复选" />
-              </div>
-              <GlassCheckboxGroup v-model="preview.checkboxGroup">
-                <GlassCheckbox value="a" label="选项 A" />
-                <GlassCheckbox value="b" label="选项 B" />
-              </GlassCheckboxGroup>
-              <GlassRadioGroup v-model="preview.radio">
-                <GlassRadio value="a" label="单选框 A" />
-                <GlassRadio value="b" label="单选框 B" />
-              </GlassRadioGroup>
-              <GlassRate v-model="preview.rate" allow-half show-score />
-            </div>
-            <GlassForm :model="formModel" label-position="left" label-width="76px">
-              <GlassFormItem prop="name" label="Form 表单">
-                <GlassInput v-model="formModel.name" clearable placeholder="FormItem + Input" />
-              </GlassFormItem>
-            </GlassForm>
-          </section>
-
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">数据展示 · Card / Collapse / Tree / Skeleton / Empty / Result / Table / Pagination</h4>
-            <div class="tc-preview-grid">
-              <GlassCard header="Card 卡片">
-                <p class="tc-preview-text">Card 内容区域</p>
-              </GlassCard>
-              <GlassCollapse v-model="preview.collapse" :items="collapseItems" />
-              <GlassTree
-                :data="treeData"
-                :model-value="preview.treeValue"
-                default-expand-all
-                @update:model-value="onTreeChange"
-              />
-            </div>
-            <div class="tc-preview-grid">
-              <GlassSkeleton :rows="2" title />
-              <GlassEmpty description="Empty 空状态" />
-              <GlassResult status="success" title="Result 结果" sub-title="操作成功" />
-            </div>
-            <GlassTable
-              v-model:selected-keys="preview.selectedKeys"
-              :data="tableData"
-              :columns="tableColumns"
-              row-key="id"
-              children-key="children"
-              default-expand-all
-              selection
-              stripe
-              border
-            />
-            <div class="tc-preview-row">
-              <GlassPagination v-model:current-page="preview.page" :total="48" :page-size="10" />
-            </div>
-          </section>
-
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">导航组件 · Tabs / Segmented / Breadcrumb / Steps / Dropdown / Backtop</h4>
-            <div class="tc-preview-row">
-              <GlassTabs v-model="preview.tab" :items="tabItems" />
-              <GlassSegmented v-model="preview.segmented" :options="segmentedOptions" />
-            </div>
-            <GlassBreadcrumb :items="breadcrumbItems" />
-            <GlassSteps :items="stepItems" :active="1" />
-            <div class="tc-preview-row">
-              <GlassDropdown :items="dropdownItems" :teleport-to="PREVIEW_SCOPE">
-                <GlassButton type="info" size="small" icon="ep:more-filled">
-                  Dropdown 下拉
-                </GlassButton>
-              </GlassDropdown>
-              <GlassBacktop :visibility-height="0" />
-            </div>
-          </section>
-
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">反馈组件 · Alert / Tooltip / Popover / Dialog / Drawer / Message / Notification / Loading</h4>
-            <GlassAlert
-              type="success"
-              title="Alert 警告"
-              description="毛玻璃提示内容"
-              :closable="false"
-            />
-            <div class="tc-preview-row">
-              <GlassTooltip content="Tooltip 文字提示" :teleport-to="PREVIEW_SCOPE">
-                <GlassButton type="info" size="small">Tooltip 提示</GlassButton>
-              </GlassTooltip>
-              <GlassPopover
-                title="Popover 标题"
-                content="Popover 气泡内容"
-                :teleport-to="PREVIEW_SCOPE"
-              >
-                <GlassButton type="info" size="small">Popover 气泡</GlassButton>
-              </GlassPopover>
-              <GlassButton type="info" size="small" @click="preview.dialogVisible = true">
-                Dialog 对话框
-              </GlassButton>
-              <GlassButton type="info" size="small" @click="preview.drawerVisible = true">
-                Drawer 抽屉
-              </GlassButton>
-              <GlassLoading text="Loading 加载" />
-            </div>
-            <div class="tc-preview-row">
-              <GlassMessage
-                v-if="preview.messageVisible"
-                message="Message 消息提示"
-                type="success"
-                @close="preview.messageVisible = false"
-              />
-              <GlassButton
-                v-else
-                type="info"
-                size="small"
-                @click="preview.messageVisible = true"
-              >
-                显示 Message
-              </GlassButton>
-              <GlassNotification
-                v-if="preview.notificationVisible"
-                title="Notification 通知"
-                message="通知正文"
-                type="info"
-                @close="preview.notificationVisible = false"
-              />
-              <GlassButton
-                v-else
-                type="info"
-                size="small"
-                @click="preview.notificationVisible = true"
-              >
-                显示 Notification
-              </GlassButton>
-            </div>
-          </section>
-
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">Others · Popconfirm / Carousel / Timeline / Calendar / Image / InfiniteScroll</h4>
-            <div class="tc-preview-row">
-              <GlassPopconfirm
-                title="Popconfirm 确认"
-                content="确认执行该操作吗？"
-                :teleport-to="PREVIEW_SCOPE"
-              >
-                <GlassButton type="danger" size="small">Popconfirm 确认</GlassButton>
-              </GlassPopconfirm>
-              <GlassTimeline>
-                <GlassTimelineItem timestamp="2026-12-31 09:30" type="success">
-                  设备配网完成
-                </GlassTimelineItem>
-                <GlassTimelineItem timestamp="2026-12-31 10:15" type="primary" hollow>
-                  同步通道参数
-                </GlassTimelineItem>
-              </GlassTimeline>
-            </div>
-            <div class="tc-preview-grid">
-              <GlassCarousel
-                v-model="preview.carousel"
-                :autoplay="false"
-                height="160px"
-                arrow="always"
-                indicator-position="outside"
-              >
-                <GlassCarouselItem label="Slide 1">
-                  <div class="tc-preview-slide is-one">Slide 1</div>
-                </GlassCarouselItem>
-                <GlassCarouselItem label="Slide 2">
-                  <div class="tc-preview-slide is-two">Slide 2</div>
-                </GlassCarouselItem>
-                <GlassCarouselItem label="Slide 3">
-                  <div class="tc-preview-slide is-three">Slide 3</div>
-                </GlassCarouselItem>
-              </GlassCarousel>
-              <GlassCalendar v-model="preview.calendarDate" />
-            </div>
-            <div class="tc-preview-grid">
-              <GlassImage
-                :src="previewImage"
-                alt="Glass Image 示例"
-                :width="180"
-                :height="110"
-                :preview-src-list="[previewImage]"
-                :preview-teleport-to="PREVIEW_SCOPE"
-              />
-              <GlassInfiniteScroll
-                :height="140"
-                :loading="preview.infiniteLoading"
-                :finished="preview.infiniteFinished"
-                @load="onInfiniteLoad"
-              >
-                <div v-for="item in preview.infiniteItems" :key="item" class="tc-preview-infinite-item">
-                  {{ item }}
-                </div>
-              </GlassInfiniteScroll>
-            </div>
-          </section>
-
-          <section class="tc-preview-section">
-            <h4 class="tc-section-heading">全局配置 · ConfigProvider</h4>
-            <GlassConfigProvider size="small">
+  <div :id="PREVIEW_SCOPE.slice(1)" class="tc-preview-scope">
+    <GlassCard class="tc-card tc-preview-card" header="实时预览（全部组件）">
+      <div class="tc-preview" :class="`is-${previewTheme}`">
+        <GlassConfigProvider :theme="previewTheme" :size="previewSize">
+          <div class="tc-preview-content">
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">基础组件 · Button / Icon / Link / Tag / Badge / Avatar / Space / Divider / Progress</h4>
               <div class="tc-preview-row">
-                <GlassButton>ConfigProvider small 按钮</GlassButton>
-                <GlassTag type="primary" round>ConfigProvider 继承</GlassTag>
+                <GlassButton>主要按钮</GlassButton>
+                <GlassButton type="success" icon="ep:check">成功</GlassButton>
+                <GlassButton type="warning" icon="ep:warning">警告</GlassButton>
+                <GlassButton type="danger" icon="ep:delete">删除</GlassButton>
+                <GlassButton type="info" round>次要操作</GlassButton>
+                <GlassButton loading>加载中</GlassButton>
               </div>
-            </GlassConfigProvider>
-          </section>
+              <div class="tc-preview-row">
+                <GlassIcon icon="ep:search" />
+                <GlassIcon icon="ep:setting" />
+                <GlassIcon icon="ep:view" />
+                <GlassIcon icon="ep:star-filled" />
+                <GlassLink href="#preview">GlassLink 链接</GlassLink>
+                <GlassTag>默认</GlassTag>
+                <GlassTag type="success" round>成功</GlassTag>
+                <GlassTag type="warning">警告</GlassTag>
+                <GlassTag type="danger">危险</GlassTag>
+                <GlassTag closable>可关闭</GlassTag>
+                <GlassBadge :value="12">
+                  <GlassAvatar>GU</GlassAvatar>
+                </GlassBadge>
+                <GlassAvatar shape="square">方</GlassAvatar>
+                <GlassSpace>
+                  <GlassTag>Space A</GlassTag>
+                  <GlassTag>Space B</GlassTag>
+                </GlassSpace>
+              </div>
+              <GlassDivider>Divider 分割线</GlassDivider>
+              <div class="tc-preview-row">
+                <GlassProgress :percentage="preview.level" status="success" />
+                <GlassProgress :percentage="preview.level" type="circle" />
+              </div>
+            </section>
 
-          <GlassDialog
-            v-model="preview.dialogVisible"
-            title="Dialog 对话框预览"
-            :width="420"
-            :teleport-to="PREVIEW_SCOPE"
-          >
-            <p class="tc-preview-text">Dialog 内容随主题变量实时变化。</p>
-            <template #footer="{ close }">
-              <GlassButton type="info" size="small" @click="close">关闭</GlassButton>
-            </template>
-          </GlassDialog>
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">表单组件 · Input / InputNumber / Select / Switch / Slider / Checkbox / Radio / Rate / Form / TreeSelect</h4>
+              <div class="tc-preview-grid">
+                <GlassInput
+                  v-model="preview.name"
+                  prefix-icon="ep:search"
+                  clearable
+                  placeholder="Input 输入框"
+                />
+                <GlassInputNumber v-model="preview.inputNumber" :min="0" :max="99" />
+                <GlassSelect
+                  :model-value="preview.channel"
+                  :options="channelOptions"
+                  clearable
+                  placeholder="Select 选择器"
+                  @update:model-value="onChannelChange"
+                />
+                <GlassTreeSelect
+                  :model-value="preview.treeSelect"
+                  :data="treeData"
+                  default-expand-all
+                  clearable
+                  placeholder="TreeSelect 树形选择"
+                  :teleport-to="PREVIEW_SCOPE"
+                  @update:model-value="onTreeSelectChange"
+                />
+              </div>
+              <div class="tc-preview-grid tc-preview-controls">
+                <div class="tc-preview-inline">
+                  <GlassSwitch v-model="preview.enabled" />
+                  <span>Switch 开关</span>
+                </div>
+                <GlassSlider v-model="preview.level" />
+                <div class="tc-preview-inline">
+                  <GlassCheckbox v-model="preview.checkbox" label="Checkbox 复选" />
+                </div>
+                <GlassCheckboxGroup v-model="preview.checkboxGroup">
+                  <GlassCheckbox value="a" label="选项 A" />
+                  <GlassCheckbox value="b" label="选项 B" />
+                </GlassCheckboxGroup>
+                <GlassRadioGroup v-model="preview.radio">
+                  <GlassRadio value="a" label="单选框 A" />
+                  <GlassRadio value="b" label="单选框 B" />
+                </GlassRadioGroup>
+                <GlassRate v-model="preview.rate" allow-half show-score />
+              </div>
+              <GlassForm :model="formModel" label-position="left" label-width="76px">
+                <GlassFormItem prop="name" label="Form 表单">
+                  <GlassInput v-model="formModel.name" clearable placeholder="FormItem + Input" />
+                </GlassFormItem>
+              </GlassForm>
+            </section>
 
-          <GlassDrawer
-            v-model="preview.drawerVisible"
-            title="Drawer 抽屉预览"
-            side="right"
-            :drawer-size="320"
-            :teleport-to="PREVIEW_SCOPE"
-          >
-            <p class="tc-preview-text">Drawer 内容随主题变量实时变化。</p>
-          </GlassDrawer>
-        </div>
-      </GlassConfigProvider>
-    </div>
-  </GlassCard>
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">数据展示 · Card / Collapse / Tree / Skeleton / Empty / Result / Table / Pagination</h4>
+              <div class="tc-preview-grid">
+                <GlassCard header="Card 卡片">
+                  <p class="tc-preview-text">Card 内容区域</p>
+                </GlassCard>
+                <GlassCollapse v-model="preview.collapse" :items="collapseItems" />
+                <GlassTree
+                  :data="treeData"
+                  :model-value="preview.treeValue"
+                  default-expand-all
+                  @update:model-value="onTreeChange"
+                />
+              </div>
+              <div class="tc-preview-grid">
+                <GlassSkeleton :rows="2" title />
+                <GlassEmpty description="Empty 空状态" />
+                <GlassResult status="success" title="Result 结果" sub-title="操作成功" />
+              </div>
+              <GlassTable
+                v-model:selected-keys="preview.selectedKeys"
+                :data="tableData"
+                :columns="tableColumns"
+                row-key="id"
+                children-key="children"
+                default-expand-all
+                selection
+                stripe
+                border
+              />
+              <div class="tc-preview-row">
+                <GlassPagination v-model:current-page="preview.page" :total="48" :page-size="10" />
+              </div>
+            </section>
+
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">导航组件 · Tabs / Segmented / Breadcrumb / Steps / Dropdown / Backtop</h4>
+              <div class="tc-preview-row">
+                <GlassTabs v-model="preview.tab" :items="tabItems" closable addable />
+                <GlassSegmented v-model="preview.segmented" :options="segmentedOptions" />
+              </div>
+              <div class="tc-preview-row">
+                <GlassTabs v-model="preview.tabLine" :items="tabItems" type="line" />
+                <GlassTabs v-model="preview.tabCard" :items="tabItems" type="card" closable addable />
+              </div>
+              <GlassBreadcrumb :items="breadcrumbItems" />
+              <GlassSteps :items="stepItems" :active="1" />
+              <div class="tc-preview-row">
+                <GlassDropdown :items="dropdownItems" :teleport-to="PREVIEW_SCOPE">
+                  <GlassButton type="info" icon="ep:more-filled">
+                    Dropdown 下拉
+                  </GlassButton>
+                </GlassDropdown>
+                <GlassBacktop :visibility-height="0" />
+              </div>
+            </section>
+
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">反馈组件 · Alert / Tooltip / Popover / Dialog / Drawer / Message / Notification / Loading</h4>
+              <GlassAlert
+                type="success"
+                title="Alert 警告"
+                description="毛玻璃提示内容"
+                :closable="false"
+              />
+              <div class="tc-preview-row">
+                <GlassTooltip content="Tooltip 文字提示" :teleport-to="PREVIEW_SCOPE">
+                  <GlassButton type="info">Tooltip 提示</GlassButton>
+                </GlassTooltip>
+                <GlassPopover
+                  title="Popover 标题"
+                  content="Popover 气泡内容"
+                  :teleport-to="PREVIEW_SCOPE"
+                >
+                  <GlassButton type="info">Popover 气泡</GlassButton>
+                </GlassPopover>
+                <GlassButton type="info" @click="preview.dialogVisible = true">
+                  Dialog 对话框
+                </GlassButton>
+                <GlassButton type="info" @click="preview.drawerVisible = true">
+                  Drawer 抽屉
+                </GlassButton>
+                <GlassLoading text="Loading 加载" />
+              </div>
+              <div class="tc-preview-row">
+                <GlassMessage
+                  v-if="preview.messageVisible"
+                  message="Message 消息提示"
+                  type="success"
+                  @close="preview.messageVisible = false"
+                />
+                <GlassButton
+                  v-else
+                  type="info"
+                  @click="preview.messageVisible = true"
+                >
+                  显示 Message
+                </GlassButton>
+                <GlassNotification
+                  v-if="preview.notificationVisible"
+                  title="Notification 通知"
+                  message="通知正文"
+                  type="info"
+                  @close="preview.notificationVisible = false"
+                />
+                <GlassButton
+                  v-else
+                  type="info"
+                  @click="preview.notificationVisible = true"
+                >
+                  显示 Notification
+                </GlassButton>
+              </div>
+            </section>
+
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">Others · Popconfirm / Carousel / Timeline / Calendar / Image / InfiniteScroll</h4>
+              <div class="tc-preview-row">
+                <GlassPopconfirm
+                  title="Popconfirm 确认"
+                  content="确认执行该操作吗？"
+                  :teleport-to="PREVIEW_SCOPE"
+                >
+                  <GlassButton type="danger">Popconfirm 确认</GlassButton>
+                </GlassPopconfirm>
+                <GlassTimeline>
+                  <GlassTimelineItem timestamp="2026-12-31 09:30" type="success">
+                    设备配网完成
+                  </GlassTimelineItem>
+                  <GlassTimelineItem timestamp="2026-12-31 10:15" type="primary" hollow>
+                    同步通道参数
+                  </GlassTimelineItem>
+                </GlassTimeline>
+              </div>
+              <div class="tc-preview-grid">
+                <GlassCarousel
+                  v-model="preview.carousel"
+                  :autoplay="false"
+                  height="160px"
+                  arrow="always"
+                  indicator-position="outside"
+                >
+                  <GlassCarouselItem label="Slide 1">
+                    <div class="tc-preview-slide is-one">Slide 1</div>
+                  </GlassCarouselItem>
+                  <GlassCarouselItem label="Slide 2">
+                    <div class="tc-preview-slide is-two">Slide 2</div>
+                  </GlassCarouselItem>
+                  <GlassCarouselItem label="Slide 3">
+                    <div class="tc-preview-slide is-three">Slide 3</div>
+                  </GlassCarouselItem>
+                </GlassCarousel>
+                <GlassCalendar v-model="preview.calendarDate" />
+              </div>
+              <div class="tc-preview-grid">
+                <GlassImage
+                  :src="previewImage"
+                  alt="Glass Image 示例"
+                  :width="180"
+                  :height="110"
+                  :preview-src-list="[previewImage]"
+                  :preview-teleport-to="PREVIEW_SCOPE"
+                />
+                <GlassInfiniteScroll
+                  :height="140"
+                  :loading="preview.infiniteLoading"
+                  :finished="preview.infiniteFinished"
+                  @load="onInfiniteLoad"
+                >
+                  <div v-for="item in preview.infiniteItems" :key="item" class="tc-preview-infinite-item">
+                    {{ item }}
+                  </div>
+                </GlassInfiniteScroll>
+              </div>
+            </section>
+
+            <section class="tc-preview-section">
+              <h4 class="tc-section-heading">全局配置 · ConfigProvider</h4>
+              <GlassConfigProvider>
+                <div class="tc-preview-row">
+                  <GlassButton>ConfigProvider 继承按钮</GlassButton>
+                  <GlassTag type="primary" round>ConfigProvider 继承</GlassTag>
+                </div>
+              </GlassConfigProvider>
+            </section>
+
+            <GlassDialog
+              v-model="preview.dialogVisible"
+              title="Dialog 对话框预览"
+              :width="420"
+              :teleport-to="PREVIEW_SCOPE"
+            >
+              <p class="tc-preview-text">Dialog 内容随主题变量实时变化。</p>
+              <template #footer="{ close }">
+                <GlassButton type="info" @click="close">关闭</GlassButton>
+              </template>
+            </GlassDialog>
+
+            <GlassDrawer
+              v-model="preview.drawerVisible"
+              title="Drawer 抽屉预览"
+              side="right"
+              :drawer-size="320"
+              :teleport-to="PREVIEW_SCOPE"
+            >
+              <p class="tc-preview-text">Drawer 内容随主题变量实时变化。</p>
+            </GlassDrawer>
+          </div>
+        </GlassConfigProvider>
+      </div>
+    </GlassCard>
+  </div>
 </template>
 
 <style lang="scss" scoped>
 .tc-preview {
-  border-radius: var(--glass-radius-xl);
+  border-radius: var(--glass-radius);
   padding: var(--glass-space-xl);
   border: var(--glass-border-width) solid var(--glass-border-color);
 
@@ -612,8 +620,8 @@ function onInfiniteLoad() {
   flex-direction: column;
   gap: var(--glass-space-sm);
   padding: var(--glass-space-md);
-  border: var(--glass-border-width) solid var(--glass-border-color);
-  border-radius: var(--glass-radius-lg);
+  border: var(--glass-border-width) solid var(--glass-divider-color);
+  border-radius: var(--glass-radius);
   background: color-mix(in srgb, var(--glass-bg-surface) 70%, transparent);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
 }
