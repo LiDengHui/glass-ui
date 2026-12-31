@@ -4,6 +4,29 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+### Added
+
+- Tabs 支持胶囊、下划线与卡片样式，并支持动态增删标签页。
+- Calendar 支持年月快速选择与更紧凑的日历布局。
+- 新增液态玻璃滚动条令牌与 `glass-scrollbar` mixin，Select、TreeSelect、Table、InfiniteScroll 与弹层滚动区统一接入。
+- `GlassDrawer` 新增 `fullscreen` 属性，支持铺满视口显示。
+- 文档站组件页补充多组实时预览示例。
+
+### Changed
+
+- 按 macOS 液态玻璃方向重做步骤条节点状态与配色，统一组件圆角层级与边缘高光。
+- 优化单选按钮、进度条与滑块的强调色通透度。
+- `GlassDialog` 与 `GlassDrawer` 全屏模式下铺满视口并去除四周缝隙，footer 固定在面板底部。
+- 优化主题定制器下拉浮层定位、预览默认尺寸与代码面板滚动条。
+- 组件预览跟随文档站与主题定制器的深浅色主题。
+
+### Fixed
+
+- 修复 Breadcrumb 与正文表格受宿主样式影响导致的错位与白底问题。
+- 修复 VitePress 与构建插件兼容问题及预览区白色外边框问题。
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

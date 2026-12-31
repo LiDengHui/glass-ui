@@ -1,6 +1,6 @@
 {
   "name": "@dhlx/glass-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Glass UI：基于 Vue 3.6 的黑白毛玻璃组件库",
   "license": "MIT",
   "type": "module",
