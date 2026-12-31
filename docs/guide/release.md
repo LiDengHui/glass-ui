@@ -69,6 +69,16 @@ npm view @dhlx/glass-ui version dist.tarball
 npm view @dhlx/glass-ui peerDependencies
 ```
 
+### GitHub Actions 发布流水线
+
+仓库提供 `.github/workflows/publish.yml`，推送 `v<version>` 标签或手动触发 `workflow_dispatch` 时执行：
+
+1. `pnpm install --frozen-lockfile`
+2. `pnpm release:check`
+3. `pnpm --filter @dhlx/glass-ui publish --access public --no-git-checks`
+
+需在 GitHub 仓库 **Settings → Secrets and variables → Actions** 配置 `NPM_TOKEN`（npm Automation token，或具备 `@dhlx` scope 发布权限的 token）。
+
 ## 4. Git 标签
 
 发布成功后打标签并推送：
@@ -80,7 +90,7 @@ git tag v0.1.0
 git push origin main --tags
 ```
 
-标签命名与版本号一致，使用 `v<version>`。
+标签命名与版本号一致，使用 `v<version>`。推送 `v*` 标签会触发 `.github/workflows/publish.yml` 发布流水线。
 
 ## 5. 回滚与撤回
 
@@ -117,4 +127,4 @@ pnpm docs:deploy    # 构建并推送到 gh-pages 分支
 
 ## 8. 当前状态
 
-仓库已完成 npm 发布配置与本地 tarball 校验；实际发布前需要在本机执行 `npm login` 并确认 `@dhlx` scope 权限。
+仓库已完成 npm 发布配置、本地 tarball 校验与 GitHub Actions 发布流水线配置；发布由 `v<version>` 标签触发，需在仓库 Secrets 中配置 `NPM_TOKEN`。

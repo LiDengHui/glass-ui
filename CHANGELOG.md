@@ -12,3 +12,4 @@
 - 支持全量入口与 `@dhlx/glass-ui/components/<目录>` 按需入口。
 - 提供独立主题定制器、Storybook 文档、Vitest 单元测试、SSR 测试与 Playwright E2E。
 - 初始化 Git 仓库、提交钩子、提交规范、代码书写规范与 npm 发布流程。
+- 新增 GitHub Actions npm 发布流水线，推送 `v*` 标签自动发布 `@dhlx/glass-ui`。
