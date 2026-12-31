@@ -166,7 +166,6 @@ overrides:
   vue: 3.6.0-rc.21
   '@vue/compiler-sfc': 3.6.0-rc.21
   '@vue/shared': 3.6.0-rc.21
-  '@vitejs/plugin-vue': 6.1.2
 
 importers:
 
@@ -195,7 +194,7 @@ importers:
         specifier: ^22.15.0
         version: 22.20.8
       '@vitejs/plugin-vue':
-        specifier: 6.1.2
+        specifier: ^6.1.2
         version: 6.1.2(vite@7.3.8(@types/node@22.20.8)(sass@1.109.0))(vue@3.6.0-rc.21(typescript@5.9.3))
       '@vitest/coverage-v8':
         specifier: ^5.1.2
@@ -247,7 +246,7 @@ importers:
         version: 3.6.0-rc.21(typescript@5.9.3)
     devDependencies:
       '@vitejs/plugin-vue':
-        specifier: 6.1.2
+        specifier: ^6.1.2
         version: 6.1.2(vite@7.3.8(@types/node@22.20.8)(sass@1.109.0))(vue@3.6.0-rc.21(typescript@5.9.3))
       typescript:
         specifier: ~5.9.0
@@ -1288,6 +1287,13 @@ packages:
 
   '@ungap/structured-clone@1.4.1':
     resolution: {integrity: sha512-Xbfi8Fb8nlnv2fxnjYiTB2lBaeXxMK6v7n+mQsSAZ6F1I8GA8Bv5j01/rjIPswXU2tRL34ZdWBqMYDpGxPpNcA==}
+
+  '@vitejs/plugin-vue@5.2.4':
+    resolution: {integrity: sha512-7Yx/SXSOcQq5HiiV3orevHUFn+pmMB4cgbEkDYgnkUWb0WfeQ/wa2yFv6D5ICiCQOVpjA7vYDXrC7AGO8yjDHA==}
+    engines: {node: ^18.0.0 || >=20.0.0}
+    peerDependencies:
+      vite: ^5.0.0 || ^6.0.0
+      vue: 3.6.0-rc.21
 
   '@vitejs/plugin-vue@6.1.2':
     resolution: {integrity: sha512-y8jggAgWIHNKA9/L15iEosqYrxIev4pj2akrYMfJ2VSLpLjRSJOakEj36g/QF1pxwN+I68B1PfayJ6kPREBdAA==}
@@ -3037,9 +3043,8 @@ snapshots:
 
   '@ungap/structured-clone@1.4.1': {}
 
-  '@vitejs/plugin-vue@6.1.2(vite@5.4.21(@types/node@22.20.8)(sass@1.109.0))(vue@3.6.0-rc.21(typescript@5.9.3))':
+  '@vitejs/plugin-vue@5.2.4(vite@5.4.21(@types/node@22.20.8)(sass@1.109.0))(vue@3.6.0-rc.21(typescript@5.9.3))':
     dependencies:
-      '@rolldown/pluginutils': 1.1.2
       vite: 5.4.21(@types/node@22.20.8)(sass@1.109.0)
       vue: 3.6.0-rc.21(typescript@5.9.3)
 
@@ -4032,7 +4037,7 @@ snapshots:
       '@shikijs/transformers': 2.5.0
       '@shikijs/types': 2.5.0
       '@types/markdown-it': 14.2.0
-      '@vitejs/plugin-vue': 6.1.2(vite@5.4.21(@types/node@22.20.8)(sass@1.109.0))(vue@3.6.0-rc.21(typescript@5.9.3))
+      '@vitejs/plugin-vue': 5.2.4(vite@5.4.21(@types/node@22.20.8)(sass@1.109.0))(vue@3.6.0-rc.21(typescript@5.9.3))
       '@vue/devtools-api': 7.7.10
       '@vue/shared': 3.6.0-rc.21
       '@vueuse/core': 12.8.2(typescript@5.9.3)
