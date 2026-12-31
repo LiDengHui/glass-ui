@@ -1,0 +1,10 @@
+node_modules
+dist
+storybook-static
+coverage
+playwright-report
+test-results
+.chrome-debug-profile
+release/
+*.tgz
+.env.local

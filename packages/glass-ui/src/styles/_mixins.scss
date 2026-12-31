@@ -1,0 +1,556 @@
+@mixin glass-surface(
+  $background: var(--glass-bg-surface),
+  $blur: var(--glass-blur),
+  $shadow: var(--glass-shadow-elevation)
+) {
+  position: relative;
+  isolation: isolate;
+  background-color: $background;
+  backdrop-filter: blur($blur) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur($blur) saturate(var(--glass-saturation));
+  border: var(--glass-border-width) solid var(--glass-border-color);
+  box-shadow:
+    $shadow,
+    inset 0 var(--glass-border-width) 0 var(--glass-inset-top),
+    inset 0 calc(-1 * var(--glass-border-width)) 0 var(--glass-inset-bottom),
+    inset var(--glass-border-width) 0 0 var(--glass-inset-side),
+    inset calc(-1 * var(--glass-border-width)) 0 0 var(--glass-inset-side);
+  color: var(--glass-text-color);
+
+  // 磨砂微颗粒噪点层：z-index: -1 位于玻璃底色与模糊之上、内容文字之下
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: var(--glass-noise-tile);
+    opacity: var(--glass-noise-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  // 流光层：模拟光线在玻璃上表面的渐变反射
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--glass-sheen-gradient);
+  }
+}
+
+@mixin glass-dropdown-surface {
+  @include glass-surface(var(--glass-bg-dropdown), var(--glass-blur-dropdown), var(--glass-dropdown-shadow));
+}
+
+@mixin glass-focus-ring {
+  outline: var(--glass-border-width) solid color-mix(in srgb, var(--glass-accent) var(--glass-focus-ring-mix), transparent);
+  outline-offset: var(--glass-border-width);
+}
+
+@mixin glass-disabled {
+  opacity: var(--glass-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@mixin glass-caption-font($color: var(--glass-text-secondary)) {
+  color: $color;
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+}
+
+@mixin glass-caption($color: var(--glass-text-secondary)) {
+  @include glass-caption-font($color);
+  line-height: var(--glass-leading-body);
+}
+
+@mixin glass-caption-solid($color: var(--glass-text-secondary)) {
+  @include glass-caption-font($color);
+  line-height: var(--glass-leading-solid);
+}
+
+@mixin glass-caption-strong {
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  font-weight: 600;
+  line-height: var(--glass-leading-solid);
+}
+
+@mixin glass-icon-button($font-size: var(--glass-font-lg), $hover: true) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--glass-text-secondary);
+  font-size: $font-size;
+  line-height: var(--glass-leading-solid);
+  cursor: pointer;
+
+  @if $hover {
+    &:hover {
+      color: var(--glass-accent);
+    }
+  }
+}
+
+@mixin glass-circle-surface($color: var(--glass-text-color)) {
+  border: var(--glass-border-width) solid var(--glass-border-color);
+  border-radius: 50%;
+  background: var(--glass-bg-surface-strong);
+  color: $color;
+}
+
+@mixin glass-compact-panel {
+  gap: var(--glass-space-xs);
+  padding: var(--glass-space-xs);
+  border-radius: var(--glass-radius);
+  font-size: var(--glass-font-size);
+}
+
+@mixin glass-hover-tint($fallback: transparent) {
+  &:hover:not(:disabled) {
+    color: var(--glass-accent);
+    background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), $fallback);
+  }
+}
+
+@mixin glass-focus-ring-box {
+  border-color: var(--glass-accent);
+  box-shadow: 0 0 0 var(--glass-focus-ring-width) color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent);
+}
+
+@mixin glass-field-focus-state {
+  &:focus-within {
+    @include glass-focus-ring-box;
+  }
+
+  &.is-disabled {
+    @include glass-disabled;
+  }
+}
+
+@mixin glass-select-open-state($trigger) {
+  &.is-open #{$trigger} {
+    @include glass-focus-ring-box;
+  }
+}
+
+@mixin glass-select-multiple {
+  height: auto;
+  min-height: var(--glass-control-height);
+  padding-top: var(--glass-space-xs);
+  padding-bottom: var(--glass-space-xs);
+}
+
+@mixin glass-tab-list($radius: var(--glass-radius)) {
+  @include glass-surface;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--glass-space-xs);
+  padding: var(--glass-space-xs);
+  border-radius: $radius;
+}
+
+@mixin glass-accent-fill($border-fallback: var(--glass-border-color)) {
+  background-image: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent),
+    color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent)
+  );
+  border-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), $border-fallback);
+}
+
+@mixin glass-control-box {
+  height: var(--glass-control-height);
+  padding: 0 var(--glass-padding-x);
+  border-radius: var(--glass-radius);
+  font-size: var(--glass-font-size);
+}
+
+@mixin glass-choice-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--glass-gap);
+  color: var(--glass-text-color);
+  font-size: var(--glass-font-size);
+  cursor: pointer;
+  user-select: none;
+}
+
+@mixin glass-choice-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+@mixin glass-choice-box($radius: var(--glass-radius-sm)) {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--glass-control-height) * var(--glass-check-size-ratio));
+  height: calc(var(--glass-control-height) * var(--glass-check-size-ratio));
+  border: var(--glass-border-width) solid var(--glass-border-color);
+  border-radius: $radius;
+  background: var(--glass-bg-surface);
+  transition: background-color var(--glass-motion-fast) var(--glass-ease-standard), border-color var(--glass-motion-fast) var(--glass-ease-standard);
+}
+
+@mixin glass-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--glass-z-dialog);
+  background: var(--glass-overlay-bg);
+  backdrop-filter: blur(var(--glass-overlay-blur));
+  -webkit-backdrop-filter: blur(var(--glass-overlay-blur));
+}
+
+@mixin glass-modal-panel {
+  @include glass-surface;
+
+  display: flex;
+  flex-direction: column;
+  max-width: var(--glass-dialog-max-width);
+  max-height: var(--glass-dialog-max-height);
+  background-color: var(--glass-bg-surface-strong);
+  border-radius: calc(var(--glass-radius) * var(--glass-dialog-radius-ratio));
+}
+
+@mixin glass-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--glass-padding-x) * var(--glass-dialog-header-pad-y)) calc(var(--glass-padding-x) * var(--glass-dialog-pad));
+  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+}
+
+@mixin glass-modal-title {
+  margin: 0;
+  font-size: var(--glass-font-xl);
+  font-weight: 600;
+  line-height: var(--glass-leading-tight);
+}
+
+@mixin glass-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--glass-control-height) * var(--glass-close-ratio));
+  height: calc(var(--glass-control-height) * var(--glass-close-ratio));
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--glass-text-secondary);
+  font-size: var(--glass-font-xl);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--glass-accent);
+    background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent);
+  }
+}
+
+@mixin glass-modal-body {
+  padding: calc(var(--glass-padding-x) * var(--glass-dialog-pad));
+  font-size: var(--glass-font-size);
+  line-height: var(--glass-leading-relaxed);
+  overflow-y: auto;
+}
+
+@mixin glass-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--glass-gap);
+  padding: calc(var(--glass-padding-x) * var(--glass-dialog-footer-pad-y)) calc(var(--glass-padding-x) * var(--glass-dialog-pad));
+  border-top: var(--glass-border-width) solid var(--glass-border-color);
+}
+
+@mixin glass-modal-transition($panel) {
+  transition: opacity var(--glass-motion-normal) var(--glass-ease-standard);
+
+  #{$panel} {
+    transition: transform var(--glass-motion-normal) var(--glass-ease-standard);
+  }
+}
+
+@mixin glass-modal-enter-from($panel, $transform) {
+  opacity: 0;
+
+  #{$panel} {
+    transform: $transform;
+  }
+}
+
+@mixin glass-notice-surface($display: flex, $padding: var(--glass-space-md), $radius-ratio: var(--glass-panel-radius-ratio)) {
+  @include glass-dropdown-surface;
+
+  display: $display;
+  align-items: center;
+  gap: var(--glass-gap);
+  padding: $padding;
+  border-radius: calc(var(--glass-radius) * $radius-ratio);
+  font-size: var(--glass-font-size);
+  line-height: var(--glass-leading-body);
+  pointer-events: auto;
+}
+
+@mixin glass-native-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--glass-text-secondary);
+  }
+}
+
+@mixin glass-tab-item {
+  height: calc(var(--glass-control-height) - var(--glass-space-sm));
+  padding: 0 var(--glass-padding-x);
+  color: var(--glass-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--glass-motion-normal) var(--glass-ease-standard), color var(--glass-motion-normal) var(--glass-ease-standard);
+
+  &.is-disabled {
+    opacity: var(--glass-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include glass-focus-ring;
+  }
+}
+
+@mixin glass-tab-active {
+  color: var(--glass-text-color);
+  font-weight: 600;
+  box-shadow: inset 0 var(--glass-border-width) 0 var(--glass-inset-top);
+}
+
+@mixin glass-numeric-caption {
+  color: var(--glass-text-secondary);
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin glass-notice-host(
+  $z-index,
+  $align-items: center,
+  $right: auto,
+  $left: auto,
+  $transform: none
+) {
+  position: fixed;
+  top: var(--glass-space-lg);
+  right: $right;
+  left: $left;
+  z-index: $z-index;
+  display: flex;
+  flex-direction: column;
+  align-items: $align-items;
+  gap: var(--glass-space-sm);
+  transform: $transform;
+  pointer-events: none;
+}
+
+@mixin glass-fade-slide-transition {
+  transition: opacity var(--glass-motion-normal) var(--glass-ease-standard), transform var(--glass-motion-normal) var(--glass-ease-standard);
+}
+
+@mixin glass-notice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: calc(var(--glass-control-height) * 0.55);
+  height: calc(var(--glass-control-height) * 0.55);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent);
+  color: var(--glass-accent);
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  font-weight: 700;
+}
+
+@mixin glass-select-root {
+  position: relative;
+  display: inline-block;
+  width: var(--glass-select-width);
+  max-width: 100%;
+  color: var(--glass-text-color);
+  font-size: var(--glass-font-size);
+}
+
+@mixin glass-select-trigger {
+  @include glass-surface;
+  @include glass-control-box;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glass-gap);
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible {
+    @include glass-focus-ring;
+  }
+}
+
+@mixin glass-select-tags {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--glass-space-xs);
+  min-width: 0;
+}
+
+@mixin glass-select-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--glass-space-xs);
+  max-width: 100%;
+  padding: 0 var(--glass-space-xs);
+  border: var(--glass-border-width) solid color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-border-color));
+  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent);
+  color: var(--glass-text-color);
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  line-height: var(--glass-leading-relaxed);
+  white-space: nowrap;
+}
+
+@mixin glass-select-chip-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: var(--glass-font-size);
+  line-height: var(--glass-leading-solid);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--glass-accent);
+  }
+}
+
+@mixin glass-select-label {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.is-placeholder {
+    color: var(--glass-text-secondary);
+  }
+}
+
+@mixin glass-select-affix {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--glass-text-secondary);
+}
+
+@mixin glass-select-clear {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: var(--glass-font-size);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--glass-accent);
+  }
+}
+
+@mixin glass-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: calc(var(--glass-font-size) * 1.25);
+  height: calc(var(--glass-font-size) * 1.25);
+  padding: 0;
+  border: none;
+  border-radius: var(--glass-radius-sm);
+  background: transparent;
+  @include glass-caption-solid;
+
+  &:hover {
+    color: var(--glass-accent);
+  }
+
+  &:focus-visible {
+    @include glass-focus-ring;
+  }
+}
+
+@mixin glass-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask-image: var(--glass-icon-mask);
+  mask-image: var(--glass-icon-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  vertical-align: middle;
+
+  &.is-small {
+    width: 0.85em;
+    height: 0.85em;
+  }
+
+  &.is-large {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  &.is-spin {
+    animation: gu-icon-spin var(--glass-motion-spin) linear infinite;
+  }
+
+  &.is-empty {
+    visibility: hidden;
+  }
+}
+
+@mixin glass-icon-spin {
+  @keyframes gu-icon-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@mixin glass-caret {
+  transition: transform var(--glass-motion-fast) var(--glass-ease-standard);
+
+  &.is-expanded {
+    transform: rotate(90deg);
+  }
+}

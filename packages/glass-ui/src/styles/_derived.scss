@@ -1,0 +1,347 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:color';
+@use 'base' as b;
+
+// =====================================================================
+// 第二层：精确层（Derived / Semantic Tokens）
+// 计算规则：精确层 = 第一层基础值 × 倍数（或 × 倍数²、÷ 倍数），由 Sass 在编译期算成确定值。
+// 用途：精确替换某个档位或组件参数。
+//   1) 编译期：直接改本文件变量，或在 @use ... with (...) 中只覆盖单个精确层变量；
+//   2) 运行时：覆盖对应的 CSS 变量（例如给某个容器设 --glass-font-size: 18px）。
+// 修改本文件只影响你指定的项，不影响其他仍由基础层派生的项。
+// =====================================================================
+
+// ---------- 字号精确层（基数 = 第一层 $font-base，倍数 = $font-ratio）----------
+$font-xs: math.div(b.$font-base, math.pow(b.$font-ratio, 2)) !default; // 14 / 1.2² ≈ 9.72px
+$font-sm: math.div(b.$font-base, b.$font-ratio) !default; // 14 / 1.2 ≈ 11.67px
+$font-md: b.$font-base !default; // 基准字号本体 14px
+$font-lg: b.$font-base * b.$font-ratio !default; // 14 * 1.2 = 16.8px
+$font-xl: b.$font-base * math.pow(b.$font-ratio, 2) !default; // 14 * 1.2² = 20.16px
+$font-xxl: b.$font-base * math.pow(b.$font-ratio, 3) !default; // 14 * 1.2³ ≈ 24.19px
+
+$leading-tight: math.div(b.$leading-base, b.$leading-ratio) !default; // 1.4 / 1.1 ≈ 1.27
+$leading-body: b.$leading-base !default; // 1.4
+$leading-relaxed: b.$leading-base * b.$leading-ratio !default; // 1.4 * 1.1 = 1.54
+$leading-solid: 1 !default; // 单行按钮/图标行高
+
+// ---------- 间距 / 边距精确层（基数 = 第一层字号 × $space-to-font）----------
+$space-base: b.$font-base * b.$space-to-font !default;
+$space-xs: math.div($space-base, b.$space-ratio) !default; // 7 / 1.5 ≈ 4.67px
+$space-sm: $space-base !default; // 7px
+$space-md: $space-base * b.$space-ratio !default; // 7 * 1.5 = 10.5px
+$space-lg: $space-base * math.pow(b.$space-ratio, 2) !default; // 7 * 1.5² = 15.75px
+$space-xl: $space-base * math.pow(b.$space-ratio, 3) !default; // 7 * 1.5³ ≈ 23.63px
+
+// ---------- 控件尺寸精确层（基数 = 第一层字号 × $control-to-font）----------
+$control-base: b.$font-base * b.$control-to-font !default;
+$control-sm: math.div($control-base, b.$control-ratio) !default; // 35 / 1.25 = 28px
+$control-md: $control-base !default; // 35px
+$control-lg: $control-base * b.$control-ratio !default; // 35 * 1.25 = 43.75px
+
+// ---------- 圆角与描边精确层 ----------
+$radius-base: $space-base * b.$radius-to-space !default;
+$radius-sm: math.div($radius-base, b.$radius-ratio) !default; // 7 / 1.4 = 5px
+$radius-md: $radius-base !default; // 7px
+$radius-lg: $radius-base * b.$radius-ratio !default; // 7 * 1.4 = 9.8px
+$radius-xl: $radius-base * math.pow(b.$radius-ratio, 2) !default; // 7 * 1.4² = 13.72px
+$radius-pill: 999px !default;
+
+$border-width: b.$border-base !default;
+$focus-ring-width: b.$border-base * b.$border-ratio !default; // 1px * 3 = 3px
+
+// ---------- 强调色混合比例令牌（与组件级 --glass-accent 在使用处组合，兼容 color prop）----------
+$tint-xs: math.div(b.$tint-base, b.$tint-ratio) !default; // 16% / 1.4 ≈ 11.43%
+$tint-sm: b.$tint-base !default; // 16%
+$tint-md: b.$tint-base * b.$tint-ratio !default; // 16% * 1.4 = 22.4%
+$tint-lg: b.$tint-base * math.pow(b.$tint-ratio, 2) !default; // 16% * 1.4² = 31.36%
+
+// ---------- 语义色角色（指向第一层基础色板，支持单独精确替换）----------
+$color-primary: map.get(b.$glass-palette, 'blue') !default;
+$color-success: map.get(b.$glass-palette, 'green') !default;
+$color-warning: map.get(b.$glass-palette, 'amber') !default;
+$color-danger: map.get(b.$glass-palette, 'red') !default;
+$color-info: map.get(b.$glass-palette, 'gray') !default;
+$color-on-accent: map.get(b.$glass-palette, 'white') !default;
+
+// ---------- 阴影几何参数（从空间基数派生）----------
+$shadow-offset-y: $space-sm !default; // 7px
+$shadow-blur: $space-base * b.$shadow-blur-ratio !default; // 7px * 4 = 28px
+
+// ---------- 组件尺寸档位（size prop 对应的三档变量，全部由第二层派生）----------
+$size-tiers: (
+  small: (
+    height: $control-sm,
+    font: $font-sm,
+    pad-x: $space-md,
+    gap: $space-xs,
+    radius: $radius-md,
+  ),
+  default: (
+    height: $control-md,
+    font: $font-md,
+    pad-x: $space-lg,
+    gap: $space-sm,
+    radius: $radius-lg,
+  ),
+  large: (
+    height: $control-lg,
+    font: $font-lg,
+    pad-x: $space-xl,
+    gap: $space-sm,
+    radius: $radius-xl,
+  ),
+) !default;
+
+@mixin emit-size-vars($tier) {
+  --glass-control-height: #{map.get($tier, 'height')};
+  --glass-font-size: #{map.get($tier, 'font')};
+  --glass-padding-x: #{map.get($tier, 'pad-x')};
+  --glass-gap: #{map.get($tier, 'gap')};
+  --glass-radius: #{map.get($tier, 'radius')};
+}
+
+// ---------- 组件精确层参数（原本散落在各组件里的独立尺寸，统一在这里精确控制）----------
+$input-width: 240px !default;
+$select-width: 240px !default;
+$select-max-height: 240px !default;
+$card-width: 340px !default;
+$slider-width: 260px !default;
+$alert-width: 480px !default;
+$tag-height-ratio: 0.76 !default;
+$tag-pad-ratio: 0.65 !default;
+$caption-scale: 0.88 !default; // 说明性小字相对当前档位字号的倍数
+$accent-text-mix: 56% !default; // 彩色文字中强调色占比
+$surface-radius-ratio: 0.65 !default;
+$menu-radius-ratio: 0.7 !default;
+$tab-radius-ratio: 0.8 !default;
+$panel-radius-ratio: 1.6 !default;
+$dialog-radius-ratio: 1.8 !default;
+$switch-aspect: 1.7 !default; // 开关宽度 / 控件高度
+$switch-thumb-ratio: 0.66 !default; // 开关滑块直径 / 控件高度
+$slider-track-ratio: 0.16 !default; // 滑块轨道高度 / 控件高度
+$slider-thumb-ratio: 0.48 !default; // 滑块手柄直径 / 控件高度
+$close-ratio: 0.8 !default; // 关闭按钮直径 / 控件高度
+$icon-btn-size: $space-lg * b.$radius-ratio !default; // 小图标按钮尺寸 ≈ 22px
+
+$card-header-pad-y: 0.8 !default;
+$card-pad-x: 1.1 !default;
+$card-footer-pad-y: 0.75 !default;
+$alert-pad-y: 0.7 !default;
+$alert-pad-x: 0.9 !default;
+$dialog-header-pad-y: 1.1 !default;
+$dialog-pad: 1.25 !default;
+$dialog-footer-pad-y: 0.9 !default;
+$title-font-ratio: 1.2 !default; // 卡片标题字号相对当前字号的比例
+$focus-ring-mix: 55% !default; // 焦点环描边颜色混合比例
+$switch-fill-start: 68% !default; // 开关开启态渐变起点混合比例
+$switch-fill-end: 52% !default; // 开关开启态渐变终点混合比例
+$bar-opacity: 0.85 !default; // 滑块填充条不透明度
+$motion-fast: math.div(b.$duration-base, b.$duration-ratio) !default; // 快档过渡时长（约 0.133s）
+$motion-normal: b.$duration-base !default; // 标准过渡时长（0.2s）
+$motion-slow: b.$duration-base * b.$duration-ratio !default; // 慢档过渡时长（0.3s）
+$motion-spin: b.$duration-base * 4 !default; // 旋转加载周期（0.8s）
+$motion-ease: cubic-bezier(0.2, 0, 0, 1) !default; // 标准缓动曲线
+$motion-scale: 0.97 !default; // 弹窗入场缩放比例
+$z-dropdown: 30 !default; // 常规下拉层级
+$z-dialog: 2000 !default; // 弹窗基础层级
+$dialog-max-width: 94vw !default;
+$dialog-max-height: 88vh !default;
+
+// ---------- 新增常用组件精确层令牌（全部由第一层基数/倍数或独立 !default 参数派生）----------
+$avatar-size-ratio: 1 !default; // 头像直径 / 控件高度
+$check-size-ratio: 0.46 !default; // 复选框/单选框尺寸 / 控件高度
+$rate-scale: 1.7 !default; // 评分星标字号 / 当前字号
+$progress-height-ratio: 0.2 !default; // 进度条高度 / 控件高度
+$progress-circle-ratio: 2.4 !default; // 环形进度尺寸 / 控件高度
+$skeleton-line-ratio: 0.9 !default; // 骨架屏行高 / 当前字号
+$skeleton-line-gap-ratio: 0.8 !default; // 骨架屏行间距 / 空间基数
+$drawer-width: $space-base * 60 !default; // 抽屉默认宽度 = 7px * 60 = 420px
+$drawer-height: 60vh !default; // 上下抽屉默认高度
+$tooltip-max-width: 280px !default;
+$message-width: 360px !default;
+$notification-width: 360px !default;
+$table-cell-pad-y: 0.75 !default; // 表格单元格纵向内边距 / 横向基础边距
+$table-cell-pad-x: 1 !default; // 表格单元格横向内边距 / 横向基础边距
+$step-marker-ratio: 0.62 !default; // 步骤条节点直径 / 控件高度
+$segment-radius-ratio: 0.9 !default; // 分段控制器圆角 / 基础圆角
+$z-popper: 3000 !default; // Teleport 浮层（Tooltip/Popover/Dropdown）
+$z-message: 4000 !default; // 全局消息
+$z-notification: 4000 !default; // 全局通知
+$z-backtop: 40 !default; // 回到顶部
+$z-base: 1 !default; // 局部层叠基准（如步骤条节点浮于连接线上方）
+
+// 由组件尺寸参数计算的具体令牌也输出为 CSS 变量，方便运行时精确覆盖
+:root {
+  --glass-switch-fill-start: #{$switch-fill-start};
+  --glass-switch-fill-end: #{$switch-fill-end};
+  --glass-bar-opacity: #{$bar-opacity};
+  --glass-title-font-ratio: #{$title-font-ratio};
+  --glass-focus-ring-mix: #{$focus-ring-mix};
+  --glass-motion-fast: #{$motion-fast};
+  --glass-motion-normal: #{$motion-normal};
+  --glass-motion-slow: #{$motion-slow};
+  --glass-motion-spin: #{$motion-spin};
+  --glass-ease-standard: #{$motion-ease};
+  --glass-motion-scale: #{$motion-scale};
+  --glass-z-dropdown: #{$z-dropdown};
+  --glass-z-dialog: #{$z-dialog};
+  --glass-dialog-max-width: #{$dialog-max-width};
+  --glass-dialog-max-height: #{$dialog-max-height};
+  --glass-avatar-size-ratio: #{$avatar-size-ratio};
+  --glass-check-size-ratio: #{$check-size-ratio};
+  --glass-rate-scale: #{$rate-scale};
+  --glass-progress-height-ratio: #{$progress-height-ratio};
+  --glass-progress-circle-ratio: #{$progress-circle-ratio};
+  --glass-skeleton-line-ratio: #{$skeleton-line-ratio};
+  --glass-skeleton-line-gap-ratio: #{$skeleton-line-gap-ratio};
+  --glass-drawer-width: #{$drawer-width};
+  --glass-drawer-height: #{$drawer-height};
+  --glass-tooltip-max-width: #{$tooltip-max-width};
+  --glass-message-width: #{$message-width};
+  --glass-notification-width: #{$notification-width};
+  --glass-table-cell-pad-y: #{$table-cell-pad-y};
+  --glass-table-cell-pad-x: #{$table-cell-pad-x};
+  --glass-step-marker-ratio: #{$step-marker-ratio};
+  --glass-segment-radius-ratio: #{$segment-radius-ratio};
+  --glass-z-popper: #{$z-popper};
+  --glass-z-message: #{$z-message};
+  --glass-z-notification: #{$z-notification};
+  --glass-z-backtop: #{$z-backtop};
+  --glass-z-base: #{$z-base};
+  // 字号与行高
+  --glass-font-xs: #{$font-xs};
+  --glass-font-sm: #{$font-sm};
+  --glass-font-md: #{$font-md};
+  --glass-font-lg: #{$font-lg};
+  --glass-font-xl: #{$font-xl};
+  --glass-font-xxl: #{$font-xxl};
+  --glass-leading-tight: #{$leading-tight};
+  --glass-leading-body: #{$leading-body};
+  --glass-leading-relaxed: #{$leading-relaxed};
+  --glass-leading-solid: #{$leading-solid};
+
+  // 间距与圆角
+  --glass-space-xs: #{$space-xs};
+  --glass-space-sm: #{$space-sm};
+  --glass-space-md: #{$space-md};
+  --glass-space-lg: #{$space-lg};
+  --glass-space-xl: #{$space-xl};
+  --glass-radius-sm: #{$radius-sm};
+  --glass-radius-md: #{$radius-md};
+  --glass-radius-lg: #{$radius-lg};
+  --glass-radius-xl: #{$radius-xl};
+  --glass-radius-pill: #{$radius-pill};
+  --glass-border-width: #{$border-width};
+  --glass-focus-ring-width: #{$focus-ring-width};
+
+  // 强调色混合比例与语义色
+  --glass-tint-xs: #{$tint-xs};
+  --glass-tint-sm: #{$tint-sm};
+  --glass-tint-md: #{$tint-md};
+  --glass-tint-lg: #{$tint-lg};
+  --glass-color-primary: #{$color-primary};
+  --glass-color-success: #{$color-success};
+  --glass-color-warning: #{$color-warning};
+  --glass-color-danger: #{$color-danger};
+  --glass-color-info: #{$color-info};
+  --glass-color-on-accent: #{$color-on-accent};
+  --glass-accent: var(--glass-color-primary);
+
+  // 组件独立尺寸与派生比例
+  --glass-input-width: #{$input-width};
+  --glass-select-width: #{$select-width};
+  --glass-select-max-height: #{$select-max-height};
+  --glass-card-width: #{$card-width};
+  --glass-slider-width: #{$slider-width};
+  --glass-alert-width: #{$alert-width};
+  --glass-tag-height-ratio: #{$tag-height-ratio};
+  --glass-tag-pad-ratio: #{$tag-pad-ratio};
+  --glass-caption-scale: #{$caption-scale};
+  --glass-accent-text-mix: #{$accent-text-mix};
+  --glass-menu-radius-ratio: #{$menu-radius-ratio};
+  --glass-tab-radius-ratio: #{$tab-radius-ratio};
+  --glass-card-radius-ratio: #{$panel-radius-ratio};
+  --glass-dialog-radius-ratio: #{$dialog-radius-ratio};
+  --glass-switch-aspect: #{$switch-aspect};
+  --glass-switch-thumb-ratio: #{$switch-thumb-ratio};
+  --glass-switch-pad: #{$space-xs};
+  --glass-slider-track-ratio: #{$slider-track-ratio};
+  --glass-slider-thumb-ratio: #{$slider-thumb-ratio};
+  --glass-close-ratio: #{$close-ratio};
+  --glass-icon-btn-size: #{$icon-btn-size};
+
+  --glass-card-header-pad-y: #{$card-header-pad-y};
+  --glass-card-pad-x: #{$card-pad-x};
+  --glass-card-footer-pad-y: #{$card-footer-pad-y};
+  --glass-alert-pad-y: #{$alert-pad-y};
+  --glass-alert-pad-x: #{$alert-pad-x};
+  --glass-dialog-header-pad-y: #{$dialog-header-pad-y};
+  --glass-dialog-pad: #{$dialog-pad};
+  --glass-dialog-footer-pad-y: #{$dialog-footer-pad-y};
+
+  // 默认尺寸档位挂在 :root，保证不包 ConfigProvider 时也有默认值
+  @include emit-size-vars(map.get($size-tiers, default));
+}
+
+.glass-size-small {
+  @include emit-size-vars(map.get($size-tiers, small));
+}
+
+.glass-size-large {
+  @include emit-size-vars(map.get($size-tiers, large));
+}
+
+@mixin emit-theme-colors($theme) {
+  $alpha: map.get($theme, 'alpha-base');
+  $alpha-xs: math.div($alpha, b.$alpha-ratio);
+  $alpha-md: $alpha * b.$alpha-ratio;
+  $alpha-lg: $alpha * math.pow(b.$alpha-ratio, 2);
+  $surface: map.get($theme, 'surface');
+  $text: map.get($theme, 'text');
+  $border-tint: map.get($theme, 'border-tint');
+  $white: map.get(b.$glass-palette, 'white');
+  $overlay: map.get(b.$glass-palette, 'overlay');
+  $shadow-alpha: map.get($theme, 'shadow-alpha');
+
+  --glass-saturation: 180%;
+  --glass-disabled-opacity: #{b.$disabled-opacity};
+  --glass-blur: #{$space-base * b.$blur-factor};
+  --glass-blur-dropdown: #{$space-base * b.$blur-factor * b.$panel-blur-ratio};
+  --glass-noise-tile: #{$space-sm * 24};
+  --glass-saturation: #{map.get($theme, 'saturation')};
+  --glass-noise-opacity: #{map.get($theme, 'noise-alpha')};
+  --glass-bg-surface: #{color.change($surface, $alpha: $alpha)};
+  --glass-bg-surface-hover: #{color.change($surface, $alpha: $alpha-md)};
+  --glass-bg-surface-strong: #{color.change($surface, $alpha: $alpha-lg)};
+  --glass-bg-surface-faint: #{color.change($surface, $alpha: $alpha-xs)};
+  --glass-bg-dropdown: #{color.change($surface, $alpha: map.get($theme, 'dropdown-alpha'))};
+  --glass-bg-panel: #{color.change($surface, $alpha: map.get($theme, 'dropdown-alpha'))};
+  --glass-bg-track: #{color.change($surface, $alpha: $alpha-md)};
+  --glass-text-color: #{color.change($text, $alpha: 1)};
+  --glass-text-secondary: #{color.change($text, $alpha: map.get($theme, 'text-secondary-alpha'))};
+  --glass-border-color: #{color.change($border-tint, $alpha: map.get($theme, 'border-alpha'))};
+  --glass-inset-top: #{color.change($white, $alpha: map.get($theme, 'highlight-alpha'))};
+  --glass-inset-side: #{color.change($white, $alpha: map.get($theme, 'highlight-side-alpha'))};
+  --glass-inset-bottom: #{color.change($white, $alpha: map.get($theme, 'highlight-bottom-alpha'))};
+  --glass-sheen-gradient: linear-gradient(155deg, #{color.change($white, $alpha: map.get($theme, 'sheen-top-alpha'))} 0%, #{color.change($white, $alpha: map.get($theme, 'sheen-bottom-alpha'))} 42%, transparent 100%);
+  --glass-shadow-elevation: 0 #{$shadow-offset-y} #{$shadow-blur} #{color.change($overlay, $alpha: $shadow-alpha)};
+  --glass-shadow-hover: 0 #{$shadow-offset-y * b.$shadow-alpha-ratio} #{$shadow-blur * b.$shadow-alpha-ratio} #{color.change($overlay, $alpha: $shadow-alpha * b.$shadow-alpha-ratio)};
+  --glass-dropdown-shadow: 0 #{$space-md} #{$space-base * b.$shadow-blur-ratio * b.$alpha-ratio} #{color.change($overlay, $alpha: $shadow-alpha * b.$shadow-alpha-ratio)};
+  --glass-overlay-bg: #{color.change($overlay, $alpha: map.get($theme, 'overlay-alpha'))};
+  --glass-overlay-blur: #{$space-sm * 1.5};
+  --glass-slider-thumb-bg: #{color.change($white, $alpha: 0.94)};
+  --glass-switch-thumb-bg: #{color.change($white, $alpha: 0.92)};
+  --glass-thumb-shadow: 0 #{$space-xs} #{b.$font-base} #{color.change($overlay, $alpha: 0.22)};
+}
+
+@each $theme-name, $theme in b.$themes {
+  .glass-theme-#{$theme-name} {
+    @include emit-theme-colors($theme);
+  }
+}
+
+// 不包 ConfigProvider 时的默认（light 主题）语义色兜底
+:root {
+  @include emit-theme-colors(map.get(b.$themes, 'light'));
+}

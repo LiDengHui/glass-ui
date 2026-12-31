@@ -1,0 +1,118 @@
+@use 'sass:map';
+
+// =====================================================================
+// 第一层：基础层（Foundation Tokens）
+// 用途：统一替换全局风格。直接改本文件的变量，或通过 @use ... with (...) 覆盖。
+// 所有数值与颜色均通过 !default 声明，支持 SCSS 编译期配置。
+// =====================================================================
+
+// ---------- 字体与比例因子 ----------
+$font-base: 14px !default; // 基准字号（所有字号、行高、边距、尺寸都从这里派生）
+$font-ratio: 1.2 !default; // 字号比例倍数（精确层按 ÷ ratio、× ratio、× ratio² 派生）
+$leading-base: 1.4 !default; // 基准行高（无单位）
+$leading-ratio: 1.1 !default; // 行高比例倍数
+
+// ---------- 空间 / 边距（空间基数由基准字号控制：base * space-to-font）----------
+$space-to-font: 0.5 !default; // 空间基数相对字号的倍数：14px * 0.5 = 7px
+$space-ratio: 1.5 !default; // 间距比例倍数（精确层按 ÷ ratio、× ratio、× ratio² 派生）
+
+// ---------- 控件尺寸（控件基数由基准字号控制：base * control-to-font）----------
+$control-to-font: 2.5 !default; // 控件高度基数相对字号的倍数：14px * 2.5 = 35px
+$control-ratio: 1.25 !default; // 控件尺寸比例倍数（small = base ÷ ratio = 28px，large = base × ratio）
+
+// ---------- 圆角 / 描边 ----------
+$radius-to-space: 1 !default; // 圆角基数相对空间基数的倍数
+$radius-ratio: 1.4 !default; // 圆角比例倍数
+$border-base: 1px !default; // 基准描边宽度
+$border-ratio: 3 !default; // 描边倍数（焦点环宽度 = border-base * border-ratio = 3px）
+
+// ---------- 色彩与磨砂材质比例因子（精确层颜色由基础色 + 这些比例因子派生）----------
+$alpha-base: 0.1 !default; // 白色毛玻璃表面基础不透明度（更通透，让模糊后的背景色透上来）
+$alpha-ratio: 1.6 !default; // 表面不透明度比例倍数（hover/strong 按 × ratio、× ratio² 变化）
+$tint-base: 16% !default; // 强调色背景混合基础比例
+$tint-ratio: 1.4 !default; // 强调色混合比例倍数（弱档 ÷ ratio、强档 × ratio、× ratio²）
+$blur-factor: 4 !default; // 毛玻璃模糊基数因子：blur = space-base * blur-factor（7px * 4 = 28px）
+$panel-blur-ratio: 1.25 !default; // 下拉浮层模糊倍数：dropdown-blur = blur * panel-blur-ratio（28px * 1.25 = 35px）
+$shadow-blur-ratio: 4 !default; // 阴影模糊半径相对空间基数的倍数（7px * 4 = 28px）
+$shadow-alpha-ratio: 1.25 !default; // 悬停阴影浓度倍数（× ratio）
+$disabled-opacity: 0.48 !default; // 禁用态基础不透明度
+$duration-base: 0.2s !default; // 基准过渡时长
+$duration-ratio: 1.5 !default; // 动效时长比例倍数（fast = base ÷ ratio，slow = base × ratio）
+
+// ---------- 基础色板（所有语义色、背景色、边框色、文字色的源头）----------
+$glass-palette: (
+  'blue': #409eff,
+  'green': #67c23a,
+  'amber': #e6a23c,
+  'red': #f56c6c,
+  'gray': #909399,
+  'white': #ffffff,
+  'paper-light': #ffffff,
+  'paper-dark': #0c111e,
+  'ink-light': #18213d,
+  'ink-dark': #f3f6ff,
+  'overlay': #0a0f1e,
+) !default;
+
+// ---------- 黑白两套毛玻璃主题的基础输入参数 ----------
+// 精确层的背景、边框、内高光、流光、噪点、文字色、阴影全部基于这里的底色/字色与比例计算
+$themes: (
+  'light': (
+    'surface': map.get($glass-palette, 'paper-light'),
+    'text': map.get($glass-palette, 'ink-light'),
+    'border-tint': map.get($glass-palette, 'white'),
+    'alpha-base': $alpha-base,
+    'saturation': 195%,
+    'border-alpha': 0.55,
+    'highlight-alpha': 0.85,
+    'highlight-side-alpha': 0.45,
+    'highlight-bottom-alpha': 0.24,
+    'sheen-top-alpha': 0.28,
+    'sheen-bottom-alpha': 0.06,
+    'noise-alpha': 0.055,
+    'text-secondary-alpha': 0.64,
+    'shadow-alpha': 0.14,
+    'dropdown-alpha': 0.55,
+    'overlay-alpha': 0.28,
+  ),
+  'dark': (
+    'surface': map.get($glass-palette, 'paper-dark'),
+    'text': map.get($glass-palette, 'ink-dark'),
+    'border-tint': map.get($glass-palette, 'white'),
+    'alpha-base': 0.3,
+    'saturation': 170%,
+    'border-alpha': 0.22,
+    'highlight-alpha': 0.42,
+    'highlight-side-alpha': 0.18,
+    'highlight-bottom-alpha': 0.1,
+    'sheen-top-alpha': 0.14,
+    'sheen-bottom-alpha': 0.02,
+    'noise-alpha': 0.075,
+    'text-secondary-alpha': 0.66,
+    'shadow-alpha': 0.38,
+    'dropdown-alpha': 0.76,
+    'overlay-alpha': 0.32,
+  ),
+) !default;
+
+// ---------- 输出第一层 CSS 变量（供检查、运行时读取与工具脚本使用）----------
+:root {
+  --glass-base-font: #{$font-base};
+  --glass-font-ratio: #{$font-ratio};
+  --glass-base-leading: #{$leading-base};
+  --glass-leading-ratio: #{$leading-ratio};
+  --glass-base-space: #{$font-base * $space-to-font};
+  --glass-space-ratio: #{$space-ratio};
+  --glass-base-control: #{$font-base * $control-to-font};
+  --glass-control-ratio: #{$control-ratio};
+  --glass-radius-ratio: #{$radius-ratio};
+  --glass-base-border: #{$border-base};
+  --glass-border-ratio: #{$border-ratio};
+  --glass-alpha-ratio: #{$alpha-ratio};
+  --glass-tint-base: #{$tint-base};
+  --glass-tint-ratio: #{$tint-ratio};
+
+  @each $name, $color in $glass-palette {
+    --glass-c-#{$name}: #{$color};
+  }
+}

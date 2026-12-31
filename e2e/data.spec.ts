@@ -1,0 +1,93 @@
+import { expect, openStory, storyId, test } from './helpers'
+
+test.describe('数据与导航组件行为', () => {
+  test('Table 排序、空态与排序回调提示', async ({ page }) => {
+    await openStory(page, storyId('数据展示-glasstable-表格', 'Sortable'))
+    await expect(page.getByText('当前排序：无')).toBeVisible()
+    const sortButton = page.locator('.gu-table__sort')
+    await sortButton.click()
+    await expect(page.getByText('当前排序：name: asc')).toBeVisible()
+    await expect(page.locator('.gu-table__td').first()).toContainText('配网终端 A')
+    await sortButton.click()
+    await expect(page.getByText('当前排序：name: desc')).toBeVisible()
+    await expect(page.locator('.gu-table__td').first()).toContainText('配网终端 C')
+    await sortButton.click()
+    await expect(page.getByText('当前排序：none')).toBeVisible()
+  })
+
+  test('Table 多选、全选与行选择状态', async ({ page }) => {
+    await openStory(page, storyId('数据展示-glasstable-表格', 'Selection'))
+    const rowChecks = page.locator('.gu-table__row .gu-table__check')
+    await expect(rowChecks).toHaveCount(3)
+    await expect(page.locator('.gu-table__row .gu-table__check:checked')).toHaveCount(1)
+    await rowChecks.nth(1).click()
+    await expect(page.locator('.gu-table__row .gu-table__check:checked')).toHaveCount(2)
+    await page.locator('th.gu-table__selection .gu-table__check').click()
+    await expect(page.locator('.gu-table__row .gu-table__check:checked')).toHaveCount(3)
+    await page.locator('th.gu-table__selection .gu-table__check').click()
+    await expect(page.locator('.gu-table__row .gu-table__check:checked')).toHaveCount(0)
+  })
+
+  test('TreeTable 默认展开、收起/展开与多选', async ({ page }) => {
+    await openStory(page, storyId('数据展示-glasstable-表格', 'TreeTable'))
+    await expect(page.locator('.gu-table__row')).toHaveCount(5)
+    const expandButtons = page.locator('.gu-table__expand:not(.gu-table__expand--placeholder)')
+    await expect(expandButtons).toHaveCount(2)
+    await expandButtons.first().click()
+    await expect(page.locator('.gu-table__row')).toHaveCount(3)
+    await expandButtons.first().click()
+    await expect(page.locator('.gu-table__row')).toHaveCount(5)
+    await page.locator('th.gu-table__selection .gu-table__check').click()
+    await expect(page.locator('.gu-table__row .gu-table__check:checked')).toHaveCount(5)
+  })
+
+  test('Pagination 页码、上下页与禁用态', async ({ page }) => {
+    await openStory(page, storyId('导航组件-glasspagination-分页', 'Default'))
+    const active = page.locator('.gu-pagination__btn.is-active')
+    await expect(active).toHaveText('1')
+    await page.locator('.gu-pagination__btn').filter({ hasText: /^2$/ }).click()
+    await expect(active).toHaveText('2')
+    await page.getByRole('button', { name: '下一页' }).click()
+    await expect(active).toHaveText('3')
+    await page.getByRole('button', { name: '上一页' }).click()
+    await expect(active).toHaveText('2')
+  })
+
+  test('Collapse 展开/收起、Segmented 切换、Steps 点击与 Breadcrumb 语义', async ({ page }) => {
+    await openStory(page, storyId('数据展示-glasscollapse-折叠面板', 'Default'))
+    const headers = page.locator('.gu-collapse__header')
+    await expect(page.locator('.gu-collapse__item.is-active')).toHaveCount(1)
+    await headers.nth(1).click()
+    await expect(page.locator('.gu-collapse__item.is-active')).toHaveCount(2)
+    await headers.nth(1).click()
+    await expect(page.locator('.gu-collapse__item.is-active')).toHaveCount(1)
+    await headers.nth(2).click({ force: true })
+    await expect(page.locator('.gu-collapse__item.is-active')).toHaveCount(1)
+
+    await openStory(page, storyId('导航组件-glasssegmented-分段控制器', 'Default'))
+    await page.getByRole('radio', { name: '月' }).click()
+    await expect(page.getByRole('radio', { name: '月' })).toHaveAttribute('aria-checked', 'true')
+
+    await openStory(page, storyId('导航组件-glasssteps-步骤条', 'Interactive'))
+    await expect(page.getByText('当前步骤：1 / 3')).toBeVisible()
+    await page.locator('.gu-step__marker').nth(1).click()
+    await expect(page.getByText('当前步骤：2 / 3')).toBeVisible()
+    await page.locator('.gu-step__marker').nth(2).click()
+    await expect(page.getByText('当前步骤：3 / 3')).toBeVisible()
+
+    await openStory(page, storyId('导航组件-glassbreadcrumb-面包屑', 'Default'))
+    const items = page.locator('.gu-breadcrumb__item')
+    await expect(items).toHaveCount(3)
+    await expect(items.nth(2)).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('.gu-breadcrumb__separator')).toHaveCount(2)
+    await items.nth(1).click()
+  })
+
+  test('Tabs 切换与禁用项', async ({ page }) => {
+    await openStory(page, storyId('导航组件-glasstabs-标签页', 'Default'))
+    await page.getByRole('tab', { name: '配网参数' }).click()
+    await expect(page.locator('.gu-tabs__item.is-active')).toContainText('配网参数')
+    await page.getByRole('tab', { name: '禁用项' }).click({ force: true })
+    await expect(page.locator('.gu-tabs__item.is-active')).toContainText('配网参数')
+  })
+})

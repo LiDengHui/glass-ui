@@ -1,0 +1,51 @@
+.tc-section-title,
+.tc-section-heading {
+  margin: 0;
+  color: var(--glass-text-color);
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  font-weight: 600;
+}
+
+.tc-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--glass-space-sm);
+}
+
+.tc-row-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tc-caption {
+  color: var(--glass-text-secondary);
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  line-height: var(--glass-leading-body);
+}
+
+.tc-mono {
+  background: var(--glass-bg-surface);
+  color: var(--glass-text-color);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  line-height: var(--glass-leading-relaxed);
+}
+
+.tc-field {
+  padding: var(--glass-space-sm);
+  border: var(--glass-border-width) solid var(--glass-border-color);
+  border-radius: var(--glass-radius);
+}
+
+.tc-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  outline: none;
+}
+
+.tc-textarea:focus-visible,
+.tc-hex:focus-visible {
+  border-color: var(--glass-accent);
+}
