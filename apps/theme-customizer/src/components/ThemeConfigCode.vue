@@ -65,7 +65,7 @@ const {
         <span v-if="codeError" class="tc-code-error tc-caption" role="alert">{{ codeError }}</span>
       </div>
       <textarea
-        class="tc-config-code tc-textarea tc-field tc-mono"
+        class="tc-config-code tc-textarea tc-field tc-mono glass-scrollbar"
         :value="configCode"
         spellcheck="false"
         aria-label="属性配置 JSON"
@@ -77,7 +77,7 @@ const {
 
     <details class="tc-export-details" open>
       <summary>导出 CSS 预览（glass-theme.css）</summary>
-      <pre class="tc-code tc-field tc-mono" tabindex="0" aria-label="导出 CSS 预览">{{ exportCss }}</pre>
+      <pre class="tc-code tc-field tc-mono glass-scrollbar" tabindex="0" aria-label="导出 CSS 预览">{{ exportCss }}</pre>
     </details>
   </div>
 </template>

@@ -13,7 +13,7 @@ const { configDrawerOpen } = state
 
 <template>
   <div class="theme-customizer">
-    <div class="tc-side">
+    <div class="tc-side glass-scrollbar">
       <ThemeControls />
     </div>
     <div class="tc-main">
