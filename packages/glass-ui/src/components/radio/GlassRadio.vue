@@ -84,25 +84,11 @@ function onChange() {
 
 .gu-radio__box {
   @include mix.glass-choice-box(50%);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 24%;
-    border-radius: 50%;
-    background: var(--glass-color-on-accent);
-    transform: scale(0);
-    transition: transform var(--glass-motion-fast) var(--glass-ease-standard);
-  }
 }
 
 .gu-radio.is-checked .gu-radio__box {
   border-color: var(--glass-accent);
-  background: var(--glass-accent);
-
-  &::after {
-    transform: scale(1);
-  }
+  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), var(--glass-bg-surface));
 }
 
 .gu-radio__label {

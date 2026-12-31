@@ -98,6 +98,7 @@ const dashOffset = computed(() => circumference * (1 - percent.value / 100))
   height: 100%;
   border-radius: var(--glass-radius-pill);
   background: var(--glass-accent);
+  opacity: var(--glass-bar-opacity);
   transition: width var(--glass-motion-normal) var(--glass-ease-standard);
 }
 
@@ -144,6 +145,7 @@ const dashOffset = computed(() => circumference * (1 - percent.value / 100))
 
 .gu-progress__circle-bar {
   stroke: var(--glass-accent);
+  opacity: var(--glass-bar-opacity);
   stroke-linecap: round;
   transition: stroke-dashoffset var(--glass-motion-normal) var(--glass-ease-standard);
 }

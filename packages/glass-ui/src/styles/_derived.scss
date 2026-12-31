@@ -132,7 +132,7 @@ $title-font-ratio: 1.2 !default; // 卡片标题字号相对当前字号的比�
 $focus-ring-mix: 55% !default; // 焦点环描边颜色混合比例
 $switch-fill-start: 68% !default; // 开关开启态渐变起点混合比例
 $switch-fill-end: 52% !default; // 开关开启态渐变终点混合比例
-$bar-opacity: 0.85 !default; // 滑块填充条不透明度
+$bar-opacity: 0.55 !default; // 进度条/滑块填充条不透明度
 $motion-fast: math.div(b.$duration-base, b.$duration-ratio) !default; // 快档过渡时长（约 0.133s）
 $motion-normal: b.$duration-base !default; // 标准过渡时长（0.2s）
 $motion-slow: b.$duration-base * b.$duration-ratio !default; // 慢档过渡时长（0.3s）
