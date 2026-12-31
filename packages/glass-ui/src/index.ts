@@ -46,6 +46,7 @@ import { GlassPagination } from './components/pagination'
 import { GlassBreadcrumb } from './components/breadcrumb'
 import { GlassSteps } from './components/steps'
 import { GlassDropdown } from './components/dropdown'
+import { GlassMenu } from './components/menu'
 import { GlassTree } from './components/tree'
 import { GlassTreeSelect } from './components/tree-select'
 import { GlassIcon } from './components/icon'
@@ -105,6 +106,7 @@ export {
   GlassBreadcrumb,
   GlassSteps,
   GlassDropdown,
+  GlassMenu,
   GlassTree,
   GlassTreeSelect,
   GlassIcon,
@@ -264,6 +266,14 @@ export type {
   GlassDropdownPlacement,
   GlassDropdownTrigger,
 } from './components/dropdown'
+export type {
+  GlassMenuProps,
+  GlassMenuEmits,
+  GlassMenuItem,
+  GlassMenuKey,
+  GlassMenuMode,
+  GlassMenuTrigger,
+} from './components/menu'
 export type { GlassTreeProps, GlassTreeEmits, GlassTreeValue } from './components/tree'
 export type {
   GlassTreeSelectProps,
@@ -323,6 +333,7 @@ const components = [
   ['GlassBreadcrumb', GlassBreadcrumb],
   ['GlassSteps', GlassSteps],
   ['GlassDropdown', GlassDropdown],
+  ['GlassMenu', GlassMenu],
   ['GlassTree', GlassTree],
   ['GlassTreeSelect', GlassTreeSelect],
   ['GlassIcon', GlassIcon],

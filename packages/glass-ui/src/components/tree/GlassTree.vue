@@ -170,14 +170,9 @@ function onNodeClick(item: FlatTreeNode, event: MouseEvent) {
 @use '../../styles/mixins.scss' as mix;
 
 .gu-tree {
-  @include mix.glass-surface;
+  @include mix.glass-list-surface;
 
   width: var(--glass-card-width);
-  max-width: 100%;
-  padding: var(--glass-space-xs);
-  border-radius: var(--glass-radius);
-  color: var(--glass-text-color);
-  font-size: var(--glass-font-size);
 
   &.is-plain {
     width: 100%;

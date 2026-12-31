@@ -90,6 +90,9 @@ const enUS: GlassDictionary = {
   steps: {
     label: 'Steps',
   },
+  menu: {
+    label: 'Navigation menu',
+  },
   form: {
     required: 'This field is required',
     invalid: 'Invalid value',

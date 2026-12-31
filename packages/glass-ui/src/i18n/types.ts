@@ -90,6 +90,9 @@ export interface GlassDictionary {
   steps: {
     label: string
   }
+  menu: {
+    label: string
+  }
   form: {
     required: string
     invalid: string

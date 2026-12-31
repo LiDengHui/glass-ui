@@ -159,6 +159,15 @@
   font-size: var(--glass-font-size);
 }
 
+@mixin glass-list-surface {
+  @include glass-surface;
+  max-width: 100%;
+  padding: var(--glass-space-xs);
+  border-radius: var(--glass-radius);
+  color: var(--glass-text-color);
+  font-size: var(--glass-font-size);
+}
+
 @mixin glass-hover-tint($fallback: transparent) {
   &:hover:not(:disabled) {
     color: var(--glass-accent);
@@ -243,6 +252,26 @@
 
 @mixin glass-item-radius {
   border-radius: calc(var(--glass-radius) * var(--glass-item-radius-ratio));
+}
+
+@mixin glass-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--glass-gap);
+  width: 100%;
+  padding: var(--glass-space-sm) var(--glass-space-md);
+  border: none;
+  @include glass-item-radius;
+  background: transparent;
+  color: var(--glass-text-color);
+  font: inherit;
+  line-height: var(--glass-leading-body);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--glass-motion-fast) var(--glass-ease-standard),
+    color var(--glass-motion-fast) var(--glass-ease-standard);
 }
 
 @mixin glass-item-button {
@@ -454,8 +483,8 @@
   pointer-events: none;
 }
 
-@mixin glass-fade-slide-transition {
-  transition: opacity var(--glass-motion-normal) var(--glass-ease-standard), transform var(--glass-motion-normal) var(--glass-ease-standard);
+@mixin glass-fade-slide-transition($duration: var(--glass-motion-normal)) {
+  transition: opacity $duration var(--glass-ease-standard), transform $duration var(--glass-ease-standard);
 }
 
 @mixin glass-status-icon {

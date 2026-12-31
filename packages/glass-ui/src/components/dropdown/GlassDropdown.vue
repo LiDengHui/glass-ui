@@ -152,21 +152,7 @@ useGlassPopper({
 }
 
 .gu-dropdown__item {
-  display: flex;
-  align-items: center;
-  gap: var(--glass-gap);
-  width: 100%;
-  padding: var(--glass-space-sm) var(--glass-space-md);
-  border: none;
-  @include mix.glass-item-radius;
-  background: transparent;
-  color: var(--glass-text-color);
-  font: inherit;
-  line-height: var(--glass-leading-body);
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--glass-motion-fast) var(--glass-ease-standard), color var(--glass-motion-fast) var(--glass-ease-standard);
+  @include mix.glass-list-item;
 
   @include mix.glass-hover-tint(var(--glass-bg-surface-hover));
 

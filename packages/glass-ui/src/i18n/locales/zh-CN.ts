@@ -90,6 +90,9 @@ const zhCN: GlassDictionary = {
   steps: {
     label: '步骤条',
   },
+  menu: {
+    label: '导航菜单',
+  },
   form: {
     required: '此项为必填项',
     invalid: '格式不正确',
