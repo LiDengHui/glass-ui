@@ -98,25 +98,28 @@ function select(item: GlassStepItem, index: number) {
   align-items: flex-start;
   gap: var(--glass-gap);
   min-width: 0;
-  padding-right: var(--glass-space-xl);
 
-  &.is-finish::after,
+  &.is-finish::after {
+    border-color: color-mix(in srgb, var(--glass-color-success) var(--glass-tint-lg), var(--glass-divider-color));
+  }
+
   &.is-process::after {
-    border-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-border-color));
+    border-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-divider-color));
+  }
+
+  &.is-error::after {
+    border-color: color-mix(in srgb, var(--glass-color-danger) var(--glass-tint-lg), var(--glass-divider-color));
   }
 
   &::after {
     content: '';
-    position: absolute;
-    top: calc(var(--glass-control-height) * var(--glass-step-marker-ratio) / 2);
-    left: calc(var(--glass-control-height) * var(--glass-step-marker-ratio) + var(--glass-gap));
-    right: 0;
-    border-top: var(--glass-border-width) solid var(--glass-border-color);
+    flex: 1;
+    min-width: var(--glass-space-sm);
+    margin-top: calc(var(--glass-control-height) * var(--glass-step-marker-ratio) / 2);
+    border-top: var(--glass-border-width) solid var(--glass-divider-color);
   }
 
   &:last-child {
-    padding-right: 0;
-
     &::after {
       display: none;
     }
@@ -125,16 +128,19 @@ function select(item: GlassStepItem, index: number) {
 
 .gu-steps.is-vertical .gu-step {
   flex: none;
-  padding-right: 0;
   padding-bottom: var(--glass-space-lg);
 
   &::after {
+    position: absolute;
+    flex: none;
+    min-width: 0;
+    margin-top: 0;
     top: calc(var(--glass-control-height) * var(--glass-step-marker-ratio));
     bottom: 0;
     left: calc(var(--glass-control-height) * var(--glass-step-marker-ratio) / 2);
     right: auto;
     border-top: none;
-    border-left: var(--glass-border-width) solid var(--glass-border-color);
+    border-left: var(--glass-border-width) solid var(--glass-divider-color);
   }
 
   &:last-child {
@@ -143,6 +149,12 @@ function select(item: GlassStepItem, index: number) {
 }
 
 .gu-step__marker {
+  @include mix.glass-surface(
+    var(--glass-bg-surface-strong),
+    var(--glass-blur-dropdown),
+    var(--glass-shadow-hover)
+  );
+
   position: relative;
   z-index: var(--glass-z-base);
   display: inline-flex;
@@ -152,11 +164,17 @@ function select(item: GlassStepItem, index: number) {
   width: calc(var(--glass-control-height) * var(--glass-step-marker-ratio));
   height: calc(var(--glass-control-height) * var(--glass-step-marker-ratio));
   padding: 0;
-  @include mix.glass-circle-surface(var(--glass-text-secondary));
+  border-radius: 50%;
+  color: var(--glass-text-secondary);
   font: inherit;
   font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
   font-weight: 600;
   line-height: var(--glass-leading-solid);
+  transition:
+    background-color var(--glass-motion-normal) var(--glass-ease-standard),
+    border-color var(--glass-motion-normal) var(--glass-ease-standard),
+    color var(--glass-motion-normal) var(--glass-ease-standard),
+    outline-color var(--glass-motion-normal) var(--glass-ease-standard);
 
   .gu-icon {
     font-size: calc(var(--glass-font-size) * 0.85);
@@ -167,8 +185,8 @@ function select(item: GlassStepItem, index: number) {
   cursor: pointer;
 
   &:hover {
-    border-color: var(--glass-accent);
-    color: var(--glass-accent);
+    outline: var(--glass-border-width) solid color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), transparent);
+    outline-offset: calc(var(--glass-border-width) * 2);
   }
 
   &:focus-visible {
@@ -177,22 +195,28 @@ function select(item: GlassStepItem, index: number) {
 }
 
 .gu-step.is-finish .gu-step__marker {
-  border-color: var(--glass-accent);
-  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent);
-  color: var(--glass-accent);
+  background-color: color-mix(in srgb, var(--glass-color-success) var(--glass-tint-sm), var(--glass-bg-surface-strong));
+  border-color: color-mix(in srgb, var(--glass-color-success) var(--glass-tint-lg), var(--glass-border-color));
+  color: color-mix(in srgb, var(--glass-color-success) var(--glass-accent-text-mix), var(--glass-text-color));
 }
 
 .gu-step.is-process .gu-step__marker {
-  @include mix.glass-focus-ring-box;
-
-  background: var(--glass-accent);
-  color: var(--glass-color-on-accent);
+  background-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), var(--glass-bg-surface-strong));
+  border-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-border-color));
+  color: color-mix(in srgb, var(--glass-accent) var(--glass-accent-text-mix), var(--glass-text-color));
+  outline: var(--glass-border-width) solid color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent);
+  outline-offset: calc(var(--glass-border-width) * 2);
 }
 
 .gu-step.is-error .gu-step__marker {
-  border-color: var(--glass-color-danger);
-  background: var(--glass-color-danger);
-  color: var(--glass-color-on-accent);
+  background-color: color-mix(in srgb, var(--glass-color-danger) var(--glass-tint-md), var(--glass-bg-surface-strong));
+  border-color: color-mix(in srgb, var(--glass-color-danger) var(--glass-tint-lg), var(--glass-border-color));
+  color: color-mix(in srgb, var(--glass-color-danger) var(--glass-accent-text-mix), var(--glass-text-color));
+}
+
+.gu-step.is-wait.is-clickable .gu-step__marker:hover {
+  background-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), var(--glass-bg-surface-strong));
+  color: color-mix(in srgb, var(--glass-accent) var(--glass-accent-text-mix), var(--glass-text-color));
 }
 
 .gu-step.is-disabled {
