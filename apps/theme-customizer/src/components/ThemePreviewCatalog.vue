@@ -29,6 +29,7 @@ import {
   GlassInputNumber,
   GlassLink,
   GlassLoading,
+  GlassMenu,
   GlassMessage,
   GlassNotification,
   GlassPagination,
@@ -57,6 +58,8 @@ import {
   type GlassCheckboxValue,
   type GlassCollapseItem,
   type GlassDropdownItem,
+  type GlassMenuKey,
+  type GlassMenuItem,
   type GlassRadioValue,
   type GlassSelectModelValue,
   type GlassTabItem,
@@ -87,6 +90,7 @@ const preview = reactive<{
   treeValue: string | number | ''
   treeSelect: string | number | ''
   page: number
+  menu: GlassMenuKey
   selectedKeys: Array<string | number>
   dialogVisible: boolean
   drawerVisible: boolean
@@ -115,6 +119,7 @@ const preview = reactive<{
   treeValue: 'sh',
   treeSelect: 'sh',
   page: 1,
+  menu: 'device-list',
   selectedKeys: [],
   dialogVisible: false,
   drawerVisible: false,
@@ -212,6 +217,38 @@ const dropdownItems: GlassDropdownItem[] = [
   { label: '查看详情', command: 'view', icon: 'ep:view' },
   { label: '编辑配置', command: 'edit', icon: 'ep:edit' },
   { label: '删除设备', command: 'delete', icon: 'ep:delete', divided: true },
+]
+
+const menuItems: GlassMenuItem[] = [
+  { key: 'dashboard', label: '工作台', icon: 'ep:grid' },
+  {
+    key: 'devices',
+    label: '设备管理',
+    icon: 'ep:box',
+    children: [
+      { key: 'device-list', label: '设备列表', icon: 'ep:document' },
+      {
+        key: 'device-group',
+        label: '分组配置',
+        icon: 'ep:folder',
+        children: [
+          { key: 'group-east', label: '华东分组' },
+          { key: 'group-north', label: '华北分组' },
+          { key: 'group-archived', label: '已归档分组', disabled: true },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'reports',
+    label: '报表中心',
+    icon: 'ep:files',
+    children: [
+      { key: 'report-usage', label: '用量统计' },
+      { key: 'report-alarm', label: '告警记录' },
+    ],
+  },
+  { key: 'firmware', label: '固件升级', icon: 'ep:upload', divided: true },
 ]
 
 function onChannelChange(value: GlassSelectModelValue) {
@@ -370,7 +407,7 @@ function onInfiniteLoad() {
             </section>
 
             <section class="tc-preview-section">
-              <h4 class="tc-section-heading">导航组件 · Tabs / Segmented / Breadcrumb / Steps / Dropdown / Backtop</h4>
+              <h4 class="tc-section-heading">导航组件 · Tabs / Segmented / Breadcrumb / Steps / Dropdown / Menu / Backtop</h4>
               <div class="tc-preview-row">
                 <GlassTabs v-model="preview.tab" :items="tabItems" closable addable />
                 <GlassSegmented v-model="preview.segmented" :options="segmentedOptions" />
@@ -381,6 +418,11 @@ function onInfiniteLoad() {
               </div>
               <GlassBreadcrumb :items="breadcrumbItems" />
               <GlassSteps :items="stepItems" :active="1" />
+              <GlassMenu
+                v-model="preview.menu"
+                :items="menuItems"
+                :default-open-keys="['devices', 'device-group']"
+              />
               <div class="tc-preview-row">
                 <GlassDropdown :items="dropdownItems" :teleport-to="PREVIEW_SCOPE">
                   <GlassButton type="info" icon="ep:more-filled">

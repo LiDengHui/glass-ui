@@ -185,6 +185,7 @@ test.describe('独立主题定制器行为', () => {
       '.gu-breadcrumb',
       '.gu-steps',
       '.gu-dropdown',
+      '.gu-menu',
       '.gu-backtop',
       '.gu-alert',
       '.gu-tooltip__trigger',
