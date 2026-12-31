@@ -113,10 +113,21 @@ export interface GlassDictionary {
     prev: string
     next: string
   }
+  tabs: {
+    add: string
+    close: string
+    newTab: string
+  }
   calendar: {
     label: string
     prevMonth: string
     nextMonth: string
+    prevYear: string
+    nextYear: string
+    prevDecade: string
+    nextDecade: string
+    selectYear: string
+    selectMonth: string
     today: string
   }
   infiniteScroll: {

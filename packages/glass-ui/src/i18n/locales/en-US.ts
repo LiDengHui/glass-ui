@@ -113,10 +113,21 @@ const enUS: GlassDictionary = {
     prev: 'Previous image',
     next: 'Next image',
   },
+  tabs: {
+    add: 'Add tab',
+    close: 'Close tab',
+    newTab: 'Tab {index}',
+  },
   calendar: {
     label: 'Calendar',
     prevMonth: 'Previous month',
     nextMonth: 'Next month',
+    prevYear: 'Previous year',
+    nextYear: 'Next year',
+    prevDecade: 'Previous decade',
+    nextDecade: 'Next decade',
+    selectYear: 'Select year',
+    selectMonth: 'Select month',
     today: 'Today',
   },
   infiniteScroll: {

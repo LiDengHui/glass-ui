@@ -113,10 +113,21 @@ const zhCN: GlassDictionary = {
     prev: '上一张',
     next: '下一张',
   },
+  tabs: {
+    add: '新增标签页',
+    close: '关闭标签页',
+    newTab: '标签页 {index}',
+  },
   calendar: {
     label: '日历',
     prevMonth: '上个月',
     nextMonth: '下个月',
+    prevYear: '上一年',
+    nextYear: '下一年',
+    prevDecade: '上一个十年',
+    nextDecade: '下一个十年',
+    selectYear: '选择年份',
+    selectMonth: '选择月份',
     today: '今天',
   },
   infiniteScroll: {
