@@ -54,7 +54,7 @@ const tagStyle = computed(() =>
   gap: var(--glass-gap);
   height: calc(var(--glass-control-height) * var(--glass-tag-height-ratio));
   padding: 0 calc(var(--glass-padding-x) * var(--glass-tag-pad-ratio));
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
   font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
   font-weight: 500;
   color: color-mix(in srgb, var(--glass-accent) var(--glass-accent-text-mix), var(--glass-text-color));

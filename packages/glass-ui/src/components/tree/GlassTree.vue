@@ -212,7 +212,7 @@ function onNodeClick(item: FlatTreeNode, event: MouseEvent) {
   gap: var(--glass-space-xs);
   min-height: calc(var(--glass-control-height) * 0.82);
   padding: var(--glass-space-xs) var(--glass-space-sm);
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
   transition: background-color var(--glass-motion-fast) var(--glass-ease-standard);
 
   &:hover {

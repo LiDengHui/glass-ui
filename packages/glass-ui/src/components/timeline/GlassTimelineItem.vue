@@ -109,7 +109,7 @@ const itemStyle = computed(() =>
   top: calc(var(--glass-control-height) * 0.47);
   bottom: 0;
   left: calc(var(--glass-control-height) * 0.17 - var(--glass-border-width) / 2);
-  border-left: var(--glass-border-width) solid var(--glass-border-color);
+  border-left: var(--glass-border-width) solid var(--glass-divider-color);
 }
 
 .gu-timeline-item.is-large .gu-timeline-item__tail {

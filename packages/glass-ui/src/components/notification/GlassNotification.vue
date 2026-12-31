@@ -65,7 +65,7 @@ const notificationStyle = computed(() => {
 @use '../../styles/mixins.scss' as mix;
 
 .gu-notification {
-  @include mix.glass-notice-surface(flex, var(--glass-space-md), var(--glass-panel-radius-ratio));
+  @include mix.glass-notice-surface(flex, var(--glass-space-md));
 
   align-items: flex-start;
   width: var(--glass-notification-width);
@@ -73,9 +73,7 @@ const notificationStyle = computed(() => {
 }
 
 .gu-notification__icon {
-  @include mix.glass-notice-icon;
-
-  margin-top: var(--glass-space-xs);
+  @include mix.glass-status-icon;
 }
 
 .gu-notification__body {

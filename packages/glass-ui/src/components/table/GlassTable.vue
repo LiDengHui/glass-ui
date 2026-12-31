@@ -321,7 +321,7 @@ function cellValue(row: TableRow, column: GlassTableColumn) {
   &.is-border {
     .gu-table__th,
     .gu-table__td {
-      border-right: var(--glass-border-width) solid var(--glass-border-color);
+      border-right: var(--glass-border-width) solid var(--glass-divider-color);
 
       &:last-child {
         border-right: none;
@@ -332,7 +332,7 @@ function cellValue(row: TableRow, column: GlassTableColumn) {
 
 .gu-table__th {
   padding: calc(var(--glass-space-sm) * var(--glass-table-cell-pad-y)) calc(var(--glass-padding-x) * var(--glass-table-cell-pad-x));
-  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+  border-bottom: var(--glass-border-width) solid var(--glass-divider-color);
   background: var(--glass-bg-surface-hover);
   color: var(--glass-text-color);
   font-weight: 600;
@@ -342,7 +342,7 @@ function cellValue(row: TableRow, column: GlassTableColumn) {
 
 .gu-table__td {
   padding: calc(var(--glass-space-sm) * var(--glass-table-cell-pad-y)) calc(var(--glass-padding-x) * var(--glass-table-cell-pad-x));
-  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+  border-bottom: var(--glass-border-width) solid var(--glass-divider-color);
   line-height: var(--glass-leading-body);
 }
 

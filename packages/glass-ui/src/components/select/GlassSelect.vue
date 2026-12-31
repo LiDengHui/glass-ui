@@ -309,7 +309,7 @@ onClickOutside(rootRef, () => {
   justify-content: space-between;
   gap: var(--glass-gap);
   padding: var(--glass-space-sm) var(--glass-space-md);
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
   cursor: pointer;
   color: var(--glass-text-color);
 

@@ -53,7 +53,7 @@ function select(option: GlassSegmentedOption) {
 @use '../../styles/mixins.scss' as mix;
 
 .gu-segmented {
-  @include mix.glass-tab-list(calc(var(--glass-radius) * var(--glass-segment-radius-ratio)));
+  @include mix.glass-tab-list;
 
   font-size: var(--glass-font-size);
 
@@ -68,7 +68,7 @@ function select(option: GlassSegmentedOption) {
 
   flex: 1;
   border: none;
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
   background: transparent;
   line-height: var(--glass-leading-solid);
   white-space: nowrap;

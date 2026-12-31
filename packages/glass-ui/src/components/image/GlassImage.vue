@@ -267,7 +267,7 @@ useEventListener(
   max-height: 100%;
   object-fit: contain;
   border: var(--glass-border-width) solid var(--glass-border-color);
-  border-radius: var(--glass-radius-lg);
+  border-radius: var(--glass-radius);
   box-shadow: var(--glass-shadow-elevation);
 }
 

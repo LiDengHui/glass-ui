@@ -112,11 +112,7 @@ $tag-height-ratio: 0.76 !default;
 $tag-pad-ratio: 0.65 !default;
 $caption-scale: 0.88 !default; // 说明性小字相对当前档位字号的倍数
 $accent-text-mix: 56% !default; // 彩色文字中强调色占比
-$surface-radius-ratio: 0.65 !default;
-$menu-radius-ratio: 0.7 !default;
-$tab-radius-ratio: 0.8 !default;
-$panel-radius-ratio: 1.6 !default;
-$dialog-radius-ratio: 1.8 !default;
+$item-radius-ratio: 0.7 !default; // 内部条目（菜单项、选项、标签等）圆角 / 基础圆角
 $switch-aspect: 1.7 !default; // 开关宽度 / 控件高度
 $switch-thumb-ratio: 0.66 !default; // 开关滑块直径 / 控件高度
 $slider-track-ratio: 0.16 !default; // 滑块轨道高度 / 控件高度
@@ -164,7 +160,6 @@ $notification-width: 360px !default;
 $table-cell-pad-y: 0.75 !default; // 表格单元格纵向内边距 / 横向基础边距
 $table-cell-pad-x: 1 !default; // 表格单元格横向内边距 / 横向基础边距
 $step-marker-ratio: 0.62 !default; // 步骤条节点直径 / 控件高度
-$segment-radius-ratio: 0.9 !default; // 分段控制器圆角 / 基础圆角
 $z-popper: 3000 !default; // Teleport 浮层（Tooltip/Popover/Dropdown）
 $z-message: 4000 !default; // 全局消息
 $z-notification: 4000 !default; // 全局通知
@@ -203,7 +198,6 @@ $z-base: 1 !default; // 局部层叠基准（如步骤条节点浮于连接线�
   --glass-table-cell-pad-y: #{$table-cell-pad-y};
   --glass-table-cell-pad-x: #{$table-cell-pad-x};
   --glass-step-marker-ratio: #{$step-marker-ratio};
-  --glass-segment-radius-ratio: #{$segment-radius-ratio};
   --glass-z-popper: #{$z-popper};
   --glass-z-message: #{$z-message};
   --glass-z-notification: #{$z-notification};
@@ -259,10 +253,7 @@ $z-base: 1 !default; // 局部层叠基准（如步骤条节点浮于连接线�
   --glass-tag-pad-ratio: #{$tag-pad-ratio};
   --glass-caption-scale: #{$caption-scale};
   --glass-accent-text-mix: #{$accent-text-mix};
-  --glass-menu-radius-ratio: #{$menu-radius-ratio};
-  --glass-tab-radius-ratio: #{$tab-radius-ratio};
-  --glass-card-radius-ratio: #{$panel-radius-ratio};
-  --glass-dialog-radius-ratio: #{$dialog-radius-ratio};
+  --glass-item-radius-ratio: #{$item-radius-ratio};
   --glass-switch-aspect: #{$switch-aspect};
   --glass-switch-thumb-ratio: #{$switch-thumb-ratio};
   --glass-switch-pad: #{$space-xs};
@@ -316,13 +307,14 @@ $z-base: 1 !default; // 局部层叠基准（如步骤条节点浮于连接线�
   --glass-bg-surface-strong: #{color.change($surface, $alpha: $alpha-lg)};
   --glass-bg-surface-faint: #{color.change($surface, $alpha: $alpha-xs)};
   --glass-bg-dropdown: #{color.change($surface, $alpha: map.get($theme, 'dropdown-alpha'))};
+  --glass-bg-notice: #{color.change($surface, $alpha: map.get($theme, 'notice-alpha'))};
   --glass-bg-panel: #{color.change($surface, $alpha: map.get($theme, 'dropdown-alpha'))};
   --glass-bg-track: #{color.change($surface, $alpha: $alpha-md)};
   --glass-text-color: #{color.change($text, $alpha: 1)};
   --glass-text-secondary: #{color.change($text, $alpha: map.get($theme, 'text-secondary-alpha'))};
   --glass-border-color: #{color.change($border-tint, $alpha: map.get($theme, 'border-alpha'))};
+  --glass-divider-color: #{color.change($border-tint, $alpha: map.get($theme, 'divider-alpha'))};
   --glass-inset-top: #{color.change($white, $alpha: map.get($theme, 'highlight-alpha'))};
-  --glass-inset-side: #{color.change($white, $alpha: map.get($theme, 'highlight-side-alpha'))};
   --glass-inset-bottom: #{color.change($white, $alpha: map.get($theme, 'highlight-bottom-alpha'))};
   --glass-sheen-gradient: linear-gradient(155deg, #{color.change($white, $alpha: map.get($theme, 'sheen-top-alpha'))} 0%, #{color.change($white, $alpha: map.get($theme, 'sheen-bottom-alpha'))} 42%, transparent 100%);
   --glass-shadow-elevation: 0 #{$shadow-offset-y} #{$shadow-blur} #{color.change($overlay, $alpha: $shadow-alpha)};

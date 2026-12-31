@@ -35,7 +35,7 @@
   - 组件内需要按 `size` 缩放的几何量，用「尺寸变量 × 第二层比例变量」表示，例如 `calc(var(--glass-control-height) * var(--glass-slider-thumb-ratio))`。
   - **强调色与 `--glass-accent`**：`color` prop / ConfigProvider `color` 统一通过内联 `--glass-accent` 传入；与强调色相关的混合比例用第二层 `--glass-tint-*` 令牌，并在组件声明处直接 `color-mix(in srgb, var(--glass-accent) var(--glass-tint-*) ...)`，以保证运行时 `color` prop 能实时覆盖。
 - **禁止在 `:root` 写跨层 `var()` 乘法链**：例如 `--glass-padding-x: calc(var(--glass-base-space) * ...)` 写在 `:root` 会导致子容器改 `--glass-base-space` 不生效。跨层计算必须在 Sass 编译期完成；运行时需要局部调整时改第二层变量或在同一元素作用域内计算。
-  - **统一玻璃材质层**：噪点颗粒（`::before`）与流光（`::after`）伪元素统一在 `_mixins.scss` 的 `glass-surface` 中实现（`z-index: -1` 位于底色之上、内容之下），材质参数（`--glass-blur`、`--glass-blur-dropdown`、`--glass-sheen-gradient`、`--glass-noise-opacity`、`--glass-inset-side`）来自第一/第二层 SCSS Token。下拉浮层必须使用 `glass-dropdown-surface` mixin（半透明 `--glass-bg-dropdown` + `--glass-blur-dropdown`），禁止改回高不透明实色面板。
+  - **统一玻璃材质层**：噪点颗粒（`::before`）与流光（`::after`）伪元素统一在 `_mixins.scss` 的 `glass-surface` 中实现（`z-index: -1` 位于底色之上、内容之下），材质参数（`--glass-blur`、`--glass-blur-dropdown`、`--glass-sheen-gradient`、`--glass-noise-opacity`、`--glass-inset-top`）来自第一/第二层 SCSS Token。玻璃边缘统一用 `glass-edge`（细亮外框 + 顶部镜面高光 + 底部极淡折射反光），外框用 `--glass-border-color`，组件内部分隔线用 `--glass-divider-color`，不要在组件里另写一套边框。下拉浮层必须使用 `glass-dropdown-surface` mixin（半透明 `--glass-bg-dropdown` + `--glass-blur-dropdown`），禁止改回高不透明实色面板。
 
 ## 3. 组件目录、API 与主题继承规范
 

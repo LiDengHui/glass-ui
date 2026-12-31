@@ -91,7 +91,7 @@ function toggle(item: GlassCollapseItem) {
 }
 
 .gu-collapse__item {
-  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+  border-bottom: var(--glass-border-width) solid var(--glass-divider-color);
 
   &:last-child {
     border-bottom: none;

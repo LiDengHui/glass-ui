@@ -158,7 +158,7 @@ useGlassPopper({
   width: 100%;
   padding: var(--glass-space-sm) var(--glass-space-md);
   border: none;
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
   background: transparent;
   color: var(--glass-text-color);
   font: inherit;
@@ -177,7 +177,7 @@ useGlassPopper({
 
   &.is-divided {
     margin-top: var(--glass-space-xs);
-    border-top: var(--glass-border-width) solid var(--glass-border-color);
+    border-top: var(--glass-border-width) solid var(--glass-divider-color);
     border-radius: 0;
   }
 

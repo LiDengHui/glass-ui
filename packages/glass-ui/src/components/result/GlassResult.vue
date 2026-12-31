@@ -70,14 +70,8 @@ const resultStyle = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--glass-control-height) * 1.8);
-  height: calc(var(--glass-control-height) * 1.8);
-  border-radius: 50%;
-  border: var(--glass-border-width) solid color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), transparent);
-  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent);
   color: var(--glass-accent);
-  font-size: var(--glass-font-xl);
-  font-weight: 700;
+  font-size: calc(var(--glass-font-size) * 2.4);
   line-height: var(--glass-leading-solid);
 }
 

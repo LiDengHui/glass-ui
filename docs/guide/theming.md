@@ -124,7 +124,7 @@ import './glass-theme.css'
 - 行高：`$leading-tight` / `$leading-body` / `$leading-relaxed` / `$leading-solid`
 - 间距：`$space-xs` ～ `$space-xl`
 - 控件：`$control-sm` / `$control-md` / `$control-lg`
-- 圆角：`$radius-sm` / `$radius-md` / `$radius-lg` / `$radius-xl` / `$radius-pill`
+- 圆角：`$radius-sm` / `$radius-md` / `$radius-lg` / `$radius-xl` / `$radius-pill`；层级规则：卡片、弹窗、通知、消息、分段控制器等外层容器与标准控件统一用 `--glass-radius`，菜单项、选项、标签、分页按钮等内部条目用 `--glass-item-radius-ratio`（默认 0.7），复选框、骨架屏等微型元素用 `--glass-radius-sm`，胶囊与圆形用 `--glass-radius-pill` / `50%`
 - 强调色混合比例：`$tint-xs` ～ `$tint-lg`
 - 动效：`$motion-fast` / `$motion-normal` / `$motion-slow` / `$motion-spin` / `$motion-ease`
 - 层级：`$z-dropdown` / `$z-dialog` / `$z-popper` / `$z-message` / `$z-notification` / `$z-backtop`
@@ -132,7 +132,7 @@ import './glass-theme.css'
 
 ### 黑白毛玻璃主题参数
 
-`_base.scss` 中 `$themes` 定义两套主题的表面底色、文字色、透明度比例、饱和度、边框高光、噪点、下拉与遮罩浓度等。修改其中一项即可同时影响所有消费该主题的组件。
+`_base.scss` 中 `$themes` 定义两套主题的表面底色、文字色、透明度比例、饱和度、边框高光、内部分隔线、噪点、下拉与遮罩浓度等；默认材质对齐 Apple macOS 液态玻璃（细亮外框、顶部镜面高光、底部折射反光、高饱和背景透射）。修改其中一项即可同时影响所有消费该主题的组件。
 
 ## 规则约束
 

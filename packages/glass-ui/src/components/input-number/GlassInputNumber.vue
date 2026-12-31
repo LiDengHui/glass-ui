@@ -160,7 +160,7 @@ function stepBy(direction: 1 | -1) {
   flex-shrink: 0;
   width: calc(var(--glass-control-height) * 0.8);
   height: calc(var(--glass-control-height) * 0.8);
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
 
   @include mix.glass-hover-tint;
 

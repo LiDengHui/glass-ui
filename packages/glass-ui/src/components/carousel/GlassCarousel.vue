@@ -202,8 +202,8 @@ const nextDisabled = computed(() => !props.loop && activeIndex.value >= items.va
   width: 100%;
   height: calc(var(--glass-control-height) * 8);
   overflow: hidden;
-  border: var(--glass-border-width) solid var(--glass-border-color);
-  border-radius: var(--glass-radius-lg);
+  @include mix.glass-edge;
+  border-radius: var(--glass-radius);
   background: var(--glass-bg-surface);
 }
 

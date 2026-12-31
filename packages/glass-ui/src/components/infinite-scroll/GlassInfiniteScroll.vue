@@ -100,7 +100,7 @@ onMounted(() => {
   max-width: 100%;
   height: calc(var(--glass-control-height) * 8);
   overflow-y: auto;
-  border-radius: var(--glass-radius-lg);
+  border-radius: var(--glass-radius);
   color: var(--glass-text-color);
   font-size: var(--glass-font-size);
 

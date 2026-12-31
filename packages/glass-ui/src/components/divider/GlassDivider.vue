@@ -51,7 +51,7 @@ const { localThemeClass: themeClass, localSizeClass: sizeClass, accentStyle } = 
     &::after {
       content: '';
       flex: 1;
-      border-top: var(--glass-border-width) var(--glass-border-style, solid) var(--glass-border-color);
+      border-top: var(--glass-border-width) var(--glass-border-style, solid) var(--glass-divider-color);
     }
 
     &.is-left::before {
@@ -67,7 +67,7 @@ const { localThemeClass: themeClass, localSizeClass: sizeClass, accentStyle } = 
     display: inline-block;
     height: 1em;
     margin: 0 var(--glass-gap);
-    border-left: var(--glass-border-width) var(--glass-border-style, solid) var(--glass-border-color);
+    border-left: var(--glass-border-width) var(--glass-border-style, solid) var(--glass-divider-color);
     vertical-align: middle;
   }
 }

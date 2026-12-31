@@ -143,8 +143,8 @@ function onKeydown(event: KeyboardEvent) {
   width: 100%;
   height: calc(var(--glass-control-height) * var(--glass-slider-track-ratio));
   border-radius: var(--glass-radius-pill);
+  @include mix.glass-edge;
   background: var(--glass-bg-track);
-  border: var(--glass-border-width) solid var(--glass-border-color);
   backdrop-filter: blur(var(--glass-space-sm));
   -webkit-backdrop-filter: blur(var(--glass-space-sm));
 }

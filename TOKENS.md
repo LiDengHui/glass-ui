@@ -81,9 +81,10 @@
 | 间距 | `--glass-space-xs` / `sm` / `md` / `lg` / `xl` | `space-base` 除以或乘 `space-ratio`（1, 2, 3 次方） |
 | 尺寸档位 | `.glass-size-small/default/large` 上的 `--glass-control-height`、`--glass-font-size`、`--glass-padding-x`、`--glass-gap`、`--glass-radius` | 分别由 control/font/space/radius 精确层基数 × 档位倍数得出 |
 | 强调色混合比例 | `--glass-tint-xs` / `sm` / `md` / `lg` | `$tint-base`（16%）的 `÷1.4`、`×1`、`×1.4`、`×1.4²` |
-| 主题颜色 | `--glass-bg-surface`、`--glass-bg-surface-hover`、`--glass-bg-dropdown`、`--glass-border-color`、`--glass-text-color`、`--glass-text-secondary`、`--glass-shadow-elevation` | 由 `$themes` 中对应主题的底色/字色 + alpha 比例因子计算（`--glass-bg-dropdown` 为半透明下拉磨砂底色） |
+| 主题颜色 | `--glass-bg-surface`、`--glass-bg-surface-hover`、`--glass-bg-dropdown`、`--glass-bg-notice`、`--glass-border-color`、`--glass-divider-color`、`--glass-inset-top`、`--glass-inset-bottom`、`--glass-text-color`、`--glass-text-secondary`、`--glass-shadow-elevation` | 由 `$themes` 中对应主题的底色/字色 + alpha 比例因子计算（`--glass-bg-dropdown` 为半透明下拉磨砂底色，`--glass-divider-color` 为组件内部分隔线，`--glass-inset-top` / `--glass-inset-bottom` 为顶部镜面高光与底部折射反光） |
 | 磨砂材质 | `--glass-blur`（默认 28px）、`--glass-blur-dropdown`（35px）、`--glass-saturation`、`--glass-noise-opacity`、`--glass-sheen-gradient` | `--glass-blur` = `space-base × $blur-factor`；下拉模糊 = `--glass-blur × $panel-blur-ratio`；流光/噪点强度在 `$themes` 的 `sheen-*-alpha` / `noise-alpha` 配置 |
 | 组件独立参数 | `--glass-input-width`、`--glass-card-width`、`--glass-tag-height-ratio`、`--glass-card-pad-x` 等 | `_derived.scss` 中对应同名 SCSS 变量 |
+| 圆角层级 | 外层容器与标准控件 `--glass-radius`；内部条目 `--glass-item-radius-ratio`（默认 0.7）；微型元素 `--glass-radius-sm`；胶囊/圆形 `--glass-radius-pill` / `50%` | 外层与控件统一基础圆角并按尺寸档位联动；内部条目 = `--glass-radius × $item-radius-ratio` |
 
 ## 4. 验证
 

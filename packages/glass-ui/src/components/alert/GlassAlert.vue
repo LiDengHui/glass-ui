@@ -87,17 +87,7 @@ function closeAlert(event: MouseEvent) {
 }
 
 .gu-alert__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 50%;
-  background: var(--glass-accent);
-  color: var(--glass-color-on-accent);
-  font-weight: 700;
-  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
+  @include mix.glass-status-icon;
 }
 
 .gu-alert__body {

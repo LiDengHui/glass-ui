@@ -1,3 +1,19 @@
+// 玻璃边缘：细亮外框 + 顶部镜面高光 + 底部极淡折射反光（液态玻璃质感）
+@mixin glass-edge($shadow: null) {
+  border: var(--glass-border-width) solid var(--glass-border-color);
+
+  @if $shadow {
+    box-shadow:
+      $shadow,
+      inset 0 var(--glass-border-width) 0 var(--glass-inset-top),
+      inset 0 calc(-1 * var(--glass-border-width)) 0 var(--glass-inset-bottom);
+  } @else {
+    box-shadow:
+      inset 0 var(--glass-border-width) 0 var(--glass-inset-top),
+      inset 0 calc(-1 * var(--glass-border-width)) 0 var(--glass-inset-bottom);
+  }
+}
+
 @mixin glass-surface(
   $background: var(--glass-bg-surface),
   $blur: var(--glass-blur),
@@ -8,13 +24,7 @@
   background-color: $background;
   backdrop-filter: blur($blur) saturate(var(--glass-saturation));
   -webkit-backdrop-filter: blur($blur) saturate(var(--glass-saturation));
-  border: var(--glass-border-width) solid var(--glass-border-color);
-  box-shadow:
-    $shadow,
-    inset 0 var(--glass-border-width) 0 var(--glass-inset-top),
-    inset 0 calc(-1 * var(--glass-border-width)) 0 var(--glass-inset-bottom),
-    inset var(--glass-border-width) 0 0 var(--glass-inset-side),
-    inset calc(-1 * var(--glass-border-width)) 0 0 var(--glass-inset-side);
+  @include glass-edge($shadow);
   color: var(--glass-text-color);
 
   // 磨砂微颗粒噪点层：z-index: -1 位于玻璃底色与模糊之上、内容文字之下
@@ -99,7 +109,7 @@
 }
 
 @mixin glass-circle-surface($color: var(--glass-text-color)) {
-  border: var(--glass-border-width) solid var(--glass-border-color);
+  @include glass-edge;
   border-radius: 50%;
   background: var(--glass-bg-surface-strong);
   color: $color;
@@ -121,7 +131,10 @@
 
 @mixin glass-focus-ring-box {
   border-color: var(--glass-accent);
-  box-shadow: 0 0 0 var(--glass-focus-ring-width) color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent);
+  box-shadow:
+    0 0 0 var(--glass-focus-ring-width) color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent),
+    inset 0 var(--glass-border-width) 0 var(--glass-inset-top),
+    inset 0 calc(-1 * var(--glass-border-width)) 0 var(--glass-inset-bottom);
 }
 
 @mixin glass-field-focus-state {
@@ -191,12 +204,39 @@
   opacity: 0;
 }
 
+@mixin glass-item-radius {
+  border-radius: calc(var(--glass-radius) * var(--glass-item-radius-ratio));
+}
+
+@mixin glass-item-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--glass-border-width) solid transparent;
+  @include glass-item-radius;
+  background: transparent;
+  color: var(--glass-text-color);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--glass-motion-fast) var(--glass-ease-standard),
+    border-color var(--glass-motion-fast) var(--glass-ease-standard),
+    color var(--glass-motion-fast) var(--glass-ease-standard);
+  @include glass-hover-tint(var(--glass-bg-surface-hover));
+
+  &:focus-visible {
+    @include glass-focus-ring;
+  }
+}
+
 @mixin glass-choice-box($radius: var(--glass-radius-sm)) {
   position: relative;
   flex-shrink: 0;
   width: calc(var(--glass-control-height) * var(--glass-check-size-ratio));
   height: calc(var(--glass-control-height) * var(--glass-check-size-ratio));
-  border: var(--glass-border-width) solid var(--glass-border-color);
+  @include glass-edge;
   border-radius: $radius;
   background: var(--glass-bg-surface);
   transition: background-color var(--glass-motion-fast) var(--glass-ease-standard), border-color var(--glass-motion-fast) var(--glass-ease-standard);
@@ -219,7 +259,7 @@
   max-width: var(--glass-dialog-max-width);
   max-height: var(--glass-dialog-max-height);
   background-color: var(--glass-bg-surface-strong);
-  border-radius: calc(var(--glass-radius) * var(--glass-dialog-radius-ratio));
+  border-radius: var(--glass-radius);
 }
 
 @mixin glass-modal-header {
@@ -227,7 +267,7 @@
   align-items: center;
   justify-content: space-between;
   padding: calc(var(--glass-padding-x) * var(--glass-dialog-header-pad-y)) calc(var(--glass-padding-x) * var(--glass-dialog-pad));
-  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+  border-bottom: var(--glass-border-width) solid var(--glass-divider-color);
 }
 
 @mixin glass-modal-title {
@@ -268,7 +308,7 @@
   justify-content: flex-end;
   gap: var(--glass-gap);
   padding: calc(var(--glass-padding-x) * var(--glass-dialog-footer-pad-y)) calc(var(--glass-padding-x) * var(--glass-dialog-pad));
-  border-top: var(--glass-border-width) solid var(--glass-border-color);
+  border-top: var(--glass-border-width) solid var(--glass-divider-color);
 }
 
 @mixin glass-modal-transition($panel) {
@@ -287,14 +327,21 @@
   }
 }
 
-@mixin glass-notice-surface($display: flex, $padding: var(--glass-space-md), $radius-ratio: var(--glass-panel-radius-ratio)) {
-  @include glass-dropdown-surface;
+@mixin glass-notice-surface(
+  $display: flex,
+  $padding: var(--glass-space-md),
+  $radius: var(--glass-radius),
+  $background: var(--glass-bg-notice),
+  $blur: var(--glass-blur-dropdown),
+  $shadow: var(--glass-dropdown-shadow)
+) {
+  @include glass-surface($background, $blur, $shadow);
 
   display: $display;
   align-items: center;
   gap: var(--glass-gap);
   padding: $padding;
-  border-radius: calc(var(--glass-radius) * $radius-ratio);
+  border-radius: $radius;
   font-size: var(--glass-font-size);
   line-height: var(--glass-leading-body);
   pointer-events: auto;
@@ -318,6 +365,7 @@
 @mixin glass-tab-item {
   height: calc(var(--glass-control-height) - var(--glass-space-sm));
   padding: 0 var(--glass-padding-x);
+  background: transparent;
   color: var(--glass-text-secondary);
   font: inherit;
   cursor: pointer;
@@ -369,18 +417,14 @@
   transition: opacity var(--glass-motion-normal) var(--glass-ease-standard), transform var(--glass-motion-normal) var(--glass-ease-standard);
 }
 
-@mixin glass-notice-icon {
+@mixin glass-status-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: calc(var(--glass-control-height) * 0.55);
-  height: calc(var(--glass-control-height) * 0.55);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent);
   color: var(--glass-accent);
-  font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
-  font-weight: 700;
+  font-size: calc(var(--glass-font-size) * 1.25);
+  line-height: var(--glass-leading-solid);
 }
 
 @mixin glass-select-root {
@@ -425,7 +469,7 @@
   max-width: 100%;
   padding: 0 var(--glass-space-xs);
   border: var(--glass-border-width) solid color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-border-color));
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include glass-item-radius;
   background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-sm), transparent);
   color: var(--glass-text-color);
   font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));

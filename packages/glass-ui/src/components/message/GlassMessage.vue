@@ -57,11 +57,11 @@ const messageStyle = computed(() => {
 @use '../../styles/mixins.scss' as mix;
 
 .gu-message {
-  @include mix.glass-notice-surface(inline-flex, var(--glass-space-sm) var(--glass-space-md), var(--glass-menu-radius-ratio));
+  @include mix.glass-notice-surface(inline-flex, var(--glass-space-sm) var(--glass-space-md));
 }
 
 .gu-message__icon {
-  @include mix.glass-notice-icon;
+  @include mix.glass-status-icon;
 }
 
 .gu-message__text {

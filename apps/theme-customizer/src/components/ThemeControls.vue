@@ -116,7 +116,7 @@ const {
   flex-direction: column;
   gap: var(--glass-space-sm);
   padding-bottom: var(--glass-space-md);
-  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+  border-bottom: var(--glass-border-width) solid var(--glass-divider-color);
 
   &:last-child {
     padding-bottom: 0;

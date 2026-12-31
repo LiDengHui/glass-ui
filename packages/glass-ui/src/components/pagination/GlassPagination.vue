@@ -140,7 +140,7 @@ function goTo(target: number) {
   height: calc(var(--glass-control-height) * 0.85);
   padding: 0 var(--glass-space-xs);
   border: none;
-  border-radius: calc(var(--glass-radius) * var(--glass-menu-radius-ratio));
+  @include mix.glass-item-radius;
   background: transparent;
   color: var(--glass-text-secondary);
   font: inherit;

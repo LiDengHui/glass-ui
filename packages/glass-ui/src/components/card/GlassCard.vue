@@ -39,7 +39,7 @@ const { localThemeClass: themeClass, localSizeClass: sizeClass, accentStyle } = 
 .gu-card {
   @include mix.glass-surface;
 
-  border-radius: calc(var(--glass-radius) * var(--glass-card-radius-ratio));
+  border-radius: var(--glass-radius);
   overflow: hidden;
   width: var(--glass-card-width);
   max-width: 100%;
@@ -64,7 +64,7 @@ const { localThemeClass: themeClass, localSizeClass: sizeClass, accentStyle } = 
   display: flex;
   align-items: center;
   padding: calc(var(--glass-padding-x) * var(--glass-card-header-pad-y)) calc(var(--glass-padding-x) * var(--glass-card-pad-x));
-  border-bottom: var(--glass-border-width) solid var(--glass-border-color);
+  border-bottom: var(--glass-border-width) solid var(--glass-divider-color);
 
   .gu-card__title {
     display: flex;
@@ -91,6 +91,6 @@ const { localThemeClass: themeClass, localSizeClass: sizeClass, accentStyle } = 
 
 .gu-card__footer {
   padding: calc(var(--glass-padding-x) * var(--glass-card-footer-pad-y)) calc(var(--glass-padding-x) * var(--glass-card-pad-x));
-  border-top: var(--glass-border-width) solid var(--glass-border-color);
+  border-top: var(--glass-border-width) solid var(--glass-divider-color);
 }
 </style>
