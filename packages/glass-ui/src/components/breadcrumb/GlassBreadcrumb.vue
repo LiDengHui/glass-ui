@@ -82,10 +82,12 @@ function onClick(item: GlassBreadcrumbItem, index: number, event: MouseEvent) {
   display: inline-flex;
   align-items: center;
   gap: var(--glass-space-xs);
+  margin: 0;
 }
 
 .gu-breadcrumb__item {
   color: var(--glass-text-secondary);
+  font-weight: inherit;
   line-height: var(--glass-leading-body);
   text-decoration: none;
   cursor: pointer;
