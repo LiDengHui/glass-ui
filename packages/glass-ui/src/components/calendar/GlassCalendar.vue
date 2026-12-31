@@ -6,6 +6,8 @@ import { useI18n } from '../../i18n'
 import GlassIcon from '../icon/GlassIcon.vue'
 import type { GlassCalendarEmits, GlassCalendarProps } from './types'
 
+type CalendarPicker = 'days' | 'months' | 'years'
+
 const props = withDefaults(defineProps<GlassCalendarProps>(), {
   modelValue: null,
   firstDayOfWeek: 1,
@@ -29,17 +31,50 @@ function isValidDate(value: unknown): value is Date {
 }
 
 const viewDate = ref(startOfMonth(isValidDate(props.modelValue) ? props.modelValue : new Date()))
+const picker = ref<CalendarPicker>('days')
 
 watch(model, (value) => {
-  if (isValidDate(value)) viewDate.value = startOfMonth(value)
+  if (isValidDate(value)) {
+    viewDate.value = startOfMonth(value)
+    picker.value = 'days'
+  }
 })
 
 const year = computed(() => viewDate.value.getFullYear())
 const month = computed(() => viewDate.value.getMonth())
+const decadeStart = computed(() => Math.floor(year.value / 10) * 10)
 
-const monthTitle = computed(() =>
-  new Intl.DateTimeFormat(locale.value, { year: 'numeric', month: 'long' }).format(viewDate.value),
+const yearLabel = computed(() =>
+  new Intl.DateTimeFormat(locale.value, { year: 'numeric' }).format(viewDate.value),
 )
+const monthLabel = computed(() =>
+  new Intl.DateTimeFormat(locale.value, { month: 'long' }).format(viewDate.value),
+)
+const decadeLabel = computed(() => `${decadeStart.value} - ${decadeStart.value + 9}`)
+
+const monthOptions = computed(() => {
+  const formatter = new Intl.DateTimeFormat(locale.value, { month: 'short' })
+  return Array.from({ length: 12 }, (_, index) => ({
+    value: index,
+    label: formatter.format(new Date(2024, index, 1)),
+  }))
+})
+
+const yearOptions = computed(() =>
+  Array.from({ length: 12 }, (_, index) => decadeStart.value - 1 + index),
+)
+
+const prevLabel = computed(() => {
+  if (picker.value === 'months') return t('calendar.prevYear')
+  if (picker.value === 'years') return t('calendar.prevDecade')
+  return t('calendar.prevMonth')
+})
+
+const nextLabel = computed(() => {
+  if (picker.value === 'months') return t('calendar.nextYear')
+  if (picker.value === 'years') return t('calendar.nextDecade')
+  return t('calendar.nextMonth')
+})
 
 const weekdays = computed(() => {
   const formatter = new Intl.DateTimeFormat(locale.value, { weekday: 'short' })
@@ -87,11 +122,28 @@ function selectDate(date: Date) {
   const next = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   model.value = next
   viewDate.value = startOfMonth(next)
+  picker.value = 'days'
   emit('change', next)
 }
 
-function changeMonth(offset: number) {
-  viewDate.value = new Date(year.value, month.value + offset, 1)
+function changeRange(offset: number) {
+  if (picker.value === 'months') {
+    viewDate.value = new Date(year.value + offset, month.value, 1)
+  } else if (picker.value === 'years') {
+    viewDate.value = new Date(year.value + offset * 10, month.value, 1)
+  } else {
+    viewDate.value = new Date(year.value, month.value + offset, 1)
+  }
+}
+
+function selectYear(value: number) {
+  viewDate.value = new Date(value, month.value, 1)
+  picker.value = 'months'
+}
+
+function selectMonth(value: number) {
+  viewDate.value = new Date(year.value, value, 1)
+  picker.value = 'days'
 }
 
 function goToday() {
@@ -111,17 +163,46 @@ function goToday() {
       <button
         type="button"
         class="gu-calendar__nav"
-        :aria-label="t('calendar.prevMonth')"
-        @click="changeMonth(-1)"
+        :aria-label="prevLabel"
+        @click="changeRange(-1)"
       >
         <GlassIcon icon="ep:arrow-left" />
       </button>
-      <div class="gu-calendar__title">{{ monthTitle }}</div>
+      <div class="gu-calendar__title">
+        <template v-if="picker === 'days'">
+          <button
+            type="button"
+            class="gu-calendar__title-btn"
+            :aria-label="`${t('calendar.selectYear')} ${yearLabel}`"
+            @click="picker = 'years'"
+          >
+            {{ yearLabel }}
+          </button>
+          <button
+            type="button"
+            class="gu-calendar__title-btn"
+            :aria-label="`${t('calendar.selectMonth')} ${monthLabel}`"
+            @click="picker = 'months'"
+          >
+            {{ monthLabel }}
+          </button>
+        </template>
+        <button
+          v-else-if="picker === 'months'"
+          type="button"
+          class="gu-calendar__title-btn"
+          :aria-label="`${t('calendar.selectYear')} ${yearLabel}`"
+          @click="picker = 'years'"
+        >
+          {{ yearLabel }}
+        </button>
+        <span v-else class="gu-calendar__decade">{{ decadeLabel }}</span>
+      </div>
       <button
         type="button"
         class="gu-calendar__nav"
-        :aria-label="t('calendar.nextMonth')"
-        @click="changeMonth(1)"
+        :aria-label="nextLabel"
+        @click="changeRange(1)"
       >
         <GlassIcon icon="ep:arrow-right" />
       </button>
@@ -130,33 +211,63 @@ function goToday() {
       </button>
     </div>
 
-    <div class="gu-calendar__weekdays">
-      <span
-        v-for="label in weekdays"
-        :key="label"
-        class="gu-calendar__weekday"
+    <template v-if="picker === 'days'">
+      <div class="gu-calendar__weekdays">
+        <span
+          v-for="label in weekdays"
+          :key="label"
+          class="gu-calendar__weekday"
+        >
+          {{ label }}
+        </span>
+      </div>
+
+      <div class="gu-calendar__grid">
+        <button
+          v-for="cell in cells"
+          :key="cell.key"
+          type="button"
+          class="gu-calendar__day"
+          :class="{
+            'is-outside': !cell.currentMonth,
+            'is-today': isSameDay(cell.date, today),
+            'is-selected': isValidDate(model) && isSameDay(cell.date, model),
+          }"
+          :aria-label="dateLabel(cell.date)"
+          :aria-pressed="isValidDate(model) && isSameDay(cell.date, model)"
+          :aria-current="isSameDay(cell.date, today) ? 'date' : undefined"
+          @click="selectDate(cell.date)"
+        >
+          {{ cell.date.getDate() }}
+        </button>
+      </div>
+    </template>
+
+    <div v-else-if="picker === 'months'" class="gu-calendar__panel">
+      <button
+        v-for="item in monthOptions"
+        :key="item.value"
+        type="button"
+        class="gu-calendar__month"
+        :class="{ 'is-active': item.value === month }"
+        :aria-pressed="item.value === month"
+        @click="selectMonth(item.value)"
       >
-        {{ label }}
-      </span>
+        {{ item.label }}
+      </button>
     </div>
 
-    <div class="gu-calendar__grid">
+    <div v-else class="gu-calendar__panel gu-calendar__panel--years">
       <button
-        v-for="cell in cells"
-        :key="cell.key"
+        v-for="item in yearOptions"
+        :key="item"
         type="button"
-        class="gu-calendar__day"
-        :class="{
-          'is-outside': !cell.currentMonth,
-          'is-today': isSameDay(cell.date, today),
-          'is-selected': isValidDate(model) && isSameDay(cell.date, model),
-        }"
-        :aria-label="dateLabel(cell.date)"
-        :aria-pressed="isValidDate(model) && isSameDay(cell.date, model)"
-        :aria-current="isSameDay(cell.date, today) ? 'date' : undefined"
-        @click="selectDate(cell.date)"
+        class="gu-calendar__year"
+        :class="{ 'is-active': item === year }"
+        :aria-pressed="item === year"
+        @click="selectYear(item)"
       >
-        {{ cell.date.getDate() }}
+        {{ item }}
       </button>
     </div>
   </div>
@@ -172,9 +283,9 @@ function goToday() {
   flex-direction: column;
   gap: var(--glass-space-sm);
   width: 100%;
-  max-width: 100%;
-  padding: var(--glass-space-md);
-  border-radius: var(--glass-radius-lg);
+  max-width: calc(var(--glass-control-height) * 10);
+  padding: var(--glass-space-sm);
+  border-radius: var(--glass-radius);
   color: var(--glass-text-color);
   font-size: var(--glass-font-size);
 }
@@ -186,11 +297,28 @@ function goToday() {
 }
 
 .gu-calendar__title {
+  display: inline-flex;
   flex: 1;
-  text-align: center;
-  font-size: calc(var(--glass-font-size) * var(--glass-title-font-ratio));
+  align-items: center;
+  justify-content: center;
+  gap: var(--glass-space-sm);
+  min-width: 0;
   font-weight: 600;
   line-height: var(--glass-leading-tight);
+}
+
+.gu-calendar__title-btn,
+.gu-calendar__decade {
+  white-space: nowrap;
+}
+
+.gu-calendar__title-btn {
+  @include mix.glass-item-button;
+
+  padding: var(--glass-space-xs);
+  color: inherit;
+  font-weight: 600;
+  font-variant-numeric: normal;
 }
 
 .gu-calendar__nav,
@@ -224,7 +352,7 @@ function goToday() {
 
 .gu-calendar__today {
   padding: var(--glass-space-xs) var(--glass-space-sm);
-  border: var(--glass-border-width) solid var(--glass-border-color);
+  @include mix.glass-edge;
   border-radius: var(--glass-radius-pill);
   font-size: calc(var(--glass-font-size) * var(--glass-caption-scale));
 }
@@ -236,6 +364,16 @@ function goToday() {
   gap: var(--glass-space-xs);
 }
 
+.gu-calendar__panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--glass-space-xs);
+}
+
+.gu-calendar__panel--years {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .gu-calendar__weekday {
   @include mix.glass-caption;
 
@@ -244,49 +382,34 @@ function goToday() {
   font-weight: 600;
 }
 
-.gu-calendar__day {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(var(--glass-control-height) * 1.45);
-  padding: 0;
-  border: var(--glass-border-width) solid transparent;
-  border-radius: var(--glass-radius-sm);
-  background: transparent;
-  color: var(--glass-text-color);
-  font: inherit;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition:
-    background-color var(--glass-motion-fast) var(--glass-ease-standard),
-    border-color var(--glass-motion-fast) var(--glass-ease-standard),
-    color var(--glass-motion-fast) var(--glass-ease-standard);
+.gu-calendar__day,
+.gu-calendar__month,
+.gu-calendar__year {
+  @include mix.glass-item-button;
 
-  &:hover {
-    background: var(--glass-bg-surface-hover);
-  }
+  min-height: var(--glass-control-height);
+}
 
-  &:focus-visible {
-    @include mix.glass-focus-ring;
-  }
+.gu-calendar__day.is-outside {
+  color: var(--glass-text-secondary);
+  opacity: 0.55;
+}
 
-  &.is-outside {
-    color: var(--glass-text-secondary);
-    opacity: 0.55;
-  }
+.gu-calendar__day.is-today {
+  border-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-border-color));
+  box-shadow: inset 0 var(--glass-border-width) 0 var(--glass-inset-top);
+  color: var(--glass-accent);
+  font-weight: 600;
+}
 
-  &.is-today {
-    border-color: color-mix(in srgb, var(--glass-accent) var(--glass-tint-lg), var(--glass-border-color));
-    color: var(--glass-accent);
-    font-weight: 600;
-  }
+.gu-calendar__day.is-selected,
+.gu-calendar__month.is-active,
+.gu-calendar__year.is-active {
+  @include mix.glass-accent-fill;
 
-  &.is-selected {
-    @include mix.glass-accent-fill;
-
-    background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent);
-    color: var(--glass-accent);
-    font-weight: 600;
-  }
+  background: color-mix(in srgb, var(--glass-accent) var(--glass-tint-md), transparent);
+  box-shadow: inset 0 var(--glass-border-width) 0 var(--glass-inset-top);
+  color: var(--glass-accent);
+  font-weight: 600;
 }
 </style>
