@@ -16,6 +16,7 @@ import GlassTreeSelect from '../packages/glass-ui/src/components/tree-select/Gla
 import GlassCollapse from '../packages/glass-ui/src/components/collapse/GlassCollapse.vue'
 import GlassSegmented from '../packages/glass-ui/src/components/segmented/GlassSegmented.vue'
 import GlassTabs from '../packages/glass-ui/src/components/tabs/GlassTabs.vue'
+import type { GlassTabItem } from '../packages/glass-ui/src/components/tabs'
 import type { GlassFormExpose, GlassFormRule } from '../packages/glass-ui/src/components/form'
 import { mountGlass, fireClick, type MountedGlass } from './utils/mount'
 
@@ -486,6 +487,48 @@ describe('表单组件增强行为', () => {
     fireClick(tabs[2])
     await wait()
     await m.tick()
+    expect(m.props.modelValue).toBe('t2')
+  })
+
+  it('Tabs 支持动态新增、关闭与自定义新增标签', async () => {
+    let added = ''
+    let removed = ''
+    let updated: GlassTabItem[] = []
+    const m = track(mountGlass(GlassTabs, {
+      modelValue: 't1',
+      items: [
+        { label: '1', name: 't1' },
+        { label: '2', name: 't2' },
+      ],
+      closable: true,
+      addable: true,
+      createTab: (index: number) => ({ label: `自定义 ${index}`, name: `custom-${index}` }),
+      onTabAdd: (item: GlassTabItem) => { added = item.name },
+      onTabRemove: (item: GlassTabItem) => { removed = item.name },
+      'onUpdate:items': (items: GlassTabItem[]) => { updated = items },
+    }))
+    await m.tick()
+    expect(m.host.querySelectorAll('.gu-tabs__close').length).toBe(2)
+    fireClick(m.host.querySelector('.gu-tabs__add'))
+    await wait()
+    await m.tick()
+    expect(m.host.querySelectorAll('.gu-tabs__item').length).toBe(3)
+    expect(added).toBe('custom-3')
+    expect(updated.length).toBe(3)
+    expect(m.props.modelValue).toBe('custom-3')
+    expect(m.host.querySelector('.gu-tabs__item.is-active')?.textContent).toContain('自定义 3')
+
+    fireClick(m.host.querySelectorAll('.gu-tabs__close')[0])
+    await wait()
+    await m.tick()
+    expect(removed).toBe('t1')
+    expect(m.host.querySelectorAll('.gu-tabs__item').length).toBe(2)
+    expect(m.props.modelValue).toBe('custom-3')
+
+    fireClick(m.host.querySelectorAll('.gu-tabs__close')[1])
+    await wait()
+    await m.tick()
+    expect(removed).toBe('custom-3')
     expect(m.props.modelValue).toBe('t2')
   })
 })
