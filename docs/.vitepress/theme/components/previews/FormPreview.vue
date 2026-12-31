@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import {
+  GlassButton,
   GlassCheckbox,
   GlassCheckboxGroup,
   GlassForm,
@@ -21,22 +22,10 @@ import {
 
 defineProps<{ name: string }>()
 
-const model = reactive({
-  name: '配网终端 A',
-  count: 8,
-  channel: 'dual' as string | number | '',
-  enabled: true,
-  level: 62,
-  checkbox: true,
-  checkboxGroup: ['a'] as GlassCheckboxValue[],
-  radio: 'a' as GlassRadioValue,
-  rate: 3.5,
-  treeSelect: 'sh' as GlassTreeSelectValue,
-})
-
 const channelOptions = [
   { label: '单通道', value: 'single' },
   { label: '双通道', value: 'dual' },
+  { label: '四通道（暂不可用）', value: 'quad', disabled: true },
 ]
 
 const treeData = [
@@ -54,98 +43,414 @@ const treeData = [
     children: [{ label: '北京', value: 'bj' }],
   },
 ]
+
+const inputBasic = ref('配网终端 A')
+const inputSearch = ref('')
+const inputPassword = ref('secret')
+const inputSmall = ref('small')
+const inputLarge = ref('large')
+const inputSlot = ref('')
+
+const numBasic = ref(8)
+const numPrecision = ref(1.5)
+const numRange = ref(50)
+const numNoControls = ref(12)
+const numDisabled = ref(5)
+
+const selectBasic = ref<string | number>('dual')
+const selectMultiple = ref<Array<string | number>>(['single'])
+const selectDisabled = ref<string | number>('dual')
+const selectSmall = ref<string | number>('single')
+
+const switchOn = ref(true)
+const switchOff = ref(false)
+const switchDisableOn = ref(true)
+const switchColor = ref(true)
+
+const sliderBasic = ref(40)
+const sliderStep = ref(30)
+const sliderDisabled = ref(25)
+const sliderColor = ref(60)
+
+const checkboxSingle = ref(true)
+const checkboxIndeterminate = ref(false)
+const checkboxIndeterminateDisplay = ref(true)
+const checkboxGroupH = ref<GlassCheckboxValue[]>(['a'])
+const checkboxGroupV = ref<GlassCheckboxValue[]>(['b'])
+const checkboxDisableOn = ref(true)
+
+const radioH = ref<GlassRadioValue>('a')
+const radioV = ref<GlassRadioValue>('b')
+const radioDisabled = ref<GlassRadioValue>('a')
+
+const rateBasic = ref(3)
+const rateHalf = ref(3.5)
+const rateScore = ref(4)
+const rateDisabled = ref(3)
+const rateCustom = ref(4)
+
+const formBasic = reactive({ name: '配网终端 A', channel: 'dual' })
+const formTop = reactive({ name: '配网终端 B', channel: 'single' })
+const formError = reactive({ name: '', channel: '' })
+const formDisabled = reactive({ name: '配网终端 C', channel: 'dual' })
+
+const treeBasic = ref<GlassTreeSelectValue>('sh')
+const treeMultiple = ref<GlassTreeSelectValue>(['sh', 'hz'])
+const treeDisabled = ref<GlassTreeSelectValue>('sh')
+const treeSmall = ref<GlassTreeSelectValue>('bj')
 </script>
 
 <template>
-  <div class="docs-preview__stack">
+  <div class="docs-demo-grid">
     <template v-if="name === 'input'">
-      <div class="docs-preview__row">
-        <GlassInput
-          v-model="model.name"
-          clearable
-          prefix-icon="ep:search"
-          placeholder="请输入设备名称"
-        />
-        <GlassInput
-          v-model="model.name"
-          suffix-icon="ep:setting"
-          placeholder="带后缀图标"
-        />
-      </div>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础输入与清空</h4>
+        <GlassInput v-model="inputBasic" clearable placeholder="请输入设备名称" />
+        <GlassInput v-model="inputSearch" placeholder="可清空输入框" clearable />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">前后缀图标</h4>
+        <GlassInput v-model="inputSearch" prefix-icon="ep:search" placeholder="搜索设备" />
+        <GlassInput v-model="inputBasic" suffix-icon="ep:setting" placeholder="带设置图标" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">密码框与禁用</h4>
+        <GlassInput v-model="inputPassword" type="password" placeholder="请输入密码" />
+        <GlassInput v-model="inputBasic" disabled placeholder="禁用状态" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">组合插槽</h4>
+        <GlassInput v-model="inputSlot" placeholder="搜索关键词">
+          <template #prepend>指令</template>
+          <template #append>查询</template>
+        </GlassInput>
+        <GlassInput v-model="inputSlot" prefix-icon="ep:search" placeholder="图标 + 插槽">
+          <template #suffix><GlassButton size="small" round>搜索</GlassButton></template>
+        </GlassInput>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸</h4>
+        <GlassInput v-model="inputSmall" size="small" placeholder="Small" />
+        <GlassInput v-model="inputBasic" size="default" placeholder="Default" />
+        <GlassInput v-model="inputLarge" size="large" placeholder="Large" />
+      </section>
     </template>
 
     <template v-else-if="name === 'input-number'">
-      <GlassInputNumber v-model="model.count" :min="0" :max="99" :step="1" />
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础步进</h4>
+        <GlassInputNumber v-model="numBasic" :min="0" :max="99" :step="1" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">小数与精度</h4>
+        <GlassInputNumber v-model="numPrecision" :step="0.5" :precision="1" :min="0" :max="10" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">范围限制</h4>
+        <GlassInputNumber v-model="numRange" :min="0" :max="100" :step="10" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">无步进按钮</h4>
+        <GlassInputNumber v-model="numNoControls" :controls="false" placeholder="仅输入" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用与尺寸</h4>
+        <GlassInputNumber v-model="numDisabled" disabled />
+        <GlassInputNumber v-model="numBasic" size="large" :max="99" />
+      </section>
     </template>
 
     <template v-else-if="name === 'select'">
-      <GlassSelect
-        v-model="model.channel"
-        :options="channelOptions"
-        clearable
-        placeholder="请选择通信通道"
-      />
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础单选</h4>
+        <GlassSelect v-model="selectBasic" :options="channelOptions" clearable placeholder="请选择通信通道" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">多选模式</h4>
+        <GlassSelect v-model="selectMultiple" :options="channelOptions" multiple clearable placeholder="请选择多个通道" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用状态</h4>
+        <GlassSelect v-model="selectDisabled" :options="channelOptions" disabled />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸</h4>
+        <GlassSelect v-model="selectSmall" :options="channelOptions" size="small" />
+        <GlassSelect v-model="selectBasic" :options="channelOptions" size="large" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用选项</h4>
+        <GlassSelect v-model="selectBasic" :options="channelOptions" placeholder="包含禁用选项" />
+      </section>
     </template>
 
     <template v-else-if="name === 'switch'">
-      <div class="docs-preview__row">
-        <GlassSwitch v-model="model.enabled" />
-        <span class="docs-preview__text">{{ model.enabled ? '已开启' : '已关闭' }}</span>
-        <GlassSwitch v-model="model.enabled" size="small" />
-        <GlassSwitch v-model="model.enabled" size="large" />
-      </div>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础开关</h4>
+        <div class="docs-preview__row">
+          <GlassSwitch v-model="switchOn" />
+          <span class="docs-preview__text">{{ switchOn ? '已开启' : '已关闭' }}</span>
+        </div>
+        <div class="docs-preview__row">
+          <GlassSwitch v-model="switchOff" />
+          <span class="docs-preview__text">{{ switchOff ? '已开启' : '已关闭' }}</span>
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用状态</h4>
+        <div class="docs-preview__row">
+          <GlassSwitch :model-value="true" disabled />
+          <GlassSwitch :model-value="false" disabled />
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸</h4>
+        <div class="docs-preview__row">
+          <GlassSwitch v-model="switchOn" size="small" />
+          <GlassSwitch v-model="switchOn" size="default" />
+          <GlassSwitch v-model="switchOn" size="large" />
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自定义颜色</h4>
+        <div class="docs-preview__row">
+          <GlassSwitch v-model="switchColor" color="#a855f7" />
+          <GlassSwitch v-model="switchColor" color="#10b981" />
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">深色玻璃</h4>
+        <div class="docs-demo__dark docs-preview__row">
+          <GlassSwitch v-model="switchOn" glassTheme="dark" />
+          <GlassSwitch v-model="switchOff" glassTheme="dark" />
+        </div>
+      </section>
     </template>
 
     <template v-else-if="name === 'slider'">
-      <GlassSlider v-model="model.level" :min="0" :max="100" :step="5" />
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础滑块</h4>
+        <GlassSlider v-model="sliderBasic" :min="0" :max="100" />
+        <span class="docs-preview__text">当前值：{{ sliderBasic }}</span>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">指定步长</h4>
+        <GlassSlider v-model="sliderStep" :min="0" :max="100" :step="10" />
+        <span class="docs-preview__text">步长 10，当前值：{{ sliderStep }}</span>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用状态</h4>
+        <GlassSlider v-model="sliderDisabled" disabled />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自定义颜色与尺寸</h4>
+        <GlassSlider v-model="sliderColor" color="#a855f7" />
+        <GlassSlider v-model="sliderBasic" size="large" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">深色玻璃</h4>
+        <div class="docs-demo__dark">
+          <GlassSlider v-model="sliderBasic" glassTheme="dark" />
+        </div>
+      </section>
     </template>
 
     <template v-else-if="name === 'checkbox'">
-      <div class="docs-preview__stack">
-        <GlassCheckbox v-model="model.checkbox" label="同意用户协议" />
-        <GlassCheckboxGroup v-model="model.checkboxGroup" direction="horizontal">
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">单个复选框</h4>
+        <GlassCheckbox v-model="checkboxSingle" label="同意用户协议" />
+        <GlassCheckbox v-model="checkboxIndeterminate" label="接收通知" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">横向复选框组</h4>
+        <GlassCheckboxGroup v-model="checkboxGroupH" direction="horizontal">
           <GlassCheckbox value="a" label="选项 A" />
           <GlassCheckbox value="b" label="选项 B" />
           <GlassCheckbox value="c" label="选项 C" />
         </GlassCheckboxGroup>
-      </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">纵向复选框组</h4>
+        <GlassCheckboxGroup v-model="checkboxGroupV" direction="vertical">
+          <GlassCheckbox value="a" label="通道一" />
+          <GlassCheckbox value="b" label="通道二" />
+          <GlassCheckbox value="c" label="通道三" />
+        </GlassCheckboxGroup>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">半选与禁用</h4>
+        <GlassCheckbox v-model="checkboxIndeterminateDisplay" label="部分选中" indeterminate />
+        <GlassCheckbox :model-value="true" disabled label="禁用选中" />
+        <GlassCheckbox :model-value="false" disabled label="禁用未选" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸</h4>
+        <div class="docs-preview__row">
+          <GlassCheckbox v-model="checkboxSingle" size="small" label="Small" />
+          <GlassCheckbox v-model="checkboxSingle" size="large" label="Large" />
+        </div>
+      </section>
     </template>
 
     <template v-else-if="name === 'radio'">
-      <GlassRadioGroup v-model="model.radio" direction="horizontal">
-        <GlassRadio value="a" label="选项 A" />
-        <GlassRadio value="b" label="选项 B" />
-        <GlassRadio value="c" label="选项 C" />
-      </GlassRadioGroup>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">横向单选组</h4>
+        <GlassRadioGroup v-model="radioH" direction="horizontal">
+          <GlassRadio value="a" label="选项 A" />
+          <GlassRadio value="b" label="选项 B" />
+          <GlassRadio value="c" label="选项 C" />
+        </GlassRadioGroup>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">纵向单选组</h4>
+        <GlassRadioGroup v-model="radioV" direction="vertical">
+          <GlassRadio value="a" label="通道一" />
+          <GlassRadio value="b" label="通道二" />
+          <GlassRadio value="c" label="通道三" />
+        </GlassRadioGroup>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用选项</h4>
+        <GlassRadioGroup v-model="radioDisabled">
+          <GlassRadio value="a" label="可用选项" />
+          <GlassRadio value="b" label="禁用选项" disabled />
+        </GlassRadioGroup>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸</h4>
+        <GlassRadioGroup v-model="radioH" size="small">
+          <GlassRadio value="a" label="Small A" />
+          <GlassRadio value="b" label="Small B" />
+        </GlassRadioGroup>
+        <GlassRadioGroup v-model="radioH" size="large">
+          <GlassRadio value="a" label="Large A" />
+          <GlassRadio value="b" label="Large B" />
+        </GlassRadioGroup>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自定义颜色</h4>
+        <GlassRadioGroup v-model="radioH" color="#a855f7">
+          <GlassRadio value="a" label="紫色 A" />
+          <GlassRadio value="b" label="紫色 B" />
+        </GlassRadioGroup>
+      </section>
     </template>
 
     <template v-else-if="name === 'rate'">
-      <GlassRate v-model="model.rate" :max="5" allow-half show-score clearable />
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础评分</h4>
+        <GlassRate v-model="rateBasic" />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">半星评分</h4>
+        <GlassRate v-model="rateHalf" allow-half />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">显示分数</h4>
+        <GlassRate v-model="rateScore" show-score clearable />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用状态</h4>
+        <GlassRate v-model="rateDisabled" disabled show-score />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自定义颜色与数量</h4>
+        <GlassRate v-model="rateCustom" color="#f59e0b" />
+        <GlassRate v-model="rateCustom" :max="10" size="large" />
+      </section>
     </template>
 
     <template v-else-if="name === 'form'">
-      <GlassForm :model="model" label-position="left" label-width="84px">
-        <GlassFormItem prop="name" label="设备名称">
-          <GlassInput v-model="model.name" clearable placeholder="请输入设备名称" />
-        </GlassFormItem>
-        <GlassFormItem prop="channel" label="通信通道">
-          <GlassSelect
-            v-model="model.channel"
-            :options="channelOptions"
-            placeholder="请选择通信通道"
-          />
-        </GlassFormItem>
-      </GlassForm>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础表单</h4>
+        <GlassForm :model="formBasic" label-position="left" label-width="84px">
+          <GlassFormItem prop="name" label="设备名称">
+            <GlassInput v-model="formBasic.name" clearable placeholder="请输入设备名称" />
+          </GlassFormItem>
+          <GlassFormItem prop="channel" label="通信通道">
+            <GlassSelect v-model="formBasic.channel" :options="channelOptions" placeholder="请选择通道" />
+          </GlassFormItem>
+          <GlassButton type="primary">提交</GlassButton>
+        </GlassForm>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">顶部标签</h4>
+        <GlassForm :model="formTop" label-position="top">
+          <GlassFormItem prop="name" label="设备名称">
+            <GlassInput v-model="formTop.name" placeholder="请输入设备名称" />
+          </GlassFormItem>
+          <GlassFormItem prop="channel" label="通信通道">
+            <GlassSelect v-model="formTop.channel" :options="channelOptions" />
+          </GlassFormItem>
+        </GlassForm>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">校验错误提示</h4>
+        <GlassForm :model="formError" label-position="left" label-width="84px">
+          <GlassFormItem prop="name" label="设备名称" required error="设备名称不能为空">
+            <GlassInput v-model="formError.name" placeholder="请输入设备名称" />
+          </GlassFormItem>
+          <GlassFormItem prop="channel" label="通信通道" required error="请选择通信通道">
+            <GlassSelect v-model="formError.channel" :options="channelOptions" placeholder="请选择通道" />
+          </GlassFormItem>
+        </GlassForm>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用表单</h4>
+        <GlassForm :model="formDisabled" label-position="left" label-width="84px" disabled>
+          <GlassFormItem prop="name" label="设备名称">
+            <GlassInput v-model="formDisabled.name" />
+          </GlassFormItem>
+          <GlassFormItem prop="channel" label="通信通道">
+            <GlassSelect v-model="formDisabled.channel" :options="channelOptions" />
+          </GlassFormItem>
+        </GlassForm>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">右侧标签</h4>
+        <GlassForm :model="formBasic" label-position="right" label-width="84px">
+          <GlassFormItem prop="name" label="设备名称">
+            <GlassInput v-model="formBasic.name" />
+          </GlassFormItem>
+        </GlassForm>
+      </section>
     </template>
 
     <template v-else-if="name === 'tree-select'">
-      <GlassTreeSelect
-        v-model="model.treeSelect"
-        :data="treeData"
-        clearable
-        default-expand-all
-        placeholder="请选择区域"
-      />
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础树形选择</h4>
+        <GlassTreeSelect
+          v-model="treeBasic"
+          :data="treeData"
+          clearable
+          default-expand-all
+          placeholder="请选择区域"
+        />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">多选模式</h4>
+        <GlassTreeSelect
+          v-model="treeMultiple"
+          :data="treeData"
+          multiple
+          clearable
+          default-expand-all
+          placeholder="请选择多个区域"
+        />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">禁用状态</h4>
+        <GlassTreeSelect v-model="treeDisabled" :data="treeData" disabled default-expand-all />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸</h4>
+        <GlassTreeSelect v-model="treeSmall" :data="treeData" size="small" default-expand-all />
+        <GlassTreeSelect v-model="treeBasic" :data="treeData" size="large" default-expand-all />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自定义颜色</h4>
+        <GlassTreeSelect v-model="treeBasic" :data="treeData" color="#a855f7" default-expand-all />
+      </section>
     </template>
   </div>
 </template>
