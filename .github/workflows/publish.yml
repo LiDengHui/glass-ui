@@ -26,6 +26,23 @@ jobs:
       - run: pnpm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm release:check
-      - run: pnpm --filter @dhlx/glass-ui publish --access public --no-git-checks
+      - name: Verify npm auth
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error title=NPM_TOKEN missing::Configure repository secret NPM_TOKEN with an npm token that can publish @dhlx/glass-ui"
+            exit 1
+          fi
+          npm whoami || {
+            echo "::error title=NPM_TOKEN invalid::npm whoami failed; verify the token and @dhlx scope permission"
+            exit 1
+          }
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          pnpm --filter @dhlx/glass-ui publish --access public --no-git-checks || {
+            echo "::error title=npm publish failed::Use an npm Automation or granular token with publish and bypass-2FA permission for @dhlx scope"
+            exit 1
+          }
