@@ -4,6 +4,10 @@
 
 基于两层 SCSS Token 与黑白双毛玻璃材质的 `GlassBreadcrumb` 组件。
 
+## 实时预览
+
+<ComponentPreview name="breadcrumb" />
+
 ## 基础用法
 
 ```vue

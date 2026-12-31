@@ -11,4 +11,6 @@
 | 反馈组件 | [GlassAlert 警告](./feedback/alert.md) · [GlassDialog 对话框](./feedback/dialog.md) · [GlassDrawer 抽屉](./feedback/drawer.md) · [GlassLoading 加载](./feedback/loading.md) · [GlassMessage 消息提示](./feedback/message.md) · [GlassNotification 通知](./feedback/notification.md) · [GlassPopconfirm 气泡确认框](./feedback/popconfirm.md) · [GlassPopover 气泡卡片](./feedback/popover.md) · [GlassResult 结果](./feedback/result.md) · [GlassTooltip 文字提示](./feedback/tooltip.md) |
 | 全局配置 | [GlassConfigProvider 全局配置](./config/config-provider.md) |
 
+> 所有组件均已在文档中实时渲染，可访问 [全部组件预览](./preview.md) 查看。
+
 使用方式与安装说明见 [快速开始](../guide/installation.md)，按需引入见 [按需使用](../guide/on-demand.md)。

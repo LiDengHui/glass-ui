@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 const docsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const workspaceRoot = path.resolve(docsRoot, '..')
 
 const componentGroups = [
   ['basic', '基础组件'],
@@ -55,6 +56,27 @@ export default defineConfig({
   lang: 'zh-CN',
   cleanUrls: true,
   lastUpdated: true,
+  vite: {
+    resolve: {
+      alias: {
+        '@dhlx/glass-ui': path.resolve(workspaceRoot, 'packages/glass-ui/src/index.ts'),
+      },
+      dedupe: ['vue'],
+    },
+    optimizeDeps: {
+      include: ['vue', '@vueuse/core'],
+    },
+    ssr: {
+      noExternal: ['vue', '@vue/runtime-vapor', '@vue/runtime-dom'],
+    },
+  },
+  vue: {
+    template: {
+      compilerOptions: {
+        isCustomElement: () => false,
+      },
+    },
+  },
   themeConfig: {
     nav: [
       { text: '指南', link: '/guide/installation', activeMatch: '/guide/' },
@@ -65,6 +87,7 @@ export default defineConfig({
       '/guide/': [{ text: '指南', items: guideItems }],
       '/components/': [
         { text: '组件总览', link: '/components/' },
+        { text: '全部组件预览', link: '/components/preview' },
         ...buildComponentSidebar(),
       ],
     },

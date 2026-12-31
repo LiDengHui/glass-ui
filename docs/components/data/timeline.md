@@ -4,6 +4,10 @@
 
 基于两层 SCSS Token 与黑白双毛玻璃材质的 `GlassTimeline` 组件。
 
+## 实时预览
+
+<ComponentPreview name="timeline" />
+
 ## 基础用法
 
 ```vue

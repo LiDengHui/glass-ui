@@ -14,3 +14,118 @@
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+.docs-preview {
+  margin: 16px 0 24px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(64, 158, 255, 0.55), transparent 36%),
+    radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.5), transparent 38%),
+    radial-gradient(circle at 55% 90%, rgba(16, 185, 129, 0.45), transparent 42%),
+    #eef2ff;
+  color: #1f2937;
+}
+
+.docs-preview__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docs-preview__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.docs-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.docs-preview__inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-preview__text {
+  margin: 0;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.docs-preview__slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.docs-preview__slide--one {
+  background: linear-gradient(135deg, #409eff, #7c3aed);
+}
+
+.docs-preview__slide--two {
+  background: linear-gradient(135deg, #10b981, #0ea5e9);
+}
+
+.docs-preview__slide--three {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.docs-preview__list-item {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1f2937;
+  font-size: 13px;
+}
+
+.docs-preview .gu-backtop {
+  position: static;
+  right: auto;
+  bottom: auto;
+}
+
+.docs-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.docs-gallery__group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docs-gallery__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.docs-gallery__item {
+  min-width: 0;
+}
+
+.docs-gallery__item h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.docs-gallery__item .docs-preview {
+  margin: 0;
+}

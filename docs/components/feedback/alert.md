@@ -4,6 +4,10 @@
 
 基于两层 SCSS Token 与黑白双毛玻璃材质的 `GlassAlert` 组件。
 
+## 实时预览
+
+<ComponentPreview name="alert" />
+
 ## 基础用法
 
 ```vue

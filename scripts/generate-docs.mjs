@@ -477,6 +477,8 @@ for (const dir of componentDirs) {
   sections.push(`# ${displayName}\n`)
   sections.push(`> 分组：${categoryTitles[category]} · 目录：\`packages/glass-ui/src/components/${dir}\`${storyTitle ? ` · Storybook：\`${storyTitle}\`` : ''}\n`)
   sections.push(`基于两层 SCSS Token 与黑白双毛玻璃材质的 \`${pascal}\` 组件。\n`)
+  sections.push('## 实时预览\n')
+  sections.push(`<ComponentPreview name="${dir}" />\n`)
   sections.push('## 基础用法\n')
   sections.push('```vue\n' + usage + '\n```\n')
   sections.push('## API\n')
@@ -526,7 +528,12 @@ for (const category of categoryOrder) {
   if (items.length === 0) continue
   overviewLines.push(`| ${categoryTitles[category]} | ${items.map((item) => `[${item.label}](${item.link})`).join(' · ')} |`)
 }
-overviewLines.push('', '使用方式与安装说明见 [快速开始](../guide/installation.md)，按需引入见 [按需使用](../guide/on-demand.md)。\n')
+overviewLines.push('', '> 所有组件均已在文档中实时渲染，可访问 [全部组件预览](./preview.md) 查看。', '')
+overviewLines.push('使用方式与安装说明见 [快速开始](../guide/installation.md)，按需引入见 [按需使用](../guide/on-demand.md)。\n')
 fs.writeFileSync(path.join(docsComponentsRoot, 'index.md'), overviewLines.join('\n'))
+fs.writeFileSync(
+  path.join(docsComponentsRoot, 'preview.md'),
+  `# 全部组件预览\n\n以下为全部 ${componentDirs.length} 个组件的实时渲染效果，交互状态可直接在页面中操作。\n\n<ComponentGallery />\n`,
+)
 
 console.log(`generate-docs: 已生成 ${generated.length} 篇组件文档与组件总览`)
