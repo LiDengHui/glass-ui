@@ -53,6 +53,13 @@ const options = [
 ]
 </script>`,
   slider: `<GlassSlider v-model="value" :min="0" :max="100" :step="5" />`,
+  scrollbar: `<GlassScrollbar height="240" @scroll="onScroll">
+  <p v-for="i in 20" :key="i">设备记录 {{ i }}</p>
+</GlassScrollbar>
+<!-- 悬停显示、横向滚动与自定义滑块的用法 -->
+<GlassScrollbar :height="200" visibility="hover" :min-thumb-size="36">
+  <div style="width: 640px">横向可滚动内容</div>
+</GlassScrollbar>`, 
   tag: `<GlassTag type="success" closable @close="onClose">在线</GlassTag>`,
   card: `<GlassCard header="设备信息">
   <p>型号 GLASS-UI-01 · 双通道</p>

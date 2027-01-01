@@ -16,7 +16,7 @@ pnpm preview:theme  # 预览构建产物
 
 - **左侧参数面板（常驻）**：桌面端固定在左侧并保持粘性定位，内部可滚动；顶部「快速预设」提供 13 种完整风格（经典蓝、液态玻璃、曜夜玻璃、云母、Material You、极简墨、流光、工坊、碳素、极夜、暗夜、拿铁、暖纸，分别参考 Element Plus、Apple visionOS / iOS Dark、Microsoft Fluent 2、Google Material 3、Linear、Stripe、GitHub Primer、IBM Carbon、Nord、Dracula、Catppuccin Mocha、Solarized Light），点击后同步应用色板、圆角、模糊、透明度与明暗主题；语义色（`primary` / `success` / `warning` / `danger` / `info`）与表面/文字色均支持取色器 + 十六进制输入框；`$font-base`、`$font-ratio`、`$leading-base` 及倍数、`$space-to-font`、`$space-ratio`、`$control-to-font`、`$control-ratio`、`$radius-to-space`、`$radius-ratio`、`$border-base`、`$border-ratio`、`$blur-factor`、`$panel-blur-ratio`、浅/深色玻璃不透明度等通过滑块实时调整；下方「自定义 CSS 变量」支持直接书写 `--glass-accent: #ff6b6b;` 等声明。
 - **属性配置与导出抽屉**：点击左侧「属性配置与导出」按钮，从右侧打开 `GlassDrawer` 抽屉；抽屉内以可编辑 JSON 展示 `{ palette, metrics, customCss }`，与左侧控件修改的是**同一份属性配置**并实时双向同步；同时提供预览主题/尺寸切换、重置、复制与下载。支持直接修改 JSON 颜色、字号、尺寸、自定义 CSS 变量，非法 JSON 或非法值会显示错误提示并禁用导出按钮。
-- **实时预览（全部组件）**：预览区展示全部 52 个组件目录（Button、Icon、Link、Tag、Badge、Avatar、Space、Divider、Progress、Input、Textarea、InputNumber、DatePicker、TimePicker、Select、TreeSelect、Switch、Slider、Checkbox/Group、Radio/Group、Rate、Form/FormItem、Card、Collapse、Tree、Skeleton、Empty、Result、Table、Pagination、Tabs、Segmented、Breadcrumb、Steps、Dropdown、Menu、Backtop、Alert、Tooltip、Popover、Popconfirm、Dialog、Drawer、Carousel、Timeline、Calendar、Image、InfiniteScroll、Message、Notification、Loading、ConfigProvider），支持切换浅色/深色主题与 `small` / `default` / `large` 尺寸；Dialog/Drawer/Tooltip/Popover/Popconfirm/Image/Dropdown/TreeSelect 通过 `teleportTo="#glass-theme-preview-scope"` 在预览作用域内渲染，浮层同样继承当前主题。
+- **实时预览（全部组件）**：预览区展示全部 53 个组件目录（Button、Icon、Link、Tag、Badge、Avatar、Space、Divider、Progress、Input、Textarea、InputNumber、DatePicker、TimePicker、Select、TreeSelect、Switch、Slider、Checkbox/Group、Radio/Group、Rate、Form/FormItem、Card、Collapse、Tree、Skeleton、Empty、Result、Table、Pagination、Tabs、Segmented、Breadcrumb、Steps、Dropdown、Menu、Backtop、Alert、Tooltip、Popover、Popconfirm、Dialog、Drawer、Carousel、Timeline、Calendar、Image、InfiniteScroll、Scrollbar、Message、Notification、Loading、ConfigProvider），支持切换浅色/深色主题与 `small` / `default` / `large` 尺寸；Dialog/Drawer/Tooltip/Popover/Popconfirm/Image/Dropdown/TreeSelect 通过 `teleportTo="#glass-theme-preview-scope"` 在预览作用域内渲染，浮层同样继承当前主题。
 - **一键导出**：点击 **下载 glass-theme.css** 下载可直接使用的 CSS 文件，或 **复制 CSS** 复制完整变量代码；页面内同时提供导出 CSS 预览。
 
 ### 使用导出的 CSS
@@ -58,6 +58,14 @@ import './glass-theme.css'
 ```
 
 Chromium / Safari 使用 `::-webkit-scrollbar-*` 绘制胶囊滑块与透明轨道；Firefox 等不支持该伪元素的浏览器回退到标准 `scrollbar-width: thin` + `scrollbar-color`（仅能控制粗细与颜色）。
+
+需要常显/悬停显示、自动横竖双向或拖动滑块时，使用 `GlassScrollbar` 组件包裹滚动内容（组件隐藏原生滚动条并绘制自定义滑块）：
+
+```vue
+<GlassScrollbar height="240" visibility="hover" :min-thumb-size="36" @scroll="onScroll">
+  <p v-for="i in 20" :key="i">设备记录 {{ i }}</p>
+</GlassScrollbar>
+```
 - 自定义变量覆盖块（`:root, .glass-theme-light, .glass-theme-dark`），写在页面文本框中的变量会追加到这里
 
 生成逻辑位于 `packages/glass-ui/src/theme/themeTokens.ts`（由 `glass-ui` 入口导出 `buildThemeCss`、`DEFAULT_THEME_CONFIG`、`parseCssVariables` 及 `ThemeConfig` 等类型），与 `_base.scss` / `_derived.scss` 的两层派生公式保持一致（`tests/theme.spec.ts` 断言生成结果）；需要编译期强制替换源码 Token 时仍可使用下文的 SCSS `@use ... with` 方案。

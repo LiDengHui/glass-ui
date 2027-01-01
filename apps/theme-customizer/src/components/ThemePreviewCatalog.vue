@@ -40,6 +40,7 @@ import {
   GlassRadioGroup,
   GlassRate,
   GlassResult,
+  GlassScrollbar,
   GlassSegmented,
   GlassSelect,
   GlassSkeleton,
@@ -492,7 +493,7 @@ function onInfiniteLoad() {
             </section>
 
             <section class="tc-preview-section">
-              <h4 class="tc-section-heading">Others · Popconfirm / Carousel / Timeline / Calendar / Image / InfiniteScroll</h4>
+              <h4 class="tc-section-heading">Others · Popconfirm / Carousel / Timeline / Calendar / Image / InfiniteScroll / Scrollbar</h4>
               <div class="tc-preview-row">
                 <GlassPopconfirm
                   title="Popconfirm 确认"
@@ -549,6 +550,11 @@ function onInfiniteLoad() {
                     {{ item }}
                   </div>
                 </GlassInfiniteScroll>
+                <GlassScrollbar :height="140">
+                  <div v-for="i in 10" :key="i" class="tc-preview-infinite-item">
+                    Scrollbar 记录 {{ i }}
+                  </div>
+                </GlassScrollbar>
               </div>
             </section>
 

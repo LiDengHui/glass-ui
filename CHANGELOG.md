@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2027-01-01
+
+### Added
+
+- 新增 `GlassScrollbar` 滚动条组件：自定义毛玻璃滚动条，支持 `always` / `hover` / `scroll` 显示时机、垂直与水平双向、拖动滑块、点击轨道跳转、`minThumbSize` 最小滑块尺寸，并暴露 `scrollTo` / `scrollToTop` / `scrollToBottom` / `setScrollTop` / `setScrollLeft` / `update` 方法。
+- 文档站与主题定制器预览区补充 `GlassScrollbar` 实时预览。
+
 ## [0.4.0] - 2027-01-01
 
 ### Added

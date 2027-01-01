@@ -40,6 +40,7 @@ const groups = [
       { name: 'image', title: 'GlassImage 图片' },
       { name: 'infinite-scroll', title: 'GlassInfiniteScroll 无限滚动' },
       { name: 'progress', title: 'GlassProgress 进度条' },
+      { name: 'scrollbar', title: 'GlassScrollbar 滚动条' },
       { name: 'skeleton', title: 'GlassSkeleton 骨架屏' },
       { name: 'table', title: 'GlassTable 表格' },
       { name: 'tag', title: 'GlassTag 标签' },

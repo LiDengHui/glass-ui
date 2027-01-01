@@ -13,6 +13,7 @@ import {
   GlassImage,
   GlassInfiniteScroll,
   GlassProgress,
+  GlassScrollbar,
   GlassSkeleton,
   GlassTable,
   GlassTag,
@@ -462,6 +463,40 @@ function onInfiniteLoad() {
         <GlassInfiniteScroll :height="110" :loading="true" loading-text="正在加载设备...">
           <div v-for="i in 3" :key="i" class="docs-preview__list-item">设备列表项 {{ i }}</div>
         </GlassInfiniteScroll>
+      </section>
+    </template>
+
+    <template v-else-if="name === 'scrollbar'">
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础用法</h4>
+        <div style="max-width: 280px">
+          <GlassScrollbar :height="160">
+            <div v-for="i in 14" :key="i" class="docs-preview__list-item">设备记录 {{ i }}</div>
+          </GlassScrollbar>
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">悬停显示与滚动显示</h4>
+        <div class="docs-preview__row">
+          <div style="width: 220px">
+            <GlassScrollbar :height="140" visibility="hover">
+              <div v-for="i in 12" :key="i" class="docs-preview__list-item">悬停记录 {{ i }}</div>
+            </GlassScrollbar>
+          </div>
+          <div style="width: 220px">
+            <GlassScrollbar :height="140" visibility="scroll">
+              <div v-for="i in 12" :key="i" class="docs-preview__list-item">滚动记录 {{ i }}</div>
+            </GlassScrollbar>
+          </div>
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自定义颜色与滑块尺寸</h4>
+        <div style="max-width: 280px">
+          <GlassScrollbar :height="140" :min-thumb-size="36" color="#a855f7">
+            <div v-for="i in 12" :key="i" class="docs-preview__list-item">强调色记录 {{ i }}</div>
+          </GlassScrollbar>
+        </div>
       </section>
     </template>
 

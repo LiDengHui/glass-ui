@@ -39,6 +39,7 @@ const groups: Record<string, string[]> = {
     'image',
     'infinite-scroll',
     'progress',
+    'scrollbar',
     'skeleton',
     'table',
     'tag',
