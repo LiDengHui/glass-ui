@@ -107,7 +107,12 @@ const items = [
   <GlassRadio value="a" label="选项 A" />
   <GlassRadio value="b" label="选项 B" />
 </GlassRadioGroup>`,
-  'input-number': `<GlassInputNumber v-model="count" :min="0" :max="99" :step="1" />`,
+  textarea: `<GlassTextarea v-model="text" :rows="4" autosize show-word-limit :maxlength="200" clearable placeholder="请输入备注内容" />`,
+  'date-picker': `<GlassDatePicker v-model="date" clearable placeholder="请选择日期" @change="onDateChange" />`,
+  'time-picker': `<GlassTimePicker v-model="time" clearable placeholder="请选择时间" />
+<!-- 精确到秒 -->
+<GlassTimePicker v-model="timeWithSeconds" show-seconds />`,
+  'input-number': `<GlassInputNumber v-model="count" :min="0" :max="99" :step="1" clearable />`,
   form: `<GlassForm ref="formRef" :model="model" :rules="rules" label-width="84px">
   <GlassFormItem prop="name" label="设备名称">
     <GlassInput v-model="model.name" clearable />

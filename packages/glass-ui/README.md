@@ -1,6 +1,6 @@
 # @dhlx/glass-ui
 
-基于 **Vue 3.6 + Vite 7 + VueUse + SCSS** 的黑白毛玻璃组件库，提供 49 个组件目录、两层 SCSS Token、亮/暗毛玻璃主题与完整 TypeScript 类型。
+基于 **Vue 3.6 + Vite 7 + VueUse + SCSS** 的黑白毛玻璃组件库，提供 52 个组件目录、两层 SCSS Token、亮/暗毛玻璃主题与完整 TypeScript 类型。
 
 ## 安装
 
@@ -57,7 +57,7 @@ const css = buildThemeCss({
 
 ## 组件
 
-包含 Button、Input、Select、Form、Table、Tree、Dialog、Drawer、Popover、Popconfirm、Carousel、Timeline、Calendar、Menu、Image、InfiniteScroll 等 49 个组件目录。完整文档与示例见仓库 `docs/` 与 Storybook。
+包含 Button、Input、Textarea、DatePicker、TimePicker、Select、Form、Table、Tree、Dialog、Drawer、Popover、Popconfirm、Carousel、Timeline、Calendar、Menu、Image、InfiniteScroll 等 52 个组件目录。完整文档与示例见仓库 `docs/` 与 Storybook。
 
 ## License
 

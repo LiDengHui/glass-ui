@@ -90,7 +90,9 @@ function onSelect(key: GlassMenuKey) {
 
 ### Slots
 
-无
+| 插槽 | 作用域参数 | 说明 |
+| --- | --- | --- |
+| `item-suffix` | `{ item, level }` | 在菜单项右侧追加内容，`item` 为当前菜单项，`level` 为当前层级（根级为 0），子菜单递归生效 |
 
 ### 通用说明
 

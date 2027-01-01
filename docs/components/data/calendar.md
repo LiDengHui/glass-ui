@@ -14,8 +14,6 @@
 <GlassCalendar />
 ```
 
-点击头部年份或月份可打开年 / 月选择面板快速切换；日历整体按控件高度紧凑排布。
-
 ## API
 
 ### Props
@@ -25,6 +23,7 @@
 | `modelValue` | `Date \| null` | `null` | 当前选中日期（支持 v-model） |
 | `firstDayOfWeek` | `GlassCalendarFirstDay` | `1` | 每周起始日，0 为周日，1 为周一 |
 | `showToday` | `boolean` | `true` | 是否显示「今天」按钮 |
+| `disabledDate` | `(date: Date) => boolean` | `undefined` | 禁用日期判断：返回 true 表示该日期不可选 |
 | `size` | `ComponentSize` | `undefined` | 尺寸：large / default / small |
 | `glassTheme` | `GlassTheme` | `undefined` | 毛玻璃风格：light / dark |
 | `color` | `string` | `undefined` | 自定义强调色 |

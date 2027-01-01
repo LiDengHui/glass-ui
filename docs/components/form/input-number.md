@@ -11,7 +11,7 @@
 ## 基础用法
 
 ```vue
-<GlassInputNumber v-model="count" :min="0" :max="99" :step="1" />
+<GlassInputNumber v-model="count" :min="0" :max="99" :step="1" clearable />
 ```
 
 ## API
@@ -20,13 +20,14 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `modelValue` | `number` | `0` | 数值（支持 v-model） |
+| `modelValue` | `number \| null` | `null` | 数值（支持 v-model，null 表示空值） |
 | `min` | `number` | `undefined` | 最小值 |
 | `max` | `number` | `undefined` | 最大值 |
 | `step` | `number` | `1` | 步进值 |
 | `precision` | `number` | `undefined` | 小数精度 |
 | `disabled` | `boolean` | `false` | 是否禁用 |
 | `controls` | `boolean` | `true` | 是否显示加减按钮 |
+| `clearable` | `boolean` | `false` | 是否可清空为空值 |
 | `placeholder` | `string` | `''` | 占位提示 |
 | `validateEvent` | `boolean` | `true` | 变化时是否触发 FormItem 校验 |
 | `size` | `ComponentSize` | `undefined` | 尺寸：large / default / small |
@@ -37,7 +38,7 @@
 
 | 事件名 | 参数 | 说明 |
 | --- | --- | --- |
-| `update:modelValue` | `value: number] change: [value: number] focus: [event: FocusEvent] blur: [event: FocusEvent` | — |
+| `update:modelValue` | `value: number \| null] change: [value: number \| null] clear: [] focus: [event: FocusEvent] blur: [event: FocusEvent` | — |
 
 ### Slots
 

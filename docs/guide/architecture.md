@@ -7,7 +7,7 @@
 - **基础层 Token**：`packages/glass-ui/src/styles/_base.scss`，定义基数（`$font-base`、`$space-to-font`、`$control-to-font`）、倍数（`$font-ratio`、`$space-ratio`、`$control-ratio`）、基础色板 `$glass-palette` 与黑白主题输入 `$themes`。
 - **精确层 Token**：`packages/glass-ui/src/styles/_derived.scss`，由第一层乘以倍数 / 倍数平方 / 除以倍数派生，全部带 `!default`，输出 `--glass-*` CSS 变量。
 - **材质 mixin**：`packages/glass-ui/src/styles/_mixins.scss`，提供 `glass-surface`、`glass-dropdown-surface`、`glass-scrollbar`、`glass-focus-ring`、`glass-disabled`、`glass-modal-*`、`glass-notice-*`、`glass-select-*` 等共享材质与控件 mixin。
-- **组件**：`packages/glass-ui/src/components/<目录>/` 固定四件套（`.vue`、`types.ts`、`index.ts`、`.stories.ts`），当前共 49 个组件目录。
+- **组件**：`packages/glass-ui/src/components/<目录>/` 固定四件套（`.vue`、`types.ts`、`index.ts`、`.stories.ts`），当前共 52 个组件目录。
 - **图标**：统一使用 `GlassIcon` 渲染 Iconify 的 `ep` 图标集（本地离线数据 `packages/glass-ui/src/icons/data.ts` 由 `pnpm icons:gen` 从 `@iconify-json/ep` 生成），组件中禁止新增 Unicode 符号图标或内联 SVG 图标（`GlassProgress` 环形进度 SVG 除外）。
 - **组合导出**：`checkbox` 导出 `GlassCheckbox` / `GlassCheckboxGroup`；`radio` 导出 `GlassRadio` / `GlassRadioGroup`；`form` 导出 `GlassForm` / `GlassFormItem`；`message` 与 `notification` 导出组件与命令式服务函数；`tree` 与 `tree-select` 共享 `GlassTreeNode` 与 `utils/tree.ts`；`table` 通过 `childrenKey` 提供树形表格（TreeTable）并通过 `selection` / `v-model:selectedKeys` 提供多选。
 - **公共 composable**：`useGlassConfig`（主题/尺寸/颜色继承）、`useGlassModel`（受控/非受控双模式 v-model）、`useFormItem`（表单校验注入与 `useGlassFormControl` 统一控件接入）、`useOverlayStack`（多弹窗 Esc 栈）、`useGlassOverlay`（弹窗/抽屉滚动锁、Esc 与遮罩关闭）、`useGlassPopper`（浮层定位、外部点击、滚动/resize 与 Esc）、`useGlassTimer`（延迟关闭计时器）。
@@ -32,7 +32,7 @@
 
 ```bash
 pnpm check:duplicates  # 相似代码检查：组件库 0%；apps 层重复抽取到 apps/share
-pnpm check:arch        # 49 个组件目录四件套/全部次级 SFC/样式/Story/Vapor 清单检查
+pnpm check:arch        # 52 个组件目录四件套/全部次级 SFC/样式/Story/Vapor 清单检查
 pnpm test:tokens       # 两层 Token 派生与覆盖断言（含 SCSS ↔ themeTokens.ts 契约）
 pnpm test:coverage     # 单元测试（118 个，v8 覆盖率门禁）+ 纯 Node SSR（55 个）
 pnpm test:e2e          # Playwright 真实浏览器行为 + 全组件冒烟 + axe 无障碍（含独立主题定制器）

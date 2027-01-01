@@ -15,6 +15,7 @@ const groups: Record<string, string[]> = {
   basic: ['button', 'divider', 'icon', 'link', 'space'],
   form: [
     'checkbox',
+    'date-picker',
     'form',
     'input',
     'input-number',
@@ -23,6 +24,8 @@ const groups: Record<string, string[]> = {
     'select',
     'slider',
     'switch',
+    'textarea',
+    'time-picker',
     'tree-select',
   ],
   data: [

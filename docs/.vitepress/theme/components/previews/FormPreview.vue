@@ -11,9 +11,12 @@ import {
   GlassRadio,
   GlassRadioGroup,
   GlassRate,
+  GlassDatePicker,
   GlassSelect,
   GlassSlider,
   GlassSwitch,
+  GlassTextarea,
+  GlassTimePicker,
   GlassTreeSelect,
   type GlassCheckboxValue,
   type GlassRadioValue,
@@ -50,6 +53,12 @@ const inputPassword = ref('secret')
 const inputSmall = ref('small')
 const inputLarge = ref('large')
 const inputSlot = ref('')
+const textareaBasic = ref('设备巡检记录：配网终端 A 通信正常，通道双工。')
+const textareaEmpty = ref('')
+const dateBasic = ref('2026-12-31')
+const dateEmpty = ref('')
+const timeBasic = ref('09:30')
+const timeSeconds = ref('09:30:15')
 
 const numBasic = ref(8)
 const numPrecision = ref(1.5)
@@ -181,6 +190,78 @@ const treeSmall = ref<GlassTreeSelectValue>('bj')
       <section class="docs-demo">
         <h4 class="docs-demo__title">禁用选项</h4>
         <GlassSelect v-model="selectBasic" :options="channelOptions" placeholder="包含禁用选项" />
+      </section>
+    </template>
+
+    <template v-else-if="name === 'textarea'">
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础文本域与字数统计</h4>
+        <GlassTextarea v-model="textareaBasic" :rows="3" :maxlength="120" show-word-limit clearable />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">自适应高度与禁用</h4>
+        <GlassTextarea v-model="textareaEmpty" autosize placeholder="输入内容自动增高" />
+        <GlassTextarea :model-value="textareaBasic" disabled />
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸与深色玻璃</h4>
+        <div class="docs-preview__row">
+          <GlassTextarea v-model="textareaEmpty" size="small" :rows="2" placeholder="小尺寸" />
+          <GlassTextarea v-model="textareaEmpty" size="large" :rows="2" placeholder="大尺寸" />
+        </div>
+        <div class="docs-demo__dark">
+          <GlassTextarea v-model="textareaBasic" glassTheme="dark" />
+        </div>
+      </section>
+    </template>
+
+    <template v-else-if="name === 'date-picker'">
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础日期选择</h4>
+        <GlassDatePicker v-model="dateBasic" clearable />
+        <span class="docs-preview__text">当前值：{{ dateBasic }}</span>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">空值与禁用</h4>
+        <div class="docs-preview__row">
+          <GlassDatePicker v-model="dateEmpty" placeholder="请选择日期" clearable />
+          <GlassDatePicker v-model="dateBasic" disabled />
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸与深色玻璃</h4>
+        <div class="docs-preview__row">
+          <GlassDatePicker v-model="dateBasic" size="small" />
+          <GlassDatePicker v-model="dateBasic" size="large" />
+        </div>
+        <div class="docs-demo__dark">
+          <GlassDatePicker v-model="dateBasic" glassTheme="dark" />
+        </div>
+      </section>
+    </template>
+
+    <template v-else-if="name === 'time-picker'">
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">基础时间选择</h4>
+        <GlassTimePicker v-model="timeBasic" clearable />
+        <span class="docs-preview__text">当前值：{{ timeBasic }}</span>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">精确到秒与禁用</h4>
+        <div class="docs-preview__row">
+          <GlassTimePicker v-model="timeSeconds" show-seconds />
+          <GlassTimePicker v-model="timeBasic" disabled />
+        </div>
+      </section>
+      <section class="docs-demo">
+        <h4 class="docs-demo__title">尺寸与深色玻璃</h4>
+        <div class="docs-preview__row">
+          <GlassTimePicker v-model="timeBasic" size="small" />
+          <GlassTimePicker v-model="timeBasic" size="large" />
+        </div>
+        <div class="docs-demo__dark">
+          <GlassTimePicker v-model="timeBasic" glassTheme="dark" />
+        </div>
       </section>
     </template>
 

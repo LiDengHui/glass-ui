@@ -35,6 +35,14 @@
 
 暂无具名或默认插槽说明，详见 Storybook 示例。
 
+### 同目录导出
+
+- `GlassIcon`
+- `createGlassIconMask`
+- `registerGlassIcons`
+- `resolveGlassIcon`
+- `unregisterGlassIcons`
+
 ### 通用说明
 
 - 默认支持 `size`、`glassTheme`、`color` 属性与 `GlassConfigProvider` 继承，具体以 Props 表为准。
