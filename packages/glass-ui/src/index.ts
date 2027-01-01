@@ -4,6 +4,7 @@ import './styles/index.scss'
 import { GlassConfigProvider } from './components/config-provider'
 import { GlassButton } from './components/button'
 import { GlassInput } from './components/input'
+import { GlassTextarea } from './components/textarea'
 import { GlassSwitch } from './components/switch'
 import { GlassSelect } from './components/select'
 import { GlassSlider } from './components/slider'
@@ -34,6 +35,8 @@ import { GlassPopconfirm } from './components/popconfirm'
 import { GlassCarousel, GlassCarouselItem } from './components/carousel'
 import { GlassTimeline, GlassTimelineItem } from './components/timeline'
 import { GlassCalendar } from './components/calendar'
+import { GlassDatePicker } from './components/date-picker'
+import { GlassTimePicker } from './components/time-picker'
 import { GlassImage } from './components/image'
 import { GlassInfiniteScroll } from './components/infinite-scroll'
 import { GlassDrawer } from './components/drawer'
@@ -49,7 +52,13 @@ import { GlassDropdown } from './components/dropdown'
 import { GlassMenu } from './components/menu'
 import { GlassTree } from './components/tree'
 import { GlassTreeSelect } from './components/tree-select'
-import { GlassIcon } from './components/icon'
+import {
+  GlassIcon,
+  createGlassIconMask,
+  registerGlassIcons,
+  resolveGlassIcon,
+  unregisterGlassIcons,
+} from './components/icon'
 import { GlassConfigKey } from './composables/useGlassConfig'
 import type { ComponentSize, GlassTheme } from './types'
 import { setLocale } from './i18n'
@@ -59,6 +68,7 @@ export {
   GlassConfigProvider,
   GlassButton,
   GlassInput,
+  GlassTextarea,
   GlassSwitch,
   GlassSelect,
   GlassSlider,
@@ -94,6 +104,8 @@ export {
   GlassTimeline,
   GlassTimelineItem,
   GlassCalendar,
+  GlassDatePicker,
+  GlassTimePicker,
   GlassImage,
   GlassInfiniteScroll,
   GlassDrawer,
@@ -110,6 +122,10 @@ export {
   GlassTree,
   GlassTreeSelect,
   GlassIcon,
+  createGlassIconMask,
+  registerGlassIcons,
+  resolveGlassIcon,
+  unregisterGlassIcons,
 }
 export { GlassConfigKey, useGlassConfig, provideGlassConfig } from './composables/useGlassConfig'
 export { useGlassModel } from './composables/useGlassModel'
@@ -142,6 +158,11 @@ export type { GlassDictionary, GlassLocale, LocaleLoader } from './i18n'
 export type { GlassConfigProviderProps } from './components/config-provider'
 export type { GlassButtonProps } from './components/button'
 export type { GlassInputProps, GlassInputEmits } from './components/input'
+export type {
+  GlassTextareaProps,
+  GlassTextareaEmits,
+  GlassTextareaResize,
+} from './components/textarea'
 export type { GlassSwitchProps, GlassSwitchEmits } from './components/switch'
 export type {
   GlassSelectProps,
@@ -223,6 +244,8 @@ export type {
   GlassCalendarEmits,
   GlassCalendarFirstDay,
 } from './components/calendar'
+export type { GlassDatePickerProps, GlassDatePickerEmits } from './components/date-picker'
+export type { GlassTimePickerProps, GlassTimePickerEmits } from './components/time-picker'
 export type { GlassImageProps, GlassImageEmits, GlassImageFit } from './components/image'
 export type {
   GlassInfiniteScrollProps,
@@ -280,12 +303,17 @@ export type {
   GlassTreeSelectEmits,
   GlassTreeSelectValue,
 } from './components/tree-select'
-export type { GlassIconProps } from './components/icon'
+export type {
+  GlassIconProps,
+  GlassIconRegistry,
+  GlassIconRegistryValue,
+} from './components/icon'
 
 const components = [
   ['GlassConfigProvider', GlassConfigProvider],
   ['GlassButton', GlassButton],
   ['GlassInput', GlassInput],
+  ['GlassTextarea', GlassTextarea],
   ['GlassSwitch', GlassSwitch],
   ['GlassSelect', GlassSelect],
   ['GlassSlider', GlassSlider],
@@ -321,6 +349,8 @@ const components = [
   ['GlassTimeline', GlassTimeline],
   ['GlassTimelineItem', GlassTimelineItem],
   ['GlassCalendar', GlassCalendar],
+  ['GlassDatePicker', GlassDatePicker],
+  ['GlassTimePicker', GlassTimePicker],
   ['GlassImage', GlassImage],
   ['GlassInfiniteScroll', GlassInfiniteScroll],
   ['GlassDrawer', GlassDrawer],

@@ -208,26 +208,11 @@ function clearValue() {
 }
 
 .gu-input__icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  @include mix.glass-clear-affix;
+
   width: var(--glass-icon-btn-size);
   height: var(--glass-icon-btn-size);
-  padding: 0;
-  border: none;
   border-radius: 50%;
   background: color-mix(in srgb, currentColor var(--glass-tint-xs), transparent);
-  color: var(--glass-text-secondary);
-  font-size: var(--glass-font-size);
-  cursor: pointer;
-
-  &:hover {
-    color: var(--glass-accent);
-  }
-
-  &:focus-visible {
-    @include mix.glass-focus-ring;
-  }
 }
 </style>

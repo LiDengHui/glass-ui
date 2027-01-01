@@ -168,6 +168,38 @@
   font-size: var(--glass-font-size);
 }
 
+@mixin glass-field-shell {
+  width: var(--glass-input-width);
+  max-width: 100%;
+  border-radius: var(--glass-radius);
+  color: var(--glass-text-color);
+  font-size: var(--glass-font-size);
+  transition: border-color var(--glass-motion-normal) var(--glass-ease-standard), box-shadow var(--glass-motion-normal) var(--glass-ease-standard);
+
+  @include glass-field-focus-state;
+}
+
+@mixin glass-clear-affix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--glass-text-secondary);
+  font-size: var(--glass-font-size);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--glass-accent);
+  }
+
+  &:focus-visible {
+    @include glass-focus-ring;
+  }
+}
+
 @mixin glass-hover-tint($fallback: transparent) {
   &:hover:not(:disabled) {
     color: var(--glass-accent);

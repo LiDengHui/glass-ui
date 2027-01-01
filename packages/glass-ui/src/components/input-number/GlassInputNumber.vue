@@ -8,13 +8,14 @@ import GlassIcon from '../icon/GlassIcon.vue'
 import type { GlassInputNumberEmits, GlassInputNumberProps } from './types'
 
 const props = withDefaults(defineProps<GlassInputNumberProps>(), {
-  modelValue: 0,
+  modelValue: null,
   min: undefined,
   max: undefined,
   step: 1,
   precision: undefined,
   disabled: false,
   controls: true,
+  clearable: false,
   placeholder: '',
   validateEvent: true,
   size: undefined,
@@ -26,10 +27,11 @@ const emit = defineEmits<GlassInputNumberEmits>()
 const { localThemeClass: themeClass, localSizeClass: sizeClass, accentStyle } = useGlassConfig(props)
 const { t } = useI18n()
 const { formItem, isDisabled, labelledBy, validate } = useGlassFormControl(props)
-const model = useGlassModel<number>(props, emit, 0)
+const model = useGlassModel<number | null>(props, emit, null)
+const showClear = computed(() => props.clearable && !isDisabled.value && model.value !== null)
 
-function format(value: number): string {
-  if (!Number.isFinite(value)) return ''
+function format(value: number | null): string {
+  if (value === null || !Number.isFinite(value)) return ''
   return props.precision !== undefined ? value.toFixed(props.precision) : String(value)
 }
 
@@ -43,11 +45,15 @@ function normalize(value: number): number {
 
 const text = ref(format(model.value))
 watch(model, (value) => {
+  if (value === null) {
+    if (text.value !== '') text.value = ''
+    return
+  }
   if (Number(text.value) !== value) text.value = format(value)
 })
 
-const atMin = computed(() => props.min !== undefined && model.value <= props.min)
-const atMax = computed(() => props.max !== undefined && model.value >= props.max)
+const atMin = computed(() => model.value !== null && props.min !== undefined && model.value <= props.min)
+const atMax = computed(() => model.value !== null && props.max !== undefined && model.value >= props.max)
 
 function commit(value: number) {
   const next = normalize(value)
@@ -65,13 +71,22 @@ function onInput(event: Event) {
   if (Number.isFinite(parsed)) model.value = parsed
 }
 
+function clearValue() {
+  model.value = null
+  text.value = ''
+  emit('change', null)
+  emit('clear')
+  validate('change')
+}
+
 function onBlur(event: FocusEvent) {
   const raw = text.value.trim()
   if (raw === '') {
-    text.value = format(model.value)
+    if (props.clearable) clearValue()
+    else text.value = format(model.value)
   } else {
     const parsed = Number(raw)
-    commit(Number.isFinite(parsed) ? parsed : model.value)
+    commit(Number.isFinite(parsed) ? parsed : (model.value ?? 0))
   }
   emit('blur', event)
   validate('blur')
@@ -79,8 +94,8 @@ function onBlur(event: FocusEvent) {
 
 function stepBy(direction: 1 | -1) {
   if (isDisabled.value) return
-  const raw = Number(text.value)
-  const current = Number.isFinite(raw) ? raw : model.value
+  const raw = text.value.trim() === '' ? Number.NaN : Number(text.value)
+  const current = Number.isFinite(raw) ? raw : (model.value ?? props.min ?? 0)
   commit(current + direction * props.step)
 }
 </script>
@@ -116,6 +131,18 @@ function stepBy(direction: 1 | -1) {
       @focus="emit('focus', $event)"
     />
     <button
+      v-if="showClear"
+      type="button"
+      class="gu-input-number__clear"
+      :aria-label="t('inputNumber.clear')"
+      :title="t('inputNumber.clear')"
+      tabindex="-1"
+      @mousedown.prevent
+      @click="clearValue"
+    >
+      <GlassIcon icon="ep:circle-close" />
+    </button>
+    <button
       v-if="controls"
       type="button"
       class="gu-input-number__btn"
@@ -133,25 +160,23 @@ function stepBy(direction: 1 | -1) {
 
 .gu-input-number {
   @include mix.glass-surface;
+  @include mix.glass-field-shell;
 
   display: inline-flex;
   align-items: center;
   gap: var(--glass-space-xs);
-  width: var(--glass-input-width);
-  max-width: 100%;
   height: var(--glass-control-height);
   padding: 0 var(--glass-space-xs);
-  border-radius: var(--glass-radius);
-  font-size: var(--glass-font-size);
-  transition: border-color var(--glass-motion-normal) var(--glass-ease-standard), box-shadow var(--glass-motion-normal) var(--glass-ease-standard);
-
-  @include mix.glass-field-focus-state;
 }
 
 .gu-input-number__input {
   @include mix.glass-native-input;
 
   text-align: center;
+}
+
+.gu-input-number__clear {
+  @include mix.glass-clear-affix;
 }
 
 .gu-input-number__btn {

@@ -4,8 +4,18 @@ import GlassIcon from '../icon/GlassIcon.vue'
 import { GlassMenuContextKey } from './context'
 import type { GlassMenuItem, GlassMenuKey } from './types'
 
-const props = defineProps<{
-  items: GlassMenuItem[]
+const props = withDefaults(
+  defineProps<{
+    items: GlassMenuItem[]
+    level?: number
+  }>(),
+  {
+    level: 0,
+  },
+)
+
+defineSlots<{
+  'item-suffix'?: (props: { item: GlassMenuItem; level: number }) => unknown
 }>()
 
 const menu = inject(GlassMenuContextKey)!
@@ -48,36 +58,46 @@ function onItemLeave(item: GlassMenuItem) {
       @mouseenter="onItemEnter(item)"
       @mouseleave="onItemLeave(item)"
     >
-      <button
-        type="button"
-        class="gu-menu__link"
-        :class="{
-          'is-active': !isGroup(item) && menu.isSelected(item.key),
-          'is-open': isGroup(item) && menu.isOpen(item.key),
-          'is-disabled': isDisabled(item),
-        }"
-        role="menuitem"
-        :disabled="isDisabled(item)"
-        :aria-haspopup="isGroup(item) ? 'true' : undefined"
-        :aria-expanded="isGroup(item) ? menu.isOpen(item.key) : undefined"
-        :aria-current="!isGroup(item) && menu.isSelected(item.key) ? 'page' : undefined"
-        @click="onItemClick(item)"
-      >
-        <GlassIcon v-if="item.icon" class="gu-menu__icon" :icon="item.icon" />
-        <span class="gu-menu__label">{{ item.label }}</span>
-        <GlassIcon
-          v-if="isGroup(item)"
-          class="gu-menu__caret"
-          :class="{ 'is-open': menu.isOpen(item.key) }"
-          icon="ep:arrow-right"
-        />
-      </button>
+      <div class="gu-menu__row">
+        <button
+          type="button"
+          class="gu-menu__link"
+          :class="{
+            'is-active': !isGroup(item) && menu.isSelected(item.key),
+            'is-open': isGroup(item) && menu.isOpen(item.key),
+            'is-disabled': isDisabled(item),
+          }"
+          role="menuitem"
+          :disabled="isDisabled(item)"
+          :aria-haspopup="isGroup(item) ? 'true' : undefined"
+          :aria-expanded="isGroup(item) ? menu.isOpen(item.key) : undefined"
+          :aria-current="!isGroup(item) && menu.isSelected(item.key) ? 'page' : undefined"
+          @click="onItemClick(item)"
+        >
+          <GlassIcon v-if="item.icon" class="gu-menu__icon" :icon="item.icon" />
+          <span class="gu-menu__label">{{ item.label }}</span>
+          <GlassIcon
+            v-if="isGroup(item)"
+            class="gu-menu__caret"
+            :class="{ 'is-open': menu.isOpen(item.key) }"
+            icon="ep:arrow-right"
+          />
+        </button>
+        <span v-if="$slots['item-suffix']" class="gu-menu__suffix">
+          <slot name="item-suffix" :item="item" :level="level" />
+        </span>
+      </div>
       <Transition name="gu-menu-sub">
         <GlassMenuList
           v-if="isGroup(item) && menu.isOpen(item.key)"
           class="gu-menu__submenu"
           :items="item.children!"
-        />
+          :level="level + 1"
+        >
+          <template v-if="$slots['item-suffix']" #item-suffix="slotProps">
+            <slot name="item-suffix" v-bind="slotProps" />
+          </template>
+        </GlassMenuList>
       </Transition>
     </li>
   </ul>
@@ -120,9 +140,18 @@ function onItemLeave(item: GlassMenuItem) {
   border-left: var(--glass-border-width) solid var(--glass-divider-color);
 }
 
+.gu-menu__row {
+  display: flex;
+  align-items: center;
+  gap: var(--glass-space-xs);
+  min-width: 0;
+}
+
 .gu-menu__link {
   @include mix.glass-list-item;
 
+  flex: 1;
+  min-width: 0;
   min-height: var(--glass-control-height);
 
   &:hover:not(:disabled) {
@@ -153,6 +182,13 @@ function onItemLeave(item: GlassMenuItem) {
   &:focus-visible {
     @include mix.glass-focus-ring;
   }
+}
+
+.gu-menu__suffix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--glass-space-xs);
 }
 
 .gu-menu__icon {

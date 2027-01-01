@@ -1,16 +1,12 @@
 import { computed, type CSSProperties } from 'vue'
 import { useGlassConfig } from '../../composables/useGlassConfig'
-import { ICON_MASKS } from '../../icons/data'
 import type { GlassIconProps } from './types'
+import { resolveGlassIcon } from './registry'
 
 export function useGlassIcon(props: GlassIconProps) {
   const { localThemeClass, localSizeClass, size } = useGlassConfig(props)
 
-  const maskUrl = computed(() => {
-    const icon = props.icon ?? ''
-    const key = icon.includes(':') ? icon : `ep:${icon}`
-    return ICON_MASKS[key] ?? ''
-  })
+  const maskUrl = computed(() => resolveGlassIcon(props.icon ?? ''))
 
   const iconStyle = computed<CSSProperties>(() => {
     const style: Record<string, string> = {}

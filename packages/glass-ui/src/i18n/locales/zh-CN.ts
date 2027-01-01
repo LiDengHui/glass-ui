@@ -13,6 +13,22 @@ const zhCN: GlassDictionary = {
     showPassword: '显示密码',
     hidePassword: '隐藏密码',
   },
+  textarea: {
+    placeholder: '请输入内容',
+    clear: '清空输入',
+  },
+  datePicker: {
+    placeholder: '请选择日期',
+    clear: '清空日期',
+  },
+  timePicker: {
+    placeholder: '请选择时间',
+    clear: '清空时间',
+    now: '此刻',
+    hour: '时',
+    minute: '分',
+    second: '秒',
+  },
   select: {
     placeholder: '请选择',
     clear: '清空选择',
@@ -36,6 +52,7 @@ const zhCN: GlassDictionary = {
     label: '数字输入框',
     increase: '增加',
     decrease: '减少',
+    clear: '清空输入',
   },
   rate: {
     label: '评分',

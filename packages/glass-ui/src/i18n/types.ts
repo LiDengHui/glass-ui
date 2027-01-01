@@ -13,6 +13,22 @@ export interface GlassDictionary {
     showPassword: string
     hidePassword: string
   }
+  textarea: {
+    placeholder: string
+    clear: string
+  }
+  datePicker: {
+    placeholder: string
+    clear: string
+  }
+  timePicker: {
+    placeholder: string
+    clear: string
+    now: string
+    hour: string
+    minute: string
+    second: string
+  }
   select: {
     placeholder: string
     clear: string
@@ -36,6 +52,7 @@ export interface GlassDictionary {
     label: string
     increase: string
     decrease: string
+    clear: string
   }
   rate: {
     label: string

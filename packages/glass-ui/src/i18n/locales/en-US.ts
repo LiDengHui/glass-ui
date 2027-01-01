@@ -13,6 +13,22 @@ const enUS: GlassDictionary = {
     showPassword: 'Show password',
     hidePassword: 'Hide password',
   },
+  textarea: {
+    placeholder: 'Please enter text',
+    clear: 'Clear input',
+  },
+  datePicker: {
+    placeholder: 'Please select a date',
+    clear: 'Clear date',
+  },
+  timePicker: {
+    placeholder: 'Please select a time',
+    clear: 'Clear time',
+    now: 'Now',
+    hour: 'Hour',
+    minute: 'Minute',
+    second: 'Second',
+  },
   select: {
     placeholder: 'Please select',
     clear: 'Clear selection',
@@ -36,6 +52,7 @@ const enUS: GlassDictionary = {
     label: 'Number input',
     increase: 'Increase',
     decrease: 'Decrease',
+    clear: 'Clear input',
   },
   rate: {
     label: 'Rating',

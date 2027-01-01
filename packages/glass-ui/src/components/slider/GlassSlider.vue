@@ -76,21 +76,27 @@ useEventListener(() => (typeof window !== 'undefined' ? window : undefined), 'po
 useEventListener(() => (typeof window !== 'undefined' ? window : undefined), 'pointerup', endDrag)
 useEventListener(() => (typeof window !== 'undefined' ? window : undefined), 'pointercancel', endDrag)
 
+function commitValue(next: number) {
+  const clamped = Math.min(props.max, Math.max(props.min, next))
+  const rounded = Number(clamped.toFixed(stepDecimals.value))
+  value.value = rounded
+  emit('change', rounded)
+  validate()
+}
+
 function onKeydown(event: KeyboardEvent) {
   if (isDisabled.value) return
-  if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
-    event.preventDefault()
-    const next = Math.min(props.max, Number((value.value + props.step).toFixed(stepDecimals.value)))
-    value.value = next
-    emit('change', next)
-    validate()
-  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
-    event.preventDefault()
-    const next = Math.max(props.min, Number((value.value - props.step).toFixed(stepDecimals.value)))
-    value.value = next
-    emit('change', next)
-    validate()
-  }
+  const { step, min, max } = props
+  let next: number | null = null
+  if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next = value.value + step
+  else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next = value.value - step
+  else if (event.key === 'PageUp') next = value.value + step * 10
+  else if (event.key === 'PageDown') next = value.value - step * 10
+  else if (event.key === 'Home') next = min
+  else if (event.key === 'End') next = max
+  if (next === null) return
+  event.preventDefault()
+  commitValue(next)
 }
 </script>
 

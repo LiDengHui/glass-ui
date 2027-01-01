@@ -9,6 +9,8 @@ export interface GlassCalendarProps {
   firstDayOfWeek?: GlassCalendarFirstDay
   /** 是否显示「今天」按钮 */
   showToday?: boolean
+  /** 禁用日期判断：返回 true 表示该日期不可选 */
+  disabledDate?: (date: Date) => boolean
   /** 尺寸：large / default / small */
   size?: ComponentSize
   /** 毛玻璃风格：light / dark */

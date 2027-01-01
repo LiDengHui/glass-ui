@@ -168,7 +168,11 @@ provide(GlassMenuContextKey, {
     :style="accentStyle"
     :aria-label="t('menu.label')"
   >
-    <GlassMenuList :items="items" />
+    <GlassMenuList :items="items">
+      <template v-if="$slots['item-suffix']" #item-suffix="slotProps">
+        <slot name="item-suffix" v-bind="slotProps" />
+      </template>
+    </GlassMenuList>
   </nav>
 </template>
 

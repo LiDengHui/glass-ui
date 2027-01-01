@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<GlassCalendarProps>(), {
   modelValue: null,
   firstDayOfWeek: 1,
   showToday: true,
+  disabledDate: undefined,
   size: undefined,
   glassTheme: undefined,
   color: undefined,
@@ -118,7 +119,12 @@ function dateLabel(date: Date) {
   return new Intl.DateTimeFormat(locale.value, { dateStyle: 'full' }).format(date)
 }
 
+function isDateDisabled(date: Date) {
+  return props.disabledDate?.(date) ?? false
+}
+
 function selectDate(date: Date) {
+  if (isDateDisabled(date)) return
   const next = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   model.value = next
   viewDate.value = startOfMonth(next)
@@ -233,6 +239,7 @@ function goToday() {
             'is-today': isSameDay(cell.date, today),
             'is-selected': isValidDate(model) && isSameDay(cell.date, model),
           }"
+          :disabled="isDateDisabled(cell.date)"
           :aria-label="dateLabel(cell.date)"
           :aria-pressed="isValidDate(model) && isSameDay(cell.date, model)"
           :aria-current="isSameDay(cell.date, today) ? 'date' : undefined"
@@ -393,6 +400,11 @@ function goToday() {
 .gu-calendar__day.is-outside {
   color: var(--glass-text-secondary);
   opacity: 0.55;
+}
+
+.gu-calendar__day:disabled {
+  opacity: var(--glass-disabled-opacity);
+  cursor: not-allowed;
 }
 
 .gu-calendar__day.is-today {

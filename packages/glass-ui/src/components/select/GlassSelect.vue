@@ -345,7 +345,7 @@ onClickOutside(rootRef, () => {
 
 .gu-select-fade-enter-active,
 .gu-select-fade-leave-active {
-  transition: opacity var(--glass-motion-fast) var(--glass-ease-standard), transform var(--glass-motion-fast) var(--glass-ease-standard);
+  @include mix.glass-fade-slide-transition(var(--glass-motion-fast));
 }
 
 .gu-select-fade-enter-from,
