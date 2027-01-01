@@ -196,6 +196,7 @@ test.describe('独立主题定制器行为', () => {
       '.gu-calendar',
       '.gu-image',
       '.gu-infinite-scroll',
+      '.gu-scrollbar',
       '.gu-message',
       '.gu-notification',
       '.gu-loading',

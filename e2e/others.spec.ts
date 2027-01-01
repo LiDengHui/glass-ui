@@ -78,4 +78,55 @@ test.describe('Others 组件行为', () => {
     })
     await expect(root).toContainText('设备列表项 24')
   })
+
+  test('Scrollbar 渲染滑块、轨道点击与拖动滚动', async ({ page }) => {
+    await openStory(page, storyId('数据展示-glassscrollbar-滚动条', 'Default'))
+    const wrap = page.locator('.gu-scrollbar__wrap')
+    await expect(wrap).toBeVisible()
+    const bar = page.locator('.gu-scrollbar__bar.is-vertical')
+    await expect(bar).toBeVisible()
+    await expect(bar).toHaveClass(/is-active/)
+    const thumb = bar.locator('.gu-scrollbar__thumb')
+    await expect(thumb).toBeVisible()
+
+    const metrics = await wrap.evaluate((el) => ({
+      clientHeight: el.clientHeight,
+      scrollHeight: el.scrollHeight,
+    }))
+    expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight)
+
+    await wrap.evaluate((el) => {
+      el.scrollTop = 120
+    })
+    await expect
+      .poll(() => wrap.evaluate((el) => el.scrollTop))
+      .toBeGreaterThan(60)
+    await expect
+      .poll(() => thumb.evaluate((el) => (el as HTMLElement).style.transform))
+      .not.toBe('translateY(0px)')
+
+    await wrap.evaluate((el) => {
+      el.scrollTop = 0
+    })
+    await expect.poll(() => wrap.evaluate((el) => el.scrollTop)).toBe(0)
+
+    const barBox = (await bar.boundingBox())!
+    await page.mouse.click(barBox.x + barBox.width / 2, barBox.y + barBox.height - 4)
+    await expect
+      .poll(() => wrap.evaluate((el) => el.scrollTop))
+      .toBeGreaterThan(0)
+
+    await wrap.evaluate((el) => {
+      el.scrollTop = 0
+    })
+    await expect.poll(() => wrap.evaluate((el) => el.scrollTop)).toBe(0)
+    const thumbBox = (await thumb.boundingBox())!
+    await page.mouse.move(thumbBox.x + thumbBox.width / 2, thumbBox.y + thumbBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(thumbBox.x + thumbBox.width / 2, thumbBox.y + thumbBox.height / 2 + 40, { steps: 4 })
+    await page.mouse.up()
+    await expect
+      .poll(() => wrap.evaluate((el) => el.scrollTop))
+      .toBeGreaterThan(0)
+  })
 })

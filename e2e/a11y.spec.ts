@@ -78,6 +78,9 @@ test.describe('无障碍审计（axe-core）', () => {
     await openStory(page, storyId('数据展示-glassinfinitescroll-无限滚动', 'Default'))
     await audit(page)
 
+    await openStory(page, storyId('数据展示-glassscrollbar-滚动条', 'Default'))
+    await audit(page)
+
     await openThemeApp(page)
     await audit(page, '#app')
   })
