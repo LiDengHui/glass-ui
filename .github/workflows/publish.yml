@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -23,10 +23,29 @@ jobs:
           node-version: 22
           registry-url: 'https://registry.npmjs.org'
           cache: pnpm
-      - run: pnpm --version
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm release:check
+      - name: Resolve version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./packages/glass-ui/package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VERSION" ]; then
+            echo "::error title=Tag mismatch::标签 ${GITHUB_REF_NAME} 与 packages/glass-ui/package.json 版本 $VERSION 不一致，应为 v$VERSION"
+            exit 1
+          fi
+          if npm view "@dhlx/glass-ui@$VERSION" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "npm 上已存在 @dhlx/glass-ui@$VERSION，跳过发布"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install dependencies
+        if: steps.version.outputs.published != 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Release gate
+        if: steps.version.outputs.published != 'true'
+        run: pnpm release:check
       - name: Verify npm auth
+        if: steps.version.outputs.published != 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -39,6 +58,7 @@ jobs:
             exit 1
           }
       - name: Publish to npm
+        if: steps.version.outputs.published != 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -46,3 +66,16 @@ jobs:
             echo "::error title=npm publish failed::Use an npm Automation or granular token with publish and bypass-2FA permission for @dhlx scope"
             exit 1
           }
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "GitHub Release ${GITHUB_REF_NAME} 已存在，跳过创建"
+            exit 0
+          fi
+          node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > release-notes.md
+          gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" \
+            --title "@dhlx/glass-ui ${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md

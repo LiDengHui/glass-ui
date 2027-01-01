@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2027-01-01
+
+### Changed
+
+- 发布流程改为 GitHub Actions 线上发布：推送 `v*` 标签触发门禁、npm 发布与 GitHub Release 创建，npm 上已存在的版本自动跳过发布。
+- 补充 `@dhlx/glass-ui` 包元数据：`repository`、`homepage`、`bugs` 字段。
+- 发布前校验新增版本一致性检查：`packages/glass-ui/package.json`、`CHANGELOG.md` 与 `docs/guide/release.md` 当前版本必须一致。
+
 ## [0.5.0] - 2027-01-01
 
 ### Added

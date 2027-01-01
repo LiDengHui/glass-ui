@@ -13,10 +13,25 @@ if (!pkg.version || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(pkg.version)) {
 }
 if (!pkg.license) errors.push('缺少 license 字段')
 if (pkg.publishConfig?.access !== 'public') errors.push('publishConfig.access 必须为 public')
+if (!pkg.repository?.url) errors.push('缺少 repository.url 字段')
+if (!pkg.homepage) errors.push('缺少 homepage 字段')
+if (!pkg.bugs?.url) errors.push('缺少 bugs.url 字段')
 if (!pkg.exports?.['.']?.import) errors.push('缺少 exports["."].import')
 if (!pkg.exports?.['./style.css']) errors.push('缺少 exports["./style.css"]')
 if (!pkg.exports?.['./components/*']) errors.push('缺少 exports["./components/*"]')
 if (!pkg.peerDependencies?.vue) errors.push('缺少 peerDependencies.vue')
+
+const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')
+const changelogVersion = changelog.match(/^## \[(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\]/m)?.[1]
+if (changelogVersion !== pkg.version) {
+  errors.push(`版本不一致：CHANGELOG.md 最新版本为 ${changelogVersion ?? '(缺失)'}，package.json 为 ${pkg.version}`)
+}
+
+const releaseDoc = fs.readFileSync(path.join(root, 'docs/guide/release.md'), 'utf8')
+const releaseDocVersion = releaseDoc.match(/当前版本：`([^`]+)`/)?.[1]
+if (releaseDocVersion !== pkg.version) {
+  errors.push(`版本不一致：docs/guide/release.md 当前版本为 ${releaseDocVersion ?? '(缺失)'}，package.json 为 ${pkg.version}`)
+}
 
 for (const file of ['dist/index.js', 'dist/index.d.ts', 'dist/style.css', 'README.md', 'LICENSE']) {
   if (!fs.existsSync(path.join(pkgDir, file))) errors.push(`缺少发布文件：${file}`)
