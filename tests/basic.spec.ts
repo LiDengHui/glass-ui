@@ -11,6 +11,12 @@ import GlassSkeleton from '../packages/glass-ui/src/components/skeleton/GlassSke
 import GlassResult from '../packages/glass-ui/src/components/result/GlassResult.vue'
 import GlassCard from '../packages/glass-ui/src/components/card/GlassCard.vue'
 import GlassIcon from '../packages/glass-ui/src/components/icon/GlassIcon.vue'
+import {
+  createGlassIconMask,
+  registerGlassIcons,
+  resolveGlassIcon,
+  unregisterGlassIcons,
+} from '../packages/glass-ui/src/components/icon'
 import GlassLoading from '../packages/glass-ui/src/components/loading/GlassLoading.vue'
 import GlassBacktop from '../packages/glass-ui/src/components/backtop/GlassBacktop.vue'
 import { mountGlass, fireClick, type MountedGlass } from './utils/mount'
@@ -204,6 +210,33 @@ describe('基础展示组件', () => {
     const missing = track(mountGlass(GlassIcon, { icon: 'ep:not-exist' }))
     await missing.tick()
     expect(missing.host.querySelector('.gu-icon')?.classList.contains('is-empty')).toBe(true)
+  })
+
+  it('图标注册表支持注册自定义 path、注销与解析回退', async () => {
+    const mask = createGlassIconMask(['M0 0h10v10H0z'])
+    expect(mask).toContain('data:image/svg+xml')
+    expect(mask).toContain('viewBox')
+    expect(resolveGlassIcon('')).toBe('')
+    expect(resolveGlassIcon('ep:search')).toContain('data:image/svg+xml')
+
+    const m = track(mountGlass(GlassIcon, { icon: 'app:probe' }))
+    await m.tick()
+    const icon = m.host.querySelector<HTMLElement>('.gu-icon')!
+    expect(icon.classList.contains('is-empty')).toBe(true)
+
+    registerGlassIcons({
+      'app:probe': ['M0 0h10v10H0z'],
+      bare: createGlassIconMask(['M1 1h4v4H1z'], '0 0 24 24'),
+    })
+    await nextTick()
+    expect(icon.classList.contains('is-empty')).toBe(false)
+    expect(icon.style.getPropertyValue('--glass-icon-mask')).toContain('data:image/svg+xml')
+    expect(resolveGlassIcon('bare')).toBe(resolveGlassIcon('ep:bare'))
+
+    unregisterGlassIcons(['app:probe', 'bare'])
+    await nextTick()
+    expect(icon.classList.contains('is-empty')).toBe(true)
+    expect(resolveGlassIcon('app:probe')).toBe('')
   })
 
   it('Loading 支持文案、fullscreen 与关闭态', async () => {

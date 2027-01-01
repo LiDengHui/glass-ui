@@ -31,6 +31,19 @@ test.describe('无障碍审计（axe-core）', () => {
     await openStory(page, storyId('表单组件-glassselect-选择器', 'Default'))
     await audit(page)
 
+    await openStory(page, storyId('表单组件-glasstextarea-文本域', 'Default'))
+    await audit(page)
+
+    await openStory(page, storyId('表单组件-glassdatepicker-日期选择器', 'Default'))
+    await page.locator('.gu-picker__control').click()
+    await expect(page.locator('.gu-picker__panel')).toBeVisible()
+    await audit(page, '.gu-picker__panel')
+
+    await openStory(page, storyId('表单组件-glasstimepicker-时间选择器', 'Default'))
+    await page.locator('.gu-picker__control').click()
+    await expect(page.locator('.gu-picker__panel')).toBeVisible()
+    await audit(page, '.gu-picker__panel')
+
     await openStory(page, storyId('表单组件-glassform-表单', 'Default'))
     await audit(page)
 

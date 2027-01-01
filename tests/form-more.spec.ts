@@ -79,6 +79,92 @@ describe('表单组件增强行为', () => {
     expect(input.value).toBe('10.0')
   })
 
+  it('Slider Home / End / PageUp / PageDown 键盘控制并钳制范围', async () => {
+    const changes: number[] = []
+    const m = track(
+      mountGlass(GlassSlider, {
+        modelValue: 40,
+        min: 0,
+        max: 100,
+        step: 5,
+        onChange: (value: number) => changes.push(value),
+      }),
+    )
+    await m.tick()
+    const thumb = m.host.querySelector<HTMLElement>('.gu-slider__thumb')!
+    const press = async (key: string) => {
+      thumb.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+      await m.tick()
+    }
+    await press('Home')
+    expect(thumb.getAttribute('aria-valuenow')).toBe('0')
+    await press('End')
+    expect(thumb.getAttribute('aria-valuenow')).toBe('100')
+    await press('PageDown')
+    expect(thumb.getAttribute('aria-valuenow')).toBe('50')
+    await press('PageUp')
+    expect(thumb.getAttribute('aria-valuenow')).toBe('100')
+    await press('PageUp')
+    expect(thumb.getAttribute('aria-valuenow')).toBe('100')
+    await press('Tab')
+    expect(changes).toEqual([0, 100, 50, 100, 100])
+  })
+
+  it('InputNumber 支持 clearable 清空为 null、空值步进与受控同步', async () => {
+    const changes: Array<number | null> = []
+    let cleared = 0
+    const m = track(
+      mountGlass(GlassInputNumber, {
+        modelValue: 6,
+        min: 2,
+        max: 20,
+        clearable: true,
+        onChange: (value: number | null) => changes.push(value),
+        onClear: () => { cleared += 1 },
+      }),
+    )
+    await m.tick()
+    const input = m.host.querySelector<HTMLInputElement>('.gu-input-number__input')!
+    expect(m.host.querySelector('.gu-input-number__clear')).not.toBeNull()
+    fireClick(m.host.querySelector('.gu-input-number__clear'))
+    await wait()
+    await m.tick()
+    expect(m.props.modelValue).toBeNull()
+    expect(input.value).toBe('')
+    expect(changes[0]).toBeNull()
+    expect(cleared).toBe(1)
+    expect(m.host.querySelector('.gu-input-number__clear')).toBeNull()
+
+    const buttons = m.host.querySelectorAll<HTMLButtonElement>('.gu-input-number__btn')
+    expect(buttons[0].disabled).toBe(false)
+    expect(buttons[1].disabled).toBe(false)
+    fireClick(buttons[1])
+    await wait()
+    await m.tick()
+    expect(m.props.modelValue).toBe(3)
+
+    input.value = ''
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    input.dispatchEvent(new FocusEvent('blur', { bubbles: true }))
+    await wait()
+    await m.tick()
+    expect(m.props.modelValue).toBeNull()
+    expect(input.value).toBe('')
+
+    const plain = track(mountGlass(GlassInputNumber, { modelValue: null, min: 5, step: 2 }))
+    await plain.tick()
+    const plainButtons = plain.host.querySelectorAll<HTMLButtonElement>('.gu-input-number__btn')
+    fireClick(plainButtons[1])
+    await wait()
+    await plain.tick()
+    expect(plain.props.modelValue).toBe(7)
+    plain.props.modelValue = null
+    await plain.tick()
+    await wait()
+    await plain.tick()
+    expect(plain.host.querySelector<HTMLInputElement>('.gu-input-number__input')!.value).toBe('')
+  })
+
   it('Select 键盘导航选择、Esc 关闭、清空与禁用态', async () => {
     let changed: unknown
     const options = [

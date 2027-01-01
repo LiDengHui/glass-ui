@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import GlassMenu from '../packages/glass-ui/src/components/menu/GlassMenu.vue'
 import type { GlassMenuItem } from '../packages/glass-ui/src/components/menu/types'
 import { mountGlass, fireClick, type MountedGlass } from './utils/mount'
@@ -215,5 +215,27 @@ describe('GlassMenu 多级导航菜单', () => {
     await wait(260)
     await nextTick()
     expect(document.querySelector('.gu-menu__submenu')).toBeNull()
+  })
+  it('item-suffix 插槽渲染到菜单项外侧并透传到子菜单层级', async () => {
+    const m = track(
+      mountGlass(
+        GlassMenu,
+        { items, modelValue: '', defaultOpenKeys: ['devices', 'device-group'] },
+        {
+          slots: {
+            'item-suffix': (slotProps: { item: GlassMenuItem; level: number }) =>
+              h('span', { class: 'suffix-probe' }, `${slotProps.item.key}:${slotProps.level}`),
+          },
+        },
+      ),
+    )
+    await m.tick()
+    const suffixes = [...document.querySelectorAll<HTMLElement>('.gu-menu__suffix .suffix-probe')]
+    expect(suffixes.length).toBeGreaterThan(3)
+    const rootSuffix = suffixes.find((node) => node.textContent === 'dashboard:0')
+    expect(rootSuffix).not.toBeUndefined()
+    expect(suffixes.find((node) => node.textContent === 'device-list:1')).not.toBeUndefined()
+    expect(suffixes.find((node) => node.textContent === 'group-east:2')).not.toBeUndefined()
+    expect(rootSuffix!.closest('.gu-menu__link')).toBeNull()
   })
 })
