@@ -4,6 +4,24 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
+### Added
+
+- 新增 `GlassTextarea` 文本域组件，支持自适应高度、字数统计与清空。
+- 新增 `GlassDatePicker` 日期选择器组件，复用内嵌日历面板，支持 `v-model` 日期字符串、清空与禁用日期。
+- 新增 `GlassTimePicker` 时间选择器组件，支持时/分（可选秒）选择与「此刻」快捷填充。
+- `GlassCalendar` 新增 `disabledDate` 属性，用于禁用不可选日期。
+- `GlassIcon` 新增图标注册 API：`createGlassIconMask`、`registerGlassIcons`、`unregisterGlassIcons`、`resolveGlassIcon`，可注册自有图标名。
+- `GlassMenu` 新增 `item-suffix` 插槽（作用域 `{ item, level }`），可在菜单项右侧追加内容，子菜单递归生效。
+- `GlassInputNumber` 新增 `clearable` 属性，`modelValue` 支持 `null` 空值并新增 `clear` 事件。
+- `GlassSlider` 支持 Home / End / PageUp / PageDown / 方向键键盘调节。
+
+### Changed
+
+- 提取表单字段公共样式与选择器状态 composable（`useGlassPicker`），统一输入类组件的外壳与清空按钮样式。
+- 文档站补充 `GlassTextarea`、`GlassDatePicker`、`GlassTimePicker` 实时预览与组件文档。
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
