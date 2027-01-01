@@ -39,6 +39,7 @@ import { GlassDatePicker } from './components/date-picker'
 import { GlassTimePicker } from './components/time-picker'
 import { GlassImage } from './components/image'
 import { GlassInfiniteScroll } from './components/infinite-scroll'
+import { GlassScrollbar } from './components/scrollbar'
 import { GlassDrawer } from './components/drawer'
 import { GlassMessage, showMessage, closeMessage, closeAllMessages, resetMessages, messages } from './components/message'
 import { GlassNotification, showNotification, closeNotification, closeAllNotifications, resetNotifications, notifications } from './components/notification'
@@ -108,6 +109,7 @@ export {
   GlassTimePicker,
   GlassImage,
   GlassInfiniteScroll,
+  GlassScrollbar,
   GlassDrawer,
   GlassMessage,
   GlassNotification,
@@ -251,6 +253,14 @@ export type {
   GlassInfiniteScrollProps,
   GlassInfiniteScrollEmits,
 } from './components/infinite-scroll'
+export type {
+  GlassScrollbarProps,
+  GlassScrollbarEmits,
+  GlassScrollbarExpose,
+  GlassScrollbarVisibility,
+  GlassScrollbarAxis,
+  GlassScrollbarScrollPayload,
+} from './components/scrollbar'
 export type { GlassDrawerProps, GlassDrawerEmits, GlassDrawerSide } from './components/drawer'
 export type {
   GlassMessageProps,
@@ -353,6 +363,7 @@ const components = [
   ['GlassTimePicker', GlassTimePicker],
   ['GlassImage', GlassImage],
   ['GlassInfiniteScroll', GlassInfiniteScroll],
+  ['GlassScrollbar', GlassScrollbar],
   ['GlassDrawer', GlassDrawer],
   ['GlassMessage', GlassMessage],
   ['GlassNotification', GlassNotification],

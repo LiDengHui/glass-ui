@@ -79,17 +79,22 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    border: calc(var(--glass-scrollbar-size) * 0.2) solid transparent;
-    border-radius: var(--glass-radius-pill);
-    background-color: var(--glass-scrollbar-thumb);
-    background-clip: content-box;
+    @include glass-scrollbar-thumb;
   }
+}
 
-  &::-webkit-scrollbar-thumb:hover {
+// 滚动条滑块视觉：内缩胶囊与悬停/按压态，供原生滚动条 mixin 与 GlassScrollbar 组件共用
+@mixin glass-scrollbar-thumb {
+  border: calc(var(--glass-scrollbar-size) * 0.2) solid transparent;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-scrollbar-thumb);
+  background-clip: content-box;
+
+  &:hover {
     background-color: var(--glass-scrollbar-thumb-hover);
   }
 
-  &::-webkit-scrollbar-thumb:active {
+  &:active {
     background-color: var(--glass-scrollbar-thumb-active);
   }
 }
